@@ -6,7 +6,8 @@ import { getAccess, getCustomApp, type Access } from "@/lib/access.functions";
 import { BrandingContext, type Branding } from "@/lib/branding-context";
 import { AccessContext } from "@/lib/access-context";
 import { TOKEN_KEY } from "@/lib/member-store";
-import logo from "@/assets/kmt-logo-hd.png.asset.json";
+import logoSrc from "@/assets/kb-logo-light.png";
+const logo = { url: logoSrc };
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/app")({
