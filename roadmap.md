@@ -1,4 +1,6 @@
 # Final Kids Kickboxing content review
+- [ ] Unify bonus entitlements for approved purchases and preserve Basic/Premium activity tiers.
+- [ ] Verify revocations, locked activity upgrade flow and customer bonus navigation.
 - [x] Review the Earmuff activity and its existing photograph.
 - [x] Correct only incompatible visible content, keeping all activity IDs and approved photos.
 - [x] Verify activity count, unique photographs, tests, public text and the existing activity photo.
