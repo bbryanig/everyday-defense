@@ -51,22 +51,6 @@ function PlanDetailPage() {
     );
   }
 
-  if (plan.tier === "premium" && !access?.premium) {
-    return (
-      <div className="mx-auto max-w-lg py-12 text-center sm:py-20">
-        <Lock className="mx-auto h-10 w-10 text-gold" />
-        <h1 className="mt-4 text-2xl">{plan.name} is a Premium plan</h1>
-        <p className="mt-2 text-muted-foreground">
-          Upgrade to the Premium library to unlock this plan plus every premium activity, game and challenge.
-        </p>
-        <div className="mt-6 grid gap-3 sm:flex sm:justify-center">
-          <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
-          <Link to="/app/plans" className="inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-semibold">Back to plans</Link>
-        </div>
-      </div>
-    );
-  }
-
   const completed = done.filter(Boolean).length;
 
   return (
@@ -120,6 +104,7 @@ function PlanDetailPage() {
                     <span className="min-w-0">
                       <span className="block text-xs uppercase tracking-wide text-muted-foreground">{b.label}</span>
                       <span className="font-medium">{a.name}</span>
+                      {a.tier === "premium" && !access?.premium && <span className="mt-1 flex items-center gap-1 text-xs text-gold"><Lock className="h-3 w-3" /> Premium activity</span>}
                     </span>
                     <span className="shrink-0 text-xs text-muted-foreground">{a.duration} min</span>
                   </Link>

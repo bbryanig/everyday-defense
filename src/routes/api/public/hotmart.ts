@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { timingSafeEqual } from "crypto";
 import { z } from "zod";
-import { entitlementFor, getAdmin, recomputeMember } from "@/lib/members.server";
 
 const GRANT = ["PURCHASE_APPROVED", "PURCHASE_COMPLETE"];
 const REVOKE = ["PURCHASE_REFUNDED", "PURCHASE_CHARGEBACK", "PURCHASE_CANCELED", "PURCHASE_PROTEST"];
@@ -37,6 +36,8 @@ export const Route = createFileRoute("/api/public/hotmart")({
         const rawProduct = JSON.stringify({ p: body?.data?.product, o: body?.data?.offer, c: body?.data?.checkout });
         if (!GRANT.includes(event) && !REVOKE.includes(event)) return new Response("Ignored");
 
+        const { entitlementFor, getAdmin, recomputeMember } = await import("@/lib/members.server");
+        try {
         const db = await getAdmin();
         const email = data.buyer.email.trim().toLowerCase();
         const { data: member, error } = await db
@@ -50,7 +51,7 @@ export const Route = createFileRoute("/api/public/hotmart")({
         }
         const productId = String(data.product.id ?? "");
         const productName = data.product.name ?? "";
-        await db.from("purchases").upsert(
+        const { error: purchaseError } = await db.from("purchases").upsert(
           {
             transaction_code: data.purchase.transaction,
             member_id: member.id,
@@ -62,8 +63,13 @@ export const Route = createFileRoute("/api/public/hotmart")({
           },
           { onConflict: "transaction_code" },
         );
+        if (purchaseError) throw new Error("Purchase update failed");
         await recomputeMember(member.id);
         return new Response("ok");
+        } catch {
+          console.error("Hotmart access update failed");
+          return new Response("Could not update access", { status: 500 });
+        }
       },
     },
   },

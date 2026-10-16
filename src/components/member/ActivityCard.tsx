@@ -2,8 +2,11 @@ import { Link } from "@tanstack/react-router";
 import { CheckCircle2, Clock, Heart, Lock } from "lucide-react";
 import type { Activity } from "@/lib/activities";
 import { techniqueImage } from "@/lib/technique-image";
+import { useAccess } from "@/lib/access-context";
 
 export function ActivityCard({ a, fav, done, locked }: { a: Activity; fav?: boolean; done?: boolean; locked?: boolean }) {
+  const access = useAccess();
+  locked = a.tier === "premium" && !access.premium;
   return (
     <Link
       to="/app/activity/$id"
@@ -15,7 +18,7 @@ export function ActivityCard({ a, fav, done, locked }: { a: Activity; fav?: bool
       <div className="flex items-start justify-between gap-2">
         <span className="eyebrow text-primary">{a.category}</span>
         <span className="flex gap-1 text-muted-foreground">
-          {locked && <Lock className="h-4 w-4" />}
+          {locked && <span className="flex items-center gap-1 text-xs text-gold"><Lock className="h-4 w-4" /> Premium</span>}
           {done && <CheckCircle2 className="h-4 w-4 text-primary" />}
           {fav && <Heart className="h-4 w-4 fill-primary text-primary" />}
         </span>

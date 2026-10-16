@@ -6,6 +6,7 @@ import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
 import { techniqueImage } from "@/lib/technique-image";
 import { ActivityTimer } from "@/components/member/ActivityTimer";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/app/activity/$id")({
   loader: ({ params }): Activity => {
@@ -66,7 +67,9 @@ function ActivityPage() {
         <Lock className="mx-auto h-10 w-10 text-primary" />
         <h1 className="mt-4 text-2xl">Unlock the Complete Kids Kickboxing Library</h1>
         <p className="mt-2 text-sm opacity-80">“{a.name}” is part of the Premium Plan.</p>
-        <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta mt-6 w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
+        <p className="mt-2 text-sm opacity-80">Upgrade to Premium to unlock 150+ extra drills and games.</p>
+        <Button asChild className="mt-6"><a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer">Upgrade to Premium</a></Button>
+        <Link to="/app/library" className="mt-4 block text-sm underline">Back to library</Link>
       </div>
     );
   }
