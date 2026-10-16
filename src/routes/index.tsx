@@ -1,12 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, ShieldCheck } from "lucide-react";
+import { Check, Dumbbell, Footprints, Hand, HeartPulse, Shield, Target, Trophy, Zap, ShieldCheck } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import hero from "@/assets/hero-muaythai-mockup.webp";
+import hero from "@/assets/hero-kickboxing-mockup.jpg";
+
+const cats = [
+  ["Punches", Hand], ["Kicks", Zap], ["Footwork", Footprints], ["Defense", Shield],
+  ["Pad Work", Target], ["Bag Work", Dumbbell], ["Games", Trophy], ["Conditioning", HeartPulse],
+] as const;
 import b1 from "@/assets/mt-bonus-1.jpg";
 import b2 from "@/assets/kickboxing-bonus-drill-videos.jpg";
 import b3 from "@/assets/mt-bonus-3.jpg";
@@ -95,11 +100,24 @@ function Index() {
           <span className="mt-4 block text-4xl md:text-6xl">Interactive Kids Kickboxing</span>
           <span className="block text-4xl md:text-6xl">Games, Pad Drills &amp; Class Activities</span>
         </h1>
+        <div className="mt-10 rounded-sm bg-ink px-4 py-6 text-ink-foreground">
+          <p className="flex items-center justify-center gap-3 font-display text-sm uppercase tracking-wide text-gold md:text-lg">
+            <span className="hidden h-px w-14 bg-gold sm:block" />One Complete Kids Kickboxing Library.<span className="hidden h-px w-14 bg-gold sm:block" />
+          </p>
+          <div className="mt-5 grid grid-cols-4 gap-y-5 md:grid-cols-8">
+            {cats.map(([label, Icon], i) => (
+              <div key={label} className={`flex flex-col items-center gap-2 ${i % 8 ? "md:border-l md:border-ink-soft" : ""}`}>
+                <span className="grid size-10 place-items-center rounded-full bg-primary text-primary-foreground"><Icon className="size-5" /></span>
+                <span className="text-xs">{label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
         <p className="mt-8 font-display text-xl uppercase text-body md:text-2xl">Ready to Use in Class</p>
         <p className="mx-auto mt-6 max-w-3xl text-lg font-light leading-relaxed text-muted-foreground">
-          Get instant access to organized games, drills and class activities designed to help Kids Kickboxing coaches bring more variety to class, keep young fighters engaged and spend less time planning each session.
+          Get instant access to organized games, drills and class activities designed to help Kids Kickboxing coaches bring more variety to class, keep young athletes engaged and spend less time planning each session.
         </p>
-        <img src={hero} alt="Kids Kickboxing activity library shown on a laptop, tablet, phone and printed coaching manual" width={1280} height={1024} fetchPriority="high" decoding="async" className="mx-auto mt-10 w-full max-w-3xl" />
+        <img src={hero} alt="Kids Kickboxing activity library shown on a laptop, tablet, phone and printed workbooks" width={1152} height={928} fetchPriority="high" decoding="async" className="mx-auto mt-10 w-full max-w-3xl" />
         <a href="#pricing" className="btn-cta mt-8 text-lg">Get My Kickboxing Drills Now</a>
         <p className="mt-5 text-sm text-muted-foreground">Basic includes 150+ activities · Premium includes the complete 300+ collection and all bonuses</p>
         <p className="mt-3 eyebrow text-muted-foreground">{OFFER}</p>
