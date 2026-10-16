@@ -16,3 +16,5 @@
 - Activity content is static JSON in `src/data/`, tagged `tier: basic|premium`. Why: content is product, not user data.
 - Every activity has its own unique photo mapped by id in `src/data/activity-images.json` (CDN asset URLs); never share one photo between activities. Why: user requirement for activity-specific images.
 - Content discipline is Kickboxing only; never reintroduce Muay Thai/MMA techniques (knees, elbows, clinch) or wording. Activity ids are legacy and kept stable. Why: favorites/progress are keyed by id.
+- Derive member access and branding authorization from approved purchase rows through the shared server entitlement calculation, not cached member flags; use the two existing curriculum flags for plan access. Why: revocations and bonus rules must apply to existing customers immediately without a redundant plans column.
+- ActivityCard derives its lock from member access on every surface. Why: favorites must enforce the same tier indicators as the library.

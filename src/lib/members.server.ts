@@ -12,12 +12,16 @@ export type Entitlement =
 export const BUNDLE_CODES = ["A107983920C"];
 
 export function entitlementFor(productName: string, productId: string, rawPayload = ""): Entitlement {
+  // Known checkout products take precedence over marketing names.
+  if (`${productId} ${rawPayload}`.includes("Q108064137U")) return "basic";
+  if (`${productId} ${rawPayload}`.includes("I108064159Q")) return "premium";
   // Optional explicit mapping: HOTMART_PRODUCT_MAP='{"123456":"premium","789":"progress"}'
   try {
     const raw = process.env["HOTMART_PRODUCT_MAP"];
     if (raw) {
       const map = JSON.parse(raw) as Record<string, Entitlement>;
-      if (map[productId]) return map[productId];
+      const value = map[productId];
+      if (value && ["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp"].includes(value)) return value;
     }
   } catch {
     /* ignore malformed map */
@@ -46,7 +50,8 @@ export async function getAdmin() {
 // Any approved purchase unlocks every extra area (upsells/order bumps are marketing only).
 // Only the activity library is tiered: Premium/Bundle unlock the 168 premium activities.
 export function flagsFor(entitlements: Iterable<string>) {
-  const ents = new Set(entitlements);
+  const allowed = new Set(["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp"]);
+  const ents = new Set([...entitlements].filter((entitlement) => allowed.has(entitlement)));
   const paid = ents.size > 0;
   const all = ents.has("bundle") || ents.has("premium");
   return {
@@ -60,15 +65,23 @@ export function flagsFor(entitlements: Iterable<string>) {
   };
 }
 
+export function flagsForPurchases(purchases: Iterable<{ entitlement: string; status: string }>) {
+  return flagsFor([...purchases].filter((p) => p.status === "approved").map((p) => p.entitlement));
+}
+
+export async function approvedFlags(memberId: string) {
+  const db = await getAdmin();
+  const { data, error } = await db.from("purchases").select("entitlement, status").eq("member_id", memberId);
+  if (error) throw new Error("Could not verify purchases");
+  return flagsForPurchases(data ?? []);
+}
+
 export async function recomputeMember(memberId: string) {
   const db = await getAdmin();
-  const { data } = await db
-    .from("purchases")
-    .select("entitlement")
-    .eq("member_id", memberId)
-    .eq("status", "approved");
-  await db
+  const flags = await approvedFlags(memberId);
+  const { error } = await db
     .from("members")
-    .update({ ...flagsFor((data ?? []).map((p) => p.entitlement)), updated_at: new Date().toISOString() })
+    .update({ ...flags, updated_at: new Date().toISOString() })
     .eq("id", memberId);
+  if (error) throw new Error("Could not update member access");
 }

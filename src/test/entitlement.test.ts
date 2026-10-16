@@ -22,7 +22,8 @@ describe("funnel products", () => {
     expect(entitlementFor("Custom Branded App Activation", "9")).toBe("customapp");
   });
 });
-import { flagsFor } from "@/lib/members.server";
+import { flagsFor, flagsForPurchases } from "@/lib/members.server";
+import { plans, planVisible } from "@/lib/plans";
 describe("flagsFor", () => {
   it("premium unlocks everything", () => {
     expect(Object.values(flagsFor(["premium"])).every(Boolean)).toBe(true);
@@ -38,5 +39,37 @@ describe("flagsFor", () => {
   });
   it("refunded (no approved) unlocks nothing", () => {
     expect(Object.values(flagsFor([])).some(Boolean)).toBe(false);
+  });
+  it.each(["progress", "rewards", "curriculum12", "fasttrack4", "customapp"])("approved %s unlocks every bonus without premium activities", (entitlement) => {
+    expect(flagsForPurchases([{ entitlement, status: "approved" }])).toEqual({
+      has_basic: true, has_premium: false, has_progress: true, has_rewards: true,
+      has_curriculum12: true, has_fasttrack4: true, has_custom_app: true,
+    });
+  });
+  it.each(["refunded", "chargebacked", "canceled", "revoked", "pending"])("%s purchase grants no access", (status) => {
+    expect(Object.values(flagsForPurchases([{ entitlement: "premium", status }])).some(Boolean)).toBe(false);
+  });
+  it("refunding premium preserves approved Basic and all bonuses", () => {
+    expect(flagsForPurchases([{ entitlement: "premium", status: "revoked" }, { entitlement: "basic", status: "approved" }])).toEqual(flagsFor(["basic"]));
+  });
+  it("refunding Basic does not downgrade an active Premium purchase", () => {
+    expect(flagsForPurchases([{ entitlement: "basic", status: "revoked" }, { entitlement: "premium", status: "approved" }])).toEqual(flagsFor(["premium"]));
+  });
+  it("unknown entitlements grant nothing", () => {
+    expect(Object.values(flagsFor(["unknown"])).some(Boolean)).toBe(false);
+  });
+  it("Basic checkout stays Basic even with marketing wording", () => {
+    expect(entitlementFor("Complete Kids Kickboxing", "Q108064137U")).toBe("basic");
+  });
+  it("Premium checkout grants Premium even with generic wording", () => {
+    expect(entitlementFor("Kids Kickboxing", "I108064159Q")).toBe("premium");
+  });
+  it("Basic customers can open every class plan, including both curricula", () => {
+    const access = { name: null, email: "test@example.com", basic: true, premium: false, progress: true, rewards: true, curriculum12: true, fasttrack4: true, customApp: true };
+    expect(plans.filter((p) => p.tier === "curriculum12" || p.tier === "fasttrack4").map((p) => p.weeks).sort((a, b) => a - b)).toEqual([4, 12]);
+    expect(plans.every((p) => planVisible(p, access))).toBe(true);
+  });
+  it("no customer access exposes no class plans", () => {
+    expect(plans.some((p) => planVisible(p, null))).toBe(false);
   });
 });

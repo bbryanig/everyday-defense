@@ -46,34 +46,38 @@ export const claimAccess = createServerFn({ method: "POST" })
     }
     const { data: m } = await db
       .from("members")
-      .select(`access_token, ${COLS}`)
-      .eq("email", data.email!.toLowerCase())
+      .select(`id, access_token, ${COLS}`)
+      .eq("email", data.email?.toLowerCase() ?? "")
       .maybeSingle();
-    if (!m || !anyAccess(m as unknown as Flags)) return { ok: false as const, reason: "pending" };
+    if (!m) return { ok: false as const, reason: "pending" };
+    const { approvedFlags } = await import("./members.server");
+    if (!anyAccess(await approvedFlags(m.id))) return { ok: false as const, reason: "pending" };
     return { ok: true as const, token: m.access_token };
   });
 
 export const getAccess = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string().regex(/^[a-f0-9]{48}$/) }).parse(d))
   .handler(async ({ data }): Promise<Access | null> => {
-    const { getAdmin } = await import("./members.server");
+    const { getAdmin, approvedFlags } = await import("./members.server");
     const db = await getAdmin();
     const { data: m } = await db
       .from("members")
-      .select(`name, email, ${COLS}`)
+      .select("id, name, email")
       .eq("access_token", data.token)
       .maybeSingle();
-    if (!m || !anyAccess(m as unknown as Flags)) return null;
+    if (!m) return null;
+    const flags = await approvedFlags(m.id);
+    if (!anyAccess(flags)) return null;
     return {
       name: m.name,
       email: m.email,
-      basic: m.has_basic,
-      premium: m.has_premium,
-      progress: m.has_progress,
-      rewards: m.has_rewards,
-      curriculum12: m.has_curriculum12,
-      fasttrack4: m.has_fasttrack4,
-      customApp: m.has_custom_app,
+      basic: flags.has_basic,
+      premium: flags.has_premium,
+      progress: flags.has_progress,
+      rewards: flags.has_rewards,
+      curriculum12: flags.has_curriculum12,
+      fasttrack4: flags.has_fasttrack4,
+      customApp: flags.has_custom_app,
     };
   });
 
@@ -88,14 +92,14 @@ export type CustomAppRequest = {
 };
 
 async function memberWithCustomApp(token: string) {
-  const { getAdmin } = await import("./members.server");
+  const { getAdmin, approvedFlags } = await import("./members.server");
   const db = await getAdmin();
   const { data: m } = await db
     .from("members")
-    .select("id, email, has_custom_app")
+    .select("id, email")
     .eq("access_token", token)
     .maybeSingle();
-  if (!m?.has_custom_app) throw new Error("Not allowed");
+  if (!m || !(await approvedFlags(m.id)).has_custom_app) throw new Error("Not allowed");
   return { db, id: m.id, email: m.email };
 }
 

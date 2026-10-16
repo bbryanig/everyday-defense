@@ -20,9 +20,9 @@ export function getPlan(id: string) {
 }
 
 import type { Access } from "./access.functions";
-/** Funnel programs only exist for buyers; premium plans show locked to basic buyers. */
+/** All class plans are included with any approved purchase. */
 export function planVisible(p: Plan, a: Access | null) {
   if (p.tier === "curriculum12") return !!a?.curriculum12;
   if (p.tier === "fasttrack4") return !!a?.fasttrack4;
-  return true;
+  return !!a?.basic;
 }

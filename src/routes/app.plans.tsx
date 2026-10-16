@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useContext } from "react";
-import { CalendarRange, Lock } from "lucide-react";
+import { CalendarRange } from "lucide-react";
 import { plans, planVisible } from "@/lib/plans";
 import { AccessContext } from "@/lib/access-context";
 
@@ -24,7 +24,6 @@ function PlansPage() {
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[...plans].filter((p) => planVisible(p, access)).sort((a, b) => Number(b.tier.length > 7) - Number(a.tier.length > 7)).map((p) => {
-          const locked = p.tier === "premium" && !access?.premium;
           return (
             <Link
               key={p.id}
@@ -32,11 +31,6 @@ function PlansPage() {
               params={{ planId: p.id }}
                 className="group relative flex flex-col rounded-xl border border-border bg-card p-4 transition hover:border-primary min-[380px]:p-5"
             >
-              {locked && (
-                  <span className="mb-2 flex w-fit items-center gap-1 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold min-[380px]:absolute min-[380px]:right-4 min-[380px]:top-4 min-[380px]:mb-0">
-                  <Lock className="h-3 w-3" /> Premium
-                </span>
-              )}
               {(p.tier === "curriculum12" || p.tier === "fasttrack4") && (
                 <span className="mb-2 w-fit rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase text-primary-foreground">Your program</span>
               )}

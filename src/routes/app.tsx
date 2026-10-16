@@ -58,9 +58,20 @@ function AppLayout() {
   }, [access, loadBrand]);
 
   useEffect(() => {
-    const token = localStorage.getItem(TOKEN_KEY);
-    if (!token) return setAccess(null);
-    fetchAccess({ data: { token } }).then(setAccess).catch(() => setAccess(null));
+    let active = true;
+    const refresh = () => {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) return setAccess(null);
+      fetchAccess({ data: { token } }).then((next) => { if (active) setAccess(next); }).catch(() => { if (active) setAccess(null); });
+    };
+    refresh();
+    window.addEventListener("focus", refresh);
+    const timer = window.setInterval(refresh, 60_000);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refresh);
+      window.clearInterval(timer);
+    };
   }, [fetchAccess]);
 
   useEffect(() => {
