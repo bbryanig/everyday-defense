@@ -1,0 +1,165 @@
+{
+ "badges": [
+  {
+   "id": "first-class",
+   "name": "First Class Complete",
+   "icon": "star",
+   "description": "Awarded after a student's very first full class.",
+   "howToEarn": "Complete one full kids class from warm-up to mat chat."
+  },
+  {
+   "id": "perfect-attendance",
+   "name": "Perfect Month",
+   "icon": "calendar",
+   "description": "For students who never miss a session.",
+   "howToEarn": "Attend every scheduled class for a full calendar month."
+  },
+  {
+   "id": "teep-master",
+   "name": "Front Kick Master",
+   "icon": "target",
+   "description": "The front kick is the most important weapon in kickboxing — this student owns it.",
+   "howToEarn": "Land 20 balanced front kicks on the bag in one session, both legs."
+  },
+  {
+   "id": "roundhouse-rocket",
+   "name": "Roundhouse Rocket",
+   "icon": "zap",
+   "description": "For a powerful, technical roundhouse kick.",
+   "howToEarn": "Demonstrate 10 roundhouse kicks per leg with correct hip turn and balance."
+  },
+  {
+   "id": "guard-of-steel",
+   "name": "Guard of Steel",
+   "icon": "shield",
+   "description": "Hands up, chin down — always.",
+   "howToEarn": "Keep a tight guard through an entire partner drill round without dropping hands."
+  },
+  {
+   "id": "pad-captain",
+   "name": "Pad Captain",
+   "icon": "users",
+   "description": "Trusted to hold pads for anyone in the class.",
+   "howToEarn": "Hold pads safely and call combinations for three different partners."
+  },
+  {
+   "id": "clinch-champion",
+   "name": "Combo Champion",
+   "icon": "swords",
+   "description": "Strong posture, strong defense, smart combinations.",
+   "howToEarn": "Win or draw 3 sparring defense rounds against different partners."
+  },
+  {
+   "id": "conditioning-beast",
+   "name": "Conditioning Beast",
+   "icon": "flame",
+   "description": "First to finish, last to quit.",
+   "howToEarn": "Complete the full class conditioning circuit without stopping."
+  },
+  {
+   "id": "respect-award",
+   "name": "Respect Award",
+   "icon": "heart",
+   "description": "The most important badge in the gym.",
+   "howToEarn": "Consistently show respect to coaches, partners and parents for a full month."
+  },
+  {
+   "id": "helper-hero",
+   "name": "Helper Hero",
+   "icon": "handshake",
+   "description": "Makes the whole gym better.",
+   "howToEarn": "Help a newer student learn a skill, or help set up and pack away equipment."
+  },
+  {
+   "id": "combo-creator",
+   "name": "Combo Creator",
+   "icon": "sparkles",
+   "description": "Builds their own combinations like a little coach.",
+   "howToEarn": "Invent and demonstrate a 4-strike combination that the class then trains."
+  },
+  {
+   "id": "focus-ninja",
+   "name": "Focus Ninja",
+   "icon": "eye",
+   "description": "Eyes on the coach, mind on the drill.",
+   "howToEarn": "Listen first time and stay focused for three full classes in a row."
+  }
+ ],
+ "systems": [
+  {
+   "id": "sticker-ladder",
+   "name": "The Sticker Ladder",
+   "bestFor": "Ages 4–6",
+   "description": "The simplest system that works: every child has a card on the wall. Earn a sticker each class for effort, listening or a new skill. Five stickers = choose the game at the end of class. Ten = a small prize from the gym box.",
+   "rules": [
+    "Stickers are for effort and behavior, never for 'being the best'",
+    "Every child earns at least one sticker per class",
+    "Let the child place their own sticker — the ritual matters",
+    "Reset the card each month so new students can catch up"
+   ]
+  },
+  {
+   "id": "nak-muay-points",
+   "name": "Kickboxer Points",
+   "bestFor": "Ages 7–9",
+   "description": "A class-wide points system. Students earn points for effort, helping others, remembering techniques and completing challenges. Points are read out at the end of class and tracked on a visible board.",
+   "rules": [
+    "1 point: great effort, first-time listening, helping a partner",
+    "3 points: demonstrating a technique correctly for the class",
+    "5 points: completing a weekly challenge",
+    "20 points: badge ceremony moment — award in front of everyone",
+    "Never remove points as punishment — points only go up"
+   ]
+  },
+  {
+   "id": "team-battle",
+   "name": "Team Battle Board",
+   "bestFor": "Ages 10–13",
+   "description": "Split the class into two or three teams for the month. Teams earn points through challenges, games and technical tasks. The winning team gets a privilege: choosing the music, leading the warm-up, or a friendly rematch.",
+   "rules": [
+    "Rebalance teams monthly so rivalries stay friendly",
+    "Award team points for individual acts of respect and effort",
+    "Include non-physical challenges (technique quizzes, pad-holding quality)",
+    "End every month with a fun finale event, not just a scoreboard"
+   ]
+  },
+  {
+   "id": "badge-ceremony",
+   "name": "Monthly Badge Ceremony",
+   "bestFor": "All ages",
+   "description": "Once a month, finish class 10 minutes early. Line the students up, call each badge winner forward, and present the badge with a handshake while the class cheers. Invite parents to watch. This ritual is the engine of the whole rewards system.",
+   "rules": [
+    "Every ceremony must include at least one badge per age group",
+    "Say exactly what the child did to earn it — specifics matter",
+    "Photograph the moment (with parent permission) for your gym's page",
+    "Keep it under 10 minutes so training stays the focus"
+   ]
+  }
+ ],
+ "ideas": [
+  {
+   "title": "Student of the Week",
+   "text": "One student per week gets their name on the board and leads the warm-up on the last class of the week. Rotate so every child gets a turn across the term."
+  },
+  {
+   "title": "The Golden Glove",
+   "text": "A single decorated glove that lives at the gym. Each week it goes home with the student who showed the best attitude — they bring it back next class and pass it on."
+  },
+  {
+   "title": "Skill Unlocks",
+   "text": "Tie new techniques to progress: students 'unlock' the spinning backfist or jumping kick demonstration only after earning specific badges. Makes the curriculum feel like a game."
+  },
+  {
+   "title": "Parent Shout-Outs",
+   "text": "Send one message per week to a parent naming something specific their child did well. Costs you 60 seconds and is the most powerful retention tool you have."
+  },
+  {
+   "title": "Birthday Round",
+   "text": "On a student's birthday, they pick the finisher game and the class sings after the mat chat. Zero cost, huge memory."
+  },
+  {
+   "title": "Attendance Streaks",
+   "text": "Celebrate streaks out loud: 5 classes in a row, 10, 20. Kids protect streaks fiercely — and parents do too."
+  }
+ ]
+}

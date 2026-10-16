@@ -8,3 +8,11 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- Member area lives under `/app` (client-only, `ssr: false`); change the `/` sales page only on explicit request. Why: it is the live funnel.
+- Access = private per-customer token in `members.access_token`, granted only by the verified Hotmart webhook (`/api/public/hotmart`, `X-HOTMART-HOTTOK`); no passwords or social login. Why: instant access on purchase, user rejected Google login.
+- `members`/`purchases` tables have RLS with no policies; only server functions via service role touch them. Why: tokens are secrets.
+- Activity content is static JSON in `src/data/`, tagged `tier: basic|premium`. Why: content is product, not user data.
+- Every activity has its own unique photo mapped by id in `src/data/activity-images.json` (CDN asset URLs); never share one photo between activities. Why: user requirement for activity-specific images.
+- Content discipline is Kickboxing only; never reintroduce Muay Thai/MMA techniques (knees, elbows, clinch) or wording. Activity ids are legacy and kept stable. Why: favorites/progress are keyed by id.
