@@ -84,7 +84,7 @@ function AppLayout() {
         <span className="truncate text-base font-bold uppercase tracking-wide">{branding.gym_name}</span>
       </span>
     ) : (
-      <img src={logo.url} alt="Kids Kickboxing Academy" width={164} height={80} className={`${cls} w-auto max-w-full object-contain object-left`} />
+      <img src={logo.url} alt="Kids Kickboxing Academy" width={600} height={226} className={`${cls} w-auto max-w-full object-contain object-left`} />
     );
 
   return (
