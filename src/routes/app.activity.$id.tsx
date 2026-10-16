@@ -8,9 +8,10 @@ import { techniqueImage } from "@/lib/technique-image";
 import { ActivityTimer } from "@/components/member/ActivityTimer";
 
 export const Route = createFileRoute("/app/activity/$id")({
-  head: ({ loaderData }) => {
-    const title = `${loaderData?.name ?? "Kickboxing Activity"} — Kids Kickboxing`;
-    const description = loaderData?.objective ?? "Kids Kickboxing activity instructions and safety notes.";
+  head: ({ params }) => {
+    const activity = getActivity(params.id);
+    const title = `${activity?.name ?? "Kickboxing Activity"} — Kids Kickboxing`;
+    const description = activity?.objective ?? "Kids Kickboxing activity instructions and safety notes.";
     return { meta: [
       { title },
       { name: "description", content: description },
