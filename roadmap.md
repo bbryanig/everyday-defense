@@ -4,7 +4,10 @@
 - [x] Verify activity count, unique photographs, tests, public text and the existing activity photo.
 - [x] Save a versioned audit report after verification.
 - [ ] Recheck the activity, favorites and progress in the authenticated member UI — blocked by unavailable customer access session; no purchase or access grants changed.
-- [ ] Technically load all 338 assigned images and compare underlying assets.
-- [ ] Reproduce and diagnose the four public navigation fetch errors; fix only verified defects.
-- [ ] Run relevant tests and check public desktop/mobile navigation and unauthorized access.
-- [ ] Save final technical QA report distinguishing live checks from unavailable authenticated checks.
+- [x] Technically load all 338 assigned images and compare underlying assets.
+- [x] Reproduce and diagnose public navigation fetch errors — external Utmify localhost tracking service unavailable; integration preserved.
+- [x] Run relevant tests and check public desktop/mobile navigation and unauthorized access.
+- [x] Save final technical QA report distinguishing live checks from unavailable authenticated checks.
+- [ ] Verify hosted tracking delivery — hosted preview redirected browser to Lovable login.
+- [ ] Verify real Hotmart grant/revoke flow — no legitimate approved purchase or member available.
+- [ ] Resolve email-only access recovery risk before release — changing this access flow requires an owner decision; current rules preserved.
