@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ArrowLeft, CheckCircle2, Heart, Lock } from "lucide-react";
-import { getActivity } from "@/lib/activities";
+import { getActivity, type Activity } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
 import { techniqueImage } from "@/lib/technique-image";
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/app/activity/$id")({
       { name: "twitter:card", content: "summary_large_image" },
     ] };
   },
-  loader: ({ params }) => {
+  loader: ({ params }): Activity => {
     const a = getActivity(params.id);
     if (!a) throw notFound();
     return a;
