@@ -1,0 +1,120 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { ArrowLeft, CheckCircle2, Heart, Lock } from "lucide-react";
+import { getActivity } from "@/lib/activities";
+import { useAccess } from "@/lib/access-context";
+import { useStoredList } from "@/lib/member-store";
+import { techniqueImage } from "@/lib/technique-image";
+import { ActivityTimer } from "@/components/member/ActivityTimer";
+
+export const Route = createFileRoute("/app/activity/$id")({
+  loader: ({ params }) => {
+    const a = getActivity(params.id);
+    if (!a) throw notFound();
+    return a;
+  },
+  component: ActivityPage,
+  notFoundComponent: () => (
+    <div className="py-20 text-center">
+      <p>Activity not found.</p>
+      <Link to="/app/library" className="text-primary underline">Back to library</Link>
+    </div>
+  ),
+  errorComponent: ({ error }) => <p role="alert">{(error as Error).message}</p>,
+});
+
+function Section({ title, items, ordered }: { title: string; items: string[]; ordered?: boolean }) {
+  const L = ordered ? "ol" : "ul";
+  return (
+    <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+      <h2 className="text-base">{title}</h2>
+      <L className={`mt-3 space-y-2 pl-5 text-sm leading-relaxed text-body ${ordered ? "list-decimal" : "list-disc"}`}>
+        {items.map((s, i) => <li key={i}>{s}</li>)}
+      </L>
+    </section>
+  );
+}
+
+function ActivityPage() {
+  const a = Route.useLoaderData();
+  const access = useAccess();
+  const fav = useStoredList("favorites");
+  const done = useStoredList("completed");
+  const recent = useStoredList("recent");
+  const locked = a.tier === "premium" && !access.premium;
+
+  useEffect(() => {
+    if (!locked) recent.pushRecent(a.id);
+  }, [a.id, locked]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (locked) {
+    return (
+      <div className="mx-auto max-w-lg rounded-xl bg-ink p-6 text-center text-ink-foreground min-[380px]:p-8 sm:rounded-2xl sm:p-10">
+        <Lock className="mx-auto h-10 w-10 text-primary" />
+        <h1 className="mt-4 text-2xl">Unlock the Complete Kids Kickboxing Library</h1>
+        <p className="mt-2 text-sm opacity-80">“{a.name}” is part of the Premium Plan.</p>
+        <a href="https://pay.hotmart.com/E107903531I?off=72bqrcek&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta mt-6 w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
+      </div>
+    );
+  }
+
+  const meta = [
+    ["Category", a.category],
+    ["Age Group", a.ageGroup],
+    ["Skill Level", a.level],
+    ["Class Goal", a.goal],
+    ["Duration", `${a.duration} min`],
+    ["Equipment", a.equipment.join(", ") || "None"],
+  ];
+
+  return (
+    <div className="space-y-6">
+      <Link to="/app/library" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+        <ArrowLeft className="h-4 w-4" /> Library
+      </Link>
+      {(() => { const img = techniqueImage(a); return (
+        <figure className="overflow-hidden rounded-2xl border bg-card">
+          <img src={img.src} alt={img.alt} width={1024} height={640} className="aspect-[16/10] w-full object-cover sm:aspect-[16/7]" />
+          <figcaption className="px-4 py-2 text-xs text-muted-foreground">Exercise example: {img.alt}</figcaption>
+        </figure>
+      ); })()}
+      <div className="rounded-xl bg-ink p-5 text-ink-foreground sm:rounded-2xl sm:p-8">
+        <p className="eyebrow text-primary">{a.category}</p>
+        <h1 className="mt-2 text-2xl sm:text-3xl">{a.name}</h1>
+        <p className="mt-3 max-w-2xl text-sm opacity-85">{a.objective}</p>
+        <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+          <button onClick={() => fav.toggle(a.id)} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink-soft px-4 py-2 text-sm sm:w-auto">
+            <Heart className={`h-4 w-4 ${fav.has(a.id) ? "fill-primary text-primary" : ""}`} />
+            {fav.has(a.id) ? "Saved to Favorites" : "Add to Favorites"}
+          </button>
+          <button onClick={() => done.toggle(a.id)} className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:w-auto ${done.has(a.id) ? "bg-primary" : "bg-ink-soft"}`}>
+            <CheckCircle2 className="h-4 w-4" /> {done.has(a.id) ? "Completed" : "Mark as Complete"}
+          </button>
+        </div>
+      </div>
+
+
+      <dl className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3">
+        {meta.map(([k, v]) => (
+          <div key={k} className="rounded-xl border bg-card p-4">
+            <dt className="eyebrow text-muted-foreground !text-[0.65rem]">{k}</dt>
+            <dd className="mt-1 break-words text-sm font-semibold">{v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+        <h2 className="text-base">Setup</h2>
+        <p className="mt-3 text-sm leading-relaxed text-body">{a.setup}</p>
+      </section>
+      <Section title="Step-by-Step Instructions" items={a.steps} ordered />
+      <div className="grid gap-6 md:grid-cols-2">
+        <Section title="Coaching Tips" items={a.tips} />
+        <Section title="Variations" items={a.variations} />
+      </div>
+      <Section title="Safety Notes" items={a.safety} />
+      <div className="h-24" aria-hidden />
+      <ActivityTimer minutes={a.duration} />
+    </div>
+  );
+}

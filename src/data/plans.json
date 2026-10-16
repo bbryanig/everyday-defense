@@ -1,0 +1,2102 @@
+[
+ {
+  "id": "first-steps-4-6",
+  "name": "First Steps (Ages 4–6)",
+  "tier": "basic",
+  "level": "Beginner",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "A gentle 4-week introduction for the youngest kickboxers: stance, balance, listening skills and lots of games.",
+  "sessions": [
+   {
+    "focus": "Stance & Balance",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-off-relay"
+     },
+     {
+      "label": "Skill Play",
+      "activity": "knee-the-meteor"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-teep-traffic-light"
+     },
+     {
+      "label": "Mini Challenge",
+      "activity": "guard-breach-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "reaction-reactor"
+     }
+    ]
+   },
+   {
+    "focus": "First Punches",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "statue-stance-sprints"
+     },
+     {
+      "label": "Skill Play",
+      "activity": "the-pad-tap-pivot"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-muay-thai-tightrope"
+     },
+     {
+      "label": "Mini Challenge",
+      "activity": "the-statue-teep-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "mirror-the-master"
+     }
+    ]
+   },
+   {
+    "focus": "First Kicks",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Skill Play",
+      "activity": "statue-strike-command"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-of-liberty-stance-stability"
+     },
+     {
+      "label": "Mini Challenge",
+      "activity": "the-firefly-teep-hunt"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shield-thief"
+     }
+    ]
+   },
+   {
+    "focus": "Moving & Listening",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "roundhouse-island-jump"
+     },
+     {
+      "label": "Skill Play",
+      "activity": "the-pad-tap-pivot"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "noodle-shield-defense"
+     },
+     {
+      "label": "Mini Challenge",
+      "activity": "the-relay-roundhouse-rally"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "reaction-reactor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "little-warriors-7-9",
+  "name": "Little Warriors (Ages 7–9)",
+  "tier": "basic",
+  "level": "Beginner",
+  "weeks": 6,
+  "minutes": 45,
+  "description": "Six weeks covering the fundamentals: guard, jab-cross, front kick, roundhouse basics and pad-holding safety.",
+  "sessions": [
+   {
+    "focus": "Guard & Stance",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-hula-hoop-hover"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-clinch-to-cross-counter"
+     },
+     {
+      "label": "Pad Time",
+      "activity": "the-guard-dog-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "muay-thai-minesweeper"
+     }
+    ]
+   },
+   {
+    "focus": "Jab & Cross",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-shadow-box-shuttle"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-punching-pendulum"
+     },
+     {
+      "label": "Pad Time",
+      "activity": "the-statue-builder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-teep-takedown-tower"
+     }
+    ]
+   },
+   {
+    "focus": "The Front Kick",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Footwork",
+      "activity": "shield-wall-pressure"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-punching-pendulum"
+     },
+     {
+      "label": "Pad Time",
+      "activity": "the-clinch-and-release-drill"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-guarded-crab-walk"
+     }
+    ]
+   },
+   {
+    "focus": "Roundhouse Basics",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-shadow-box-shuttle"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-guard-statue-game"
+     },
+     {
+      "label": "Pad Time",
+      "activity": "the-statue-builder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shield-thief"
+     }
+    ]
+   },
+   {
+    "focus": "Kick Combinations",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-shadow-stalker"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-lily-pad-guard"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-body-snatcher-drill"
+     },
+     {
+      "label": "Pad Time",
+      "activity": "the-guard-dog-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-guarded-crab-walk"
+     }
+    ]
+   },
+   {
+    "focus": "Putting It Together",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "statue-stance-sprints"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-pendulum-pivot"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-guard-statue-game"
+     },
+     {
+      "label": "Pad Time",
+      "activity": "the-clinch-and-release-drill"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "junior-strikers-10-12",
+  "name": "Junior Strikers (Ages 10–12)",
+  "tier": "basic",
+  "level": "Beginner",
+  "weeks": 6,
+  "minutes": 45,
+  "description": "A structured beginner course for older kids: full striking basics, bag work and partner drills.",
+  "sessions": [
+   {
+    "focus": "Fundamentals Review",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Technique",
+      "activity": "the-shadow-combo-builder"
+     },
+     {
+      "label": "Bag Rounds",
+      "activity": "echo-chamber-strike-back"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "the-statue-and-the-sculptor"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   },
+   {
+    "focus": "Combinations",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-off-relay"
+     },
+     {
+      "label": "Technique",
+      "activity": "the-muay-thai-simon-says-kru-says"
+     },
+     {
+      "label": "Bag Rounds",
+      "activity": "the-shadow-hunter-loop"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "clinch-control-knee-flow"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "reaction-reactor"
+     }
+    ]
+   },
+   {
+    "focus": "Kicks & Checks",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Technique",
+      "activity": "the-teep-timber-challenge"
+     },
+     {
+      "label": "Bag Rounds",
+      "activity": "the-roundhouse-clock"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "the-hook-and-roll-rhythm"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-teep-takedown-tower"
+     }
+    ]
+   },
+   {
+    "focus": "Kick & Combo Intro",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Technique",
+      "activity": "the-statue-of-liberty-stance-stability"
+     },
+     {
+      "label": "Bag Rounds",
+      "activity": "the-elephant-trunk-teep"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "the-great-wall-reset"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "combo-construction-crew"
+     }
+    ]
+   },
+   {
+    "focus": "Defense Basics",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "roundhouse-island-jump"
+     },
+     {
+      "label": "Technique",
+      "activity": "the-teep-traffic-light"
+     },
+     {
+      "label": "Bag Rounds",
+      "activity": "the-shin-guard-shield-wall"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "the-teep-bridge-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   },
+   {
+    "focus": "Showcase Week",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "roundhouse-island-jump"
+     },
+     {
+      "label": "Technique",
+      "activity": "the-teep-timber-challenge"
+     },
+     {
+      "label": "Bag Rounds",
+      "activity": "echo-chamber-strike-back"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "clinch-control-knee-flow"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "reaction-reactor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "bag-work-bootcamp",
+  "name": "Bag Work Bootcamp",
+  "tier": "basic",
+  "level": "Intermediate",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "Four weeks of heavy-bag focused classes that build power, conditioning and combo flow.",
+  "sessions": [
+   {
+    "focus": "Power Basics",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Bag Block",
+      "activity": "the-anchor-and-blast"
+     },
+     {
+      "label": "Bag Block 2",
+      "activity": "low-mid-high-flow"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-clinch-relay"
+     }
+    ]
+   },
+   {
+    "focus": "Combo Flow",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sync-strike-squads"
+     },
+     {
+      "label": "Bag Block",
+      "activity": "the-engine-room-sprint"
+     },
+     {
+      "label": "Bag Block 2",
+      "activity": "the-clinch-and-climb-burner"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-50-kick-firefight"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   },
+   {
+    "focus": "Combinations on the Bag",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Bag Block",
+      "activity": "the-shin-guard-shield-wall"
+     },
+     {
+      "label": "Bag Block 2",
+      "activity": "the-shadow-hunter-loop"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-teep-takedown-tower"
+     }
+    ]
+   },
+   {
+    "focus": "Power Test Week",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Bag Block",
+      "activity": "the-anchor-and-blast"
+     },
+     {
+      "label": "Bag Block 2",
+      "activity": "echo-chamber-strike-back"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-clinch-relay"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "games-night",
+  "name": "Games Night Pack",
+  "tier": "basic",
+  "level": "All Levels",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "Four high-energy class plans built around kickboxing games — perfect for Fridays, camps and birthday events.",
+  "sessions": [
+   {
+    "focus": "Team Battles",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Game 1",
+      "activity": "statue-of-the-warrior"
+     },
+     {
+      "label": "Game 2",
+      "activity": "the-kicking-carousel"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-clinch-anchor-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "noodle-ninja-defense"
+     }
+    ]
+   },
+   {
+    "focus": "Reaction Games",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Game 1",
+      "activity": "shield-thief"
+     },
+     {
+      "label": "Game 2",
+      "activity": "the-teep-takedown-tower"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-firefly-teep-hunt"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "mirror-the-master"
+     }
+    ]
+   },
+   {
+    "focus": "Skill Relays",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "march-of-the-nak-muay"
+     },
+     {
+      "label": "Game 1",
+      "activity": "the-kicking-carousel"
+     },
+     {
+      "label": "Game 2",
+      "activity": "muay-thai-minesweeper"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-clinch-anchor-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "noodle-ninja-defense"
+     }
+    ]
+   },
+   {
+    "focus": "Tournament Night",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-tank"
+     },
+     {
+      "label": "Game 1",
+      "activity": "the-kicking-carousel"
+     },
+     {
+      "label": "Game 2",
+      "activity": "the-teep-takedown-tower"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-relay-roundhouse-rally"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "defense-foundations",
+  "name": "Defense Foundations",
+  "tier": "basic",
+  "level": "Intermediate",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "Four weeks teaching kids to block, check, parry and move — building safe, confident defenders.",
+  "sessions": [
+   {
+    "focus": "The Guard",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Defense Skill",
+      "activity": "the-shield-step-off"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-hula-hoop-hover"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "the-turbo-engine-push"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   },
+   {
+    "focus": "Checking Kicks",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "statue-stance-sprints"
+     },
+     {
+      "label": "Defense Skill",
+      "activity": "the-mirror-defense-game"
+     },
+     {
+      "label": "Footwork",
+      "activity": "ladder-switch-hitter"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "gloves-to-gloves-the-high-five-combo"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   },
+   {
+    "focus": "Movement & Angles",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-tank"
+     },
+     {
+      "label": "Defense Skill",
+      "activity": "the-parry-pilot-drill"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-marching-tank"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "catch-and-counter-the-teep-defense"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-guarded-crab-walk"
+     }
+    ]
+   },
+   {
+    "focus": "Defense Under Pressure",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Defense Skill",
+      "activity": "the-parry-pilot-drill"
+     },
+     {
+      "label": "Footwork",
+      "activity": "the-rhythm-switch-rodeo"
+     },
+     {
+      "label": "Partner Work",
+      "activity": "catch-and-counter-the-teep-defense"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "conditioning-circuit",
+  "name": "Kids Conditioning Circuit",
+  "tier": "basic",
+  "level": "All Levels",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "Four weeks of fun conditioning classes that build strong, tireless young athletes without boring drills.",
+  "sessions": [
+   {
+    "focus": "Engine Builders",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-off-relay"
+     },
+     {
+      "label": "Circuit 1",
+      "activity": "guard-up-gauntlet"
+     },
+     {
+      "label": "Circuit 2",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Challenge",
+      "activity": "shield-marching-race"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "noodle-ninja-defense"
+     }
+    ]
+   },
+   {
+    "focus": "Leg Power",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Circuit 1",
+      "activity": "shield-wall-push-backs"
+     },
+     {
+      "label": "Circuit 2",
+      "activity": "guard-up-gauntlet"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-relay-roundhouse-rally"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   },
+   {
+    "focus": "Core & Balance",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Circuit 1",
+      "activity": "the-clinch-and-crunch-relay"
+     },
+     {
+      "label": "Circuit 2",
+      "activity": "the-50-kick-firefight"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-4-point-reaction-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "combo-construction-crew"
+     }
+    ]
+   },
+   {
+    "focus": "Full-Body Circuit",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-tank"
+     },
+     {
+      "label": "Circuit 1",
+      "activity": "the-clinch-and-crunch-relay"
+     },
+     {
+      "label": "Circuit 2",
+      "activity": "shield-squeeze-squat-jumps"
+     },
+     {
+      "label": "Challenge",
+      "activity": "the-gauntlet-of-50"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "clinch-knee-intro",
+  "name": "Kick Combinations Introduction",
+  "tier": "basic",
+  "level": "Intermediate",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "A safe, playful introduction to kick combinations and footwork for kids ready for the next step.",
+  "sessions": [
+   {
+    "focus": "Guard Position & Posture",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Combination Skill",
+      "activity": "the-clinch-counter-sequence"
+     },
+     {
+      "label": "Focus Mitt Work",
+      "activity": "the-statue-and-the-sculptor"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-50-kick-firefight"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shield-thief"
+     }
+    ]
+   },
+   {
+    "focus": "Straight Kicks",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Combination Skill",
+      "activity": "the-statue-clinch-game"
+     },
+     {
+      "label": "Focus Mitt Work",
+      "activity": "catch-and-counter-the-teep-defense"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "guard-up-gauntlet"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   },
+   {
+    "focus": "Footwork Movement",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "roundhouse-island-jump"
+     },
+     {
+      "label": "Combination Skill",
+      "activity": "the-clinch-bridge-builder"
+     },
+     {
+      "label": "Focus Mitt Work",
+      "activity": "the-great-wall-reset"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-50-kick-firefight"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   },
+   {
+    "focus": "Kickboxing Games",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Combination Skill",
+      "activity": "knee-the-balloon"
+     },
+     {
+      "label": "Focus Mitt Work",
+      "activity": "the-shield-and-spear"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "combo-construction-crew"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "advanced-striking",
+  "name": "Advanced Striking Systems",
+  "tier": "premium",
+  "level": "Advanced",
+  "weeks": 6,
+  "minutes": 45,
+  "description": "Premium 6-week course: advanced combos, setups, counters and ring craft for your most experienced kids.",
+  "sessions": [
+   {
+    "focus": "Combo Systems",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Advanced Technique",
+      "activity": "the-silent-ninja-combo-chain"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-tower-of-power-progression"
+     },
+     {
+      "label": "Pressure Test",
+      "activity": "guard-breach-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-librarian-s-challenge"
+     }
+    ]
+   },
+   {
+    "focus": "Setups & Fakes",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Advanced Technique",
+      "activity": "the-bulldozer-advance"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-tower-of-power-progression"
+     },
+     {
+      "label": "Pressure Test",
+      "activity": "the-statue-teep-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-kicking-carousel"
+     }
+    ]
+   },
+   {
+    "focus": "Counter Fighting",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-off-relay"
+     },
+     {
+      "label": "Advanced Technique",
+      "activity": "the-roundhouse-rocketship"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-hungry-hippo"
+     },
+     {
+      "label": "Pressure Test",
+      "activity": "the-counter-strike-relay"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "fortress-under-siege"
+     }
+    ]
+   },
+   {
+    "focus": "Kicks & Damage",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-ghost-counter-shadow-box"
+     },
+     {
+      "label": "Advanced Technique",
+      "activity": "the-shadow-combo-builder"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-rhythm-thief"
+     },
+     {
+      "label": "Pressure Test",
+      "activity": "the-nak-muay-navigator"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "combo-construction-crew"
+     }
+    ]
+   },
+   {
+    "focus": "Combination Entries",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-clinch-gatekeeper-drill"
+     },
+     {
+      "label": "Advanced Technique",
+      "activity": "noodle-shield-defense"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-statue-builder"
+     },
+     {
+      "label": "Pressure Test",
+      "activity": "the-firefly-teep-hunt"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-rhythm-rider-relay"
+     }
+    ]
+   },
+   {
+    "focus": "Fight Simulation",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "fortress-defense-drill"
+     },
+     {
+      "label": "Advanced Technique",
+      "activity": "the-teep-timber-challenge"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-hungry-hippo"
+     },
+     {
+      "label": "Pressure Test",
+      "activity": "the-nak-muay-navigator"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-counter-strike-carousel"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fight-team-prep",
+  "name": "Junior Fight Team Prep",
+  "tier": "premium",
+  "level": "Advanced",
+  "weeks": 8,
+  "minutes": 45,
+  "description": "An 8-week premium camp preparing junior athletes for their first interclub or junior bout.",
+  "sessions": [
+   {
+    "focus": "Assessment",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-tank"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-shield-wall-sprint"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Defense",
+      "activity": "the-turtle-shell-peek-a-boo"
+     },
+     {
+      "label": "Test",
+      "activity": "the-mirror-master-protocol"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "fortress-under-siege"
+     }
+    ]
+   },
+   {
+    "focus": "Weapons Sharp",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-shadow-stalker"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-clinch-logic-matrix"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-pad-holder-s-balance-beam"
+     },
+     {
+      "label": "Defense",
+      "activity": "noodle-ninja-lean-backs"
+     },
+     {
+      "label": "Test",
+      "activity": "the-wall-of-power-challenge-lights"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "fortress-under-siege"
+     }
+    ]
+   },
+   {
+    "focus": "Defense Systems",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-firefly-hunter"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-50-kick-firefight"
+     },
+     {
+      "label": "Defense",
+      "activity": "the-pendulum-parry"
+     },
+     {
+      "label": "Test",
+      "activity": "the-temple-guardian-escape"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-great-wall-of-teeps"
+     }
+    ]
+   },
+   {
+    "focus": "Kick Combo Battle",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-engine-room-relay"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-navigator-s-map"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Defense",
+      "activity": "the-pendulum-parry"
+     },
+     {
+      "label": "Test",
+      "activity": "the-statue-teep-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-teep-takedown-tower"
+     }
+    ]
+   },
+   {
+    "focus": "Conditioning Peak",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-nak-muay-compass"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-dragon-s-tail-tag"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-nak-muay-toll-booth"
+     },
+     {
+      "label": "Defense",
+      "activity": "the-clinch-compass"
+     },
+     {
+      "label": "Test",
+      "activity": "the-clinch-anchor-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-librarian-s-challenge"
+     }
+    ]
+   },
+   {
+    "focus": "Ring Craft",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-ghost-counter-shadow-box"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "reactionary-counters-drill"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "guard-up-gauntlet"
+     },
+     {
+      "label": "Defense",
+      "activity": "fortress-extraction"
+     },
+     {
+      "label": "Test",
+      "activity": "the-gauntlet-of-50"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-clinch-and-sprint-gauntlet"
+     }
+    ]
+   },
+   {
+    "focus": "Mock Bout",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-ghost-counter-shadow-box"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-clinch-and-release-drill"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-statue-of-ayutthaya"
+     },
+     {
+      "label": "Defense",
+      "activity": "the-clinch-neck-checker"
+     },
+     {
+      "label": "Test",
+      "activity": "the-clinch-anchor-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-teep-takedown-tower"
+     }
+    ]
+   },
+   {
+    "focus": "Taper & Mindset",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Pad Rounds",
+      "activity": "the-statue-builder"
+     },
+     {
+      "label": "Fight Conditioning",
+      "activity": "the-shadow-king-square"
+     },
+     {
+      "label": "Defense",
+      "activity": "the-invisible-shield-drill"
+     },
+     {
+      "label": "Test",
+      "activity": "the-pocket-defense-maze-mazes"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "noodle-ninja-defense"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "premium-games-vault",
+  "name": "Premium Games Vault",
+  "tier": "premium",
+  "level": "All Levels",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "Four class plans built from the premium games collection — fresh material your students have never seen.",
+  "sessions": [
+   {
+    "focus": "New Games Night 1",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Premium Game 1",
+      "activity": "the-guarded-crab-walk"
+     },
+     {
+      "label": "Premium Game 2",
+      "activity": "the-teep-takedown-tower"
+     },
+     {
+      "label": "Premium Challenge",
+      "activity": "the-relay-roundhouse-rally"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-shadow-syndicate-relay"
+     }
+    ]
+   },
+   {
+    "focus": "New Games Night 2",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Premium Game 1",
+      "activity": "the-librarian-s-challenge"
+     },
+     {
+      "label": "Premium Game 2",
+      "activity": "the-cobra-and-the-mongoose"
+     },
+     {
+      "label": "Premium Challenge",
+      "activity": "guard-breach-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-eight-limb-traffic-jam"
+     }
+    ]
+   },
+   {
+    "focus": "New Games Night 3",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-engine-room-relay"
+     },
+     {
+      "label": "Premium Game 1",
+      "activity": "reaction-reactor"
+     },
+     {
+      "label": "Premium Game 2",
+      "activity": "the-tactical-pocket-duel"
+     },
+     {
+      "label": "Premium Challenge",
+      "activity": "the-4-point-reaction-challenge"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-great-wall-of-teeps"
+     }
+    ]
+   },
+   {
+    "focus": "New Games Night 4",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Premium Game 1",
+      "activity": "the-teep-takedown-tower"
+     },
+     {
+      "label": "Premium Game 2",
+      "activity": "combo-construction-crew"
+     },
+     {
+      "label": "Premium Challenge",
+      "activity": "the-gauntlet-of-50"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-guarded-crab-walk"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "coach-skills-lab",
+  "name": "Coach's Skills Lab",
+  "tier": "premium",
+  "level": "Advanced",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "Four weeks of technical deep-dives: footwork mastery, feints, timing and advanced pad-holding for assistant coaches.",
+  "sessions": [
+   {
+    "focus": "Footwork Mastery",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sync-strike-squads"
+     },
+     {
+      "label": "Footwork Lab",
+      "activity": "the-pendulum-pivot"
+     },
+     {
+      "label": "Pad Lab",
+      "activity": "the-power-piston-press"
+     },
+     {
+      "label": "Application",
+      "activity": "the-shield-wall-advance-objective"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-clinch-relay"
+     }
+    ]
+   },
+   {
+    "focus": "Timing & Feints",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-eight-limb-scramble"
+     },
+     {
+      "label": "Footwork Lab",
+      "activity": "ladder-switch-hitter"
+     },
+     {
+      "label": "Pad Lab",
+      "activity": "the-navigator-s-map"
+     },
+     {
+      "label": "Application",
+      "activity": "the-counter-clockwork-combo"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "muay-thai-minesweeper"
+     }
+    ]
+   },
+   {
+    "focus": "Advanced Pad Holding",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-shadow-stalker"
+     },
+     {
+      "label": "Footwork Lab",
+      "activity": "neon-ninja-shadows"
+     },
+     {
+      "label": "Pad Lab",
+      "activity": "the-traffic-light-burner"
+     },
+     {
+      "label": "Application",
+      "activity": "the-wall-of-power-sprint"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-counter-strike-carousel"
+     }
+    ]
+   },
+   {
+    "focus": "Teaching & Correction",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "fortress-defense-drill"
+     },
+     {
+      "label": "Footwork Lab",
+      "activity": "the-marching-tank"
+     },
+     {
+      "label": "Pad Lab",
+      "activity": "the-firefly-hunter"
+     },
+     {
+      "label": "Application",
+      "activity": "the-shield-wall-advance-objective"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-cobra-and-the-mongoose"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mastery-12-week",
+  "name": "12-Week Kids Kickboxing Mastery Curriculum",
+  "tier": "curriculum12",
+  "level": "Beginner → Intermediate",
+  "weeks": 12,
+  "minutes": 50,
+  "description": "A complete week-by-week roadmap: from first stance to confident combinations, defense and a final review day. One full class per week, built from your activity library.",
+  "sessions": [
+   {
+    "focus": "Week 1 — Stance, Guard & Balance",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "statue-stance-sprints"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-lily-pad-guard"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-of-liberty-stance-stability"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-hungry-hippo"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-teep-erpillar-race"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   },
+   {
+    "focus": "Week 2 — Jab & Cross",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-off-relay"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-compass-drill"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-guard-statue-game"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "mirror-image-combo-construction"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "clinch-knee-sprints"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shield-thief"
+     }
+    ]
+   },
+   {
+    "focus": "Week 3 — Footwork & Distance",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "mirror-shadow-clinch-prep"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "ladder-switch-hitter"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-clinch-and-release-drill"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-clinch-relay"
+     }
+    ]
+   },
+   {
+    "focus": "Week 4 — Front Kick (Push Kick)",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "guard-dog-circle"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-flamingo-teep-challenge"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-shield-wall-sprint"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "shadow-sprint-reaction"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "noodle-ninja-defense"
+     }
+    ]
+   },
+   {
+    "focus": "Week 5 — Roundhouse Kick",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "roundhouse-island-jump"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "shield-wall-pressure"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "shield-wall-rhythm"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "muay-thai-relay-races"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "shield-wall-push-backs"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "muay-thai-minesweeper"
+     }
+    ]
+   },
+   {
+    "focus": "Week 6 — Defense: Blocks & Checks",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-shadow-stalker"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-sticky-toe-tightrope"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-of-liberty-teep-defense"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "reactionary-counters-drill"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-stadium-circuit"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-guarded-crab-walk"
+     }
+    ]
+   },
+   {
+    "focus": "Week 7 — Hooks, Uppercuts & Combos",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-guard-gatekeeper"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-pendulum-pivot"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-punching-pendulum"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-traffic-light-burner"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-clinch-and-crunch-relay"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "mirror-the-master"
+     }
+    ]
+   },
+   {
+    "focus": "Week 8 — Kick Combinations",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "march-of-the-nak-muay"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-shadow-box-shuttle"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-clinch-game"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-statue-builder"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "statue-stance-hold-down"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-kicking-carousel"
+     }
+    ]
+   },
+   {
+    "focus": "Week 9 — Pad Rhythm & Combinations",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sync-strike-squads"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-hula-hoop-hover"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-secret-code-combo"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-power-piston-press"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-50-kick-firefight"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shadow-box-tag"
+     }
+    ]
+   },
+   {
+    "focus": "Week 10 — Defense to Counter",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-tank"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-marching-tank"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-shield-wall-covering-up"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-pad-work-carousel"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "guard-up-gauntlet"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "combo-construction-crew"
+     }
+    ]
+   },
+   {
+    "focus": "Week 11 — Partner Skills & Control",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-elbow-escape-room"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-rhythm-switch-rodeo"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-mirror-the-shadow"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-guard-dog-challenge"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "shield-squeeze-squat-jumps"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-teep-takedown-tower"
+     }
+    ]
+   },
+   {
+    "focus": "Week 12 — Review & Grading Day",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-statue-stance-race"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-noodle-guard-bridge"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-teep-challenge"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-teep-bridge-challenge"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-shadow-box-shuffle"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "reaction-reactor"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fast-track-4-week",
+  "name": "4-Week Kids Kickboxing Fast-Track",
+  "tier": "fasttrack4",
+  "level": "Beginner",
+  "weeks": 4,
+  "minutes": 45,
+  "description": "A focused 4-week plan to launch a new kids group or refresh an existing one fast: fundamentals, kicks, defense and a showcase class.",
+  "sessions": [
+   {
+    "focus": "Week 1 — Stance, Guard & First Punches",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "statue-stance-sprints"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-lily-pad-guard"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-of-liberty-stance-stability"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-hungry-hippo"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-teep-erpillar-race"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "statue-of-the-warrior"
+     }
+    ]
+   },
+   {
+    "focus": "Week 2 — Front Kick & Roundhouse",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "the-teep-off-relay"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "the-compass-drill"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-flamingo-teep-challenge"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "mirror-image-combo-construction"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "clinch-knee-sprints"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "shield-thief"
+     }
+    ]
+   },
+   {
+    "focus": "Week 3 — Defense & Combinations",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "clinch-mirror-tag"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "mirror-shadow-clinch-prep"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-statue-of-liberty-teep-defense"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "the-clinch-and-release-drill"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "the-8-limb-ladder"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "the-clinch-relay"
+     }
+    ]
+   },
+   {
+    "focus": "Week 4 — Combos & Showcase Class",
+    "blocks": [
+     {
+      "label": "Warm-Up",
+      "activity": "sensei-says-muay-thai-edition"
+     },
+     {
+      "label": "Footwork & Coordination",
+      "activity": "ladder-switch-hitter"
+     },
+     {
+      "label": "Main Skill",
+      "activity": "the-shield-wall-sprint"
+     },
+     {
+      "label": "Pads & Partners",
+      "activity": "muay-thai-relay-races"
+     },
+     {
+      "label": "Conditioning",
+      "activity": "shadow-sprint-reaction"
+     },
+     {
+      "label": "Game Finisher",
+      "activity": "noodle-ninja-defense"
+     }
+    ]
+   }
+  ]
+ }
+]

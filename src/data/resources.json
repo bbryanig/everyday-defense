@@ -1,0 +1,271 @@
+[
+ {
+  "id": "class-setup-checklist",
+  "type": "checklist",
+  "tier": "basic",
+  "name": "Pre-Class Setup Checklist",
+  "description": "Run through this before every kids class so the session starts safe, on time and stress-free.",
+  "items": [
+   "Training area swept and free of obstacles, water and loose equipment",
+   "Bags, pads and gloves counted and inspected for tears or broken straps",
+   "First-aid kit stocked and emergency contact list accessible",
+   "Attendance sheet or check-in system ready",
+   "Today's class plan printed or open on your device",
+   "Water station set up and visible to students",
+   "Parent viewing area tidy and walkways clear",
+   "Music or timer tested and ready",
+   "Assistant coach briefed on today's plan and their role",
+   "Toilet and changing facilities checked and clean"
+  ]
+ },
+ {
+  "id": "new-student-checklist",
+  "type": "checklist",
+  "tier": "basic",
+  "name": "New Student First-Class Checklist",
+  "description": "Everything to cover when a new child joins your kids kickboxing program.",
+  "items": [
+   "Welcome the child by name and introduce them to one friendly training buddy",
+   "Confirm registration form, waiver and medical notes are complete",
+   "Show the child where water, toilets and the parent area are",
+   "Explain the three gym rules: listen, respect, have fun",
+   "Teach the basic stance and guard in a 2-minute side session",
+   "Pair them with an experienced junior for partner drills",
+   "Check in with the child mid-class: 'How are you feeling?'",
+   "Give them one specific piece of praise in front of the group",
+   "Speak with the parent after class: how it went and what comes next",
+   "Log the child's name, age and any notes in your student records"
+  ]
+ },
+ {
+  "id": "safety-audit-checklist",
+  "type": "checklist",
+  "tier": "basic",
+  "name": "Monthly Safety & Equipment Audit",
+  "description": "A monthly walk-through to keep your kids program safe and your equipment in top condition.",
+  "items": [
+   "Inspect every heavy bag: chains, straps, stitching and filling",
+   "Check all pads for cracked foam, loose handles and worn velcro",
+   "Replace any gloves with flattened padding or broken wrist straps",
+   "Test mats for gaps, tears and slipping; re-tape joins if needed",
+   "Verify first-aid kit contents and expiry dates",
+   "Review incident log and follow up on any open items",
+   "Confirm emergency exits are clear and signage is visible",
+   "Check insurance and coaching certifications are current",
+   "Review child-safeguarding policy with all staff and assistants",
+   "Update parent emergency contact list"
+  ]
+ },
+ {
+  "id": "grading-readiness-checklist",
+  "type": "checklist",
+  "tier": "premium",
+  "name": "Student Grading Readiness Checklist",
+  "description": "Use this to decide if a student is ready to move up a level — and to show parents exactly why.",
+  "items": [
+   "Holds a stable stance and guard without reminders",
+   "Throws jab, cross and hook with correct hip rotation",
+   "Delivers roundhouse kick and returns to stance under control",
+   "Performs front kick with balance on both legs",
+   "Checks kicks and keeps hands up consistently",
+   "Shows safe, controlled technique in partner drills",
+   "Listens first time and follows class rules without prompting",
+   "Shows respect to coaches, partners and parents",
+   "Attends regularly (at least 2 classes per week for the last 8 weeks)",
+   "Can demonstrate this level's full combo from memory"
+  ]
+ },
+ {
+  "id": "tournament-day-checklist",
+  "type": "checklist",
+  "tier": "premium",
+  "name": "Interclub / Tournament Day Checklist",
+  "description": "The complete coach's checklist for taking a kids team to an interclub or junior event.",
+  "items": [
+   "Confirm weigh-in times, rules and age/weight brackets with the organizer",
+   "Collect signed parent consent forms for every competing child",
+   "Pack team gloves, shin guards, headgear and mouthguards (plus spares)",
+   "Pack first-aid kit, ice packs and any student medications",
+   "Prepare corner kit: water bottles, towels, stool and sponge",
+   "Brief parents on schedule, venue rules and pickup times",
+   "Brief kids on rules, sportsmanship and what to expect",
+   "Plan warm-up times for each child before their bout",
+   "Assign a corner team and a parent liaison for the day",
+   "Debrief every child after their bout — effort first, result second"
+  ]
+ },
+ {
+  "id": "parent-meeting-checklist",
+  "type": "checklist",
+  "tier": "premium",
+  "name": "Parent Progress Meeting Checklist",
+  "description": "Structure for a 10-minute parent meeting that builds trust and keeps students enrolled.",
+  "items": [
+   "Review the student's attendance and progress notes before the meeting",
+   "Open with two specific things the child does well",
+   "Show one skill the child has recently unlocked",
+   "Explain what the child is working toward next",
+   "Raise any concerns gently, with a clear plan to address them",
+   "Ask the parent what changes they've noticed at home",
+   "Confirm the child's schedule and any upcoming events",
+   "End with a genuine thank-you and a next check-in date"
+  ]
+ },
+ {
+  "id": "weekly-class-planner",
+  "type": "planner",
+  "tier": "basic",
+  "name": "Weekly Class Planner",
+  "description": "Plan your week of kids classes: pick a focus, choose activities from your library and add your own notes. Saved automatically on this device.",
+  "fields": [
+   {
+    "key": "week",
+    "label": "Week / dates",
+    "placeholder": "e.g. Week 3 — Oct 13 to Oct 17"
+   },
+   {
+    "key": "theme",
+    "label": "Weekly theme",
+    "placeholder": "e.g. Front kick week — balance and distance"
+   },
+   {
+    "key": "monday",
+    "label": "Monday class",
+    "placeholder": "Warm-up, main skill, game…"
+   },
+   {
+    "key": "tuesday",
+    "label": "Tuesday class",
+    "placeholder": "Warm-up, main skill, game…"
+   },
+   {
+    "key": "wednesday",
+    "label": "Wednesday class",
+    "placeholder": "Warm-up, main skill, game…"
+   },
+   {
+    "key": "thursday",
+    "label": "Thursday class",
+    "placeholder": "Warm-up, main skill, game…"
+   },
+   {
+    "key": "friday",
+    "label": "Friday class",
+    "placeholder": "Warm-up, main skill, game…"
+   },
+   {
+    "key": "saturday",
+    "label": "Saturday class",
+    "placeholder": "Warm-up, main skill, game…"
+   },
+   {
+    "key": "notes",
+    "label": "Notes for the week",
+    "placeholder": "Birthdays, gradings, kids to watch…"
+   }
+  ]
+ },
+ {
+  "id": "session-planner",
+  "type": "planner",
+  "tier": "basic",
+  "name": "Single Session Planner",
+  "description": "Build one class from warm-up to cool-down. Saved automatically on this device.",
+  "fields": [
+   {
+    "key": "date",
+    "label": "Date & class",
+    "placeholder": "e.g. Tue Oct 14 — Little Warriors 7–9"
+   },
+   {
+    "key": "goal",
+    "label": "Session goal",
+    "placeholder": "e.g. Every child lands 10 controlled front kicks"
+   },
+   {
+    "key": "warmup",
+    "label": "Warm-up (5–10 min)",
+    "placeholder": "Which warm-up activity?"
+   },
+   {
+    "key": "skill",
+    "label": "Main skill block (15 min)",
+    "placeholder": "Technique + drill"
+   },
+   {
+    "key": "application",
+    "label": "Application (10 min)",
+    "placeholder": "Pad work, bag work or partner drill"
+   },
+   {
+    "key": "game",
+    "label": "Game finisher (5–10 min)",
+    "placeholder": "Which game?"
+   },
+   {
+    "key": "cooldown",
+    "label": "Cool-down & mat chat",
+    "placeholder": "Stretch + one takeaway question"
+   },
+   {
+    "key": "notes",
+    "label": "Coach notes",
+    "placeholder": "Who needs extra help, what to repeat…"
+   }
+  ]
+ },
+ {
+  "id": "student-progress-planner",
+  "type": "planner",
+  "tier": "premium",
+  "name": "Student Development Planner",
+  "description": "Track one student's goals, strengths and next steps over a term. Saved automatically on this device.",
+  "fields": [
+   {
+    "key": "student",
+    "label": "Student name & age group",
+    "placeholder": "e.g. Mia, 8 — Little Warriors"
+   },
+   {
+    "key": "term",
+    "label": "Term / period",
+    "placeholder": "e.g. Autumn term 2026"
+   },
+   {
+    "key": "strengths",
+    "label": "Current strengths",
+    "placeholder": "What do they do well?"
+   },
+   {
+    "key": "improve",
+    "label": "Areas to develop",
+    "placeholder": "What needs work?"
+   },
+   {
+    "key": "goal1",
+    "label": "Goal 1",
+    "placeholder": "e.g. Check kicks without dropping hands"
+   },
+   {
+    "key": "goal2",
+    "label": "Goal 2",
+    "placeholder": "e.g. Lead the warm-up once this term"
+   },
+   {
+    "key": "goal3",
+    "label": "Goal 3",
+    "placeholder": "e.g. First interclub bout"
+   },
+   {
+    "key": "actions",
+    "label": "Coach actions",
+    "placeholder": "Drills, pairings and extras to help them"
+   },
+   {
+    "key": "review",
+    "label": "End-of-term review",
+    "placeholder": "Fill in at the end of the term"
+   }
+  ]
+ }
+]

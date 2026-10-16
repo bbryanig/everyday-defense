@@ -10,33 +10,245 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccessRouteImport } from './routes/access'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as Downsell1RouteImport } from './routes/downsell-1'
+import { Route as Upsell1RouteImport } from './routes/upsell-1'
+import { Route as Upsell2RouteImport } from './routes/upsell-2'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppCustomAppRouteImport } from './routes/app.custom-app'
+import { Route as AppFavoritesRouteImport } from './routes/app.favorites'
+import { Route as AppLibraryRouteImport } from './routes/app.library'
+import { Route as AppPlansRouteImport } from './routes/app.plans'
+import { Route as AppProgressRouteImport } from './routes/app.progress'
+import { Route as AppResourcesRouteImport } from './routes/app.resources'
+import { Route as AppRewardsRouteImport } from './routes/app.rewards'
+import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmart'
+import { Route as AppActivityIdRouteImport } from './routes/app.activity.$id'
+import { Route as AppPlanPlanIdRouteImport } from './routes/app.plan.$planId'
+import { Route as AppResourceResourceIdRouteImport } from './routes/app.resource.$resourceId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccessRoute = AccessRouteImport.update({
+  id: '/access',
+  path: '/access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Downsell1Route = Downsell1RouteImport.update({
+  id: '/downsell-1',
+  path: '/downsell-1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Upsell1Route = Upsell1RouteImport.update({
+  id: '/upsell-1',
+  path: '/upsell-1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Upsell2Route = Upsell2RouteImport.update({
+  id: '/upsell-2',
+  path: '/upsell-2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCustomAppRoute = AppCustomAppRouteImport.update({
+  id: '/custom-app',
+  path: '/custom-app',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFavoritesRoute = AppFavoritesRouteImport.update({
+  id: '/favorites',
+  path: '/favorites',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppLibraryRoute = AppLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPlansRoute = AppPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProgressRoute = AppProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppResourcesRoute = AppResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRewardsRoute = AppRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => AppRoute,
+} as any)
+const ApiPublicHotmartRoute = ApiPublicHotmartRouteImport.update({
+  id: '/api/public/hotmart',
+  path: '/api/public/hotmart',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppActivityIdRoute = AppActivityIdRouteImport.update({
+  id: '/activity/$id',
+  path: '/activity/$id',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPlanPlanIdRoute = AppPlanPlanIdRouteImport.update({
+  id: '/plan/$planId',
+  path: '/plan/$planId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppResourceResourceIdRoute = AppResourceResourceIdRouteImport.update({
+  id: '/resource/$resourceId',
+  path: '/resource/$resourceId',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
+  '/app': typeof AppRouteWithChildren
+  '/downsell-1': typeof Downsell1Route
+  '/upsell-1': typeof Upsell1Route
+  '/upsell-2': typeof Upsell2Route
+  '/app/custom-app': typeof AppCustomAppRoute
+  '/app/favorites': typeof AppFavoritesRoute
+  '/app/library': typeof AppLibraryRoute
+  '/app/plans': typeof AppPlansRoute
+  '/app/progress': typeof AppProgressRoute
+  '/app/resources': typeof AppResourcesRoute
+  '/app/rewards': typeof AppRewardsRoute
+  '/app/': typeof AppIndexRoute
+  '/api/public/hotmart': typeof ApiPublicHotmartRoute
+  '/app/activity/$id': typeof AppActivityIdRoute
+  '/app/plan/$planId': typeof AppPlanPlanIdRoute
+  '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
+  '/downsell-1': typeof Downsell1Route
+  '/upsell-1': typeof Upsell1Route
+  '/upsell-2': typeof Upsell2Route
+  '/app/custom-app': typeof AppCustomAppRoute
+  '/app/favorites': typeof AppFavoritesRoute
+  '/app/library': typeof AppLibraryRoute
+  '/app/plans': typeof AppPlansRoute
+  '/app/progress': typeof AppProgressRoute
+  '/app/resources': typeof AppResourcesRoute
+  '/app/rewards': typeof AppRewardsRoute
+  '/app': typeof AppIndexRoute
+  '/api/public/hotmart': typeof ApiPublicHotmartRoute
+  '/app/activity/$id': typeof AppActivityIdRoute
+  '/app/plan/$planId': typeof AppPlanPlanIdRoute
+  '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/access': typeof AccessRoute
+  '/app': typeof AppRouteWithChildren
+  '/downsell-1': typeof Downsell1Route
+  '/upsell-1': typeof Upsell1Route
+  '/upsell-2': typeof Upsell2Route
+  '/app/custom-app': typeof AppCustomAppRoute
+  '/app/favorites': typeof AppFavoritesRoute
+  '/app/library': typeof AppLibraryRoute
+  '/app/plans': typeof AppPlansRoute
+  '/app/progress': typeof AppProgressRoute
+  '/app/resources': typeof AppResourcesRoute
+  '/app/rewards': typeof AppRewardsRoute
+  '/app/': typeof AppIndexRoute
+  '/api/public/hotmart': typeof ApiPublicHotmartRoute
+  '/app/activity/$id': typeof AppActivityIdRoute
+  '/app/plan/$planId': typeof AppPlanPlanIdRoute
+  '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/access'
+    | '/app'
+    | '/downsell-1'
+    | '/upsell-1'
+    | '/upsell-2'
+    | '/app/custom-app'
+    | '/app/favorites'
+    | '/app/library'
+    | '/app/plans'
+    | '/app/progress'
+    | '/app/resources'
+    | '/app/rewards'
+    | '/app/'
+    | '/api/public/hotmart'
+    | '/app/activity/$id'
+    | '/app/plan/$planId'
+    | '/app/resource/$resourceId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/access'
+    | '/downsell-1'
+    | '/upsell-1'
+    | '/upsell-2'
+    | '/app/custom-app'
+    | '/app/favorites'
+    | '/app/library'
+    | '/app/plans'
+    | '/app/progress'
+    | '/app/resources'
+    | '/app/rewards'
+    | '/app'
+    | '/api/public/hotmart'
+    | '/app/activity/$id'
+    | '/app/plan/$planId'
+    | '/app/resource/$resourceId'
+  id:
+    | '__root__'
+    | '/'
+    | '/access'
+    | '/app'
+    | '/downsell-1'
+    | '/upsell-1'
+    | '/upsell-2'
+    | '/app/custom-app'
+    | '/app/favorites'
+    | '/app/library'
+    | '/app/plans'
+    | '/app/progress'
+    | '/app/resources'
+    | '/app/rewards'
+    | '/app/'
+    | '/api/public/hotmart'
+    | '/app/activity/$id'
+    | '/app/plan/$planId'
+    | '/app/resource/$resourceId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccessRoute: typeof AccessRoute
+  AppRoute: typeof AppRouteWithChildren
+  Downsell1Route: typeof Downsell1Route
+  Upsell1Route: typeof Upsell1Route
+  Upsell2Route: typeof Upsell2Route
+  ApiPublicHotmartRoute: typeof ApiPublicHotmartRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +260,166 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/access': {
+      id: '/access'
+      path: '/access'
+      fullPath: '/access'
+      preLoaderRoute: typeof AccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/downsell-1': {
+      id: '/downsell-1'
+      path: '/downsell-1'
+      fullPath: '/downsell-1'
+      preLoaderRoute: typeof Downsell1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upsell-1': {
+      id: '/upsell-1'
+      path: '/upsell-1'
+      fullPath: '/upsell-1'
+      preLoaderRoute: typeof Upsell1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/upsell-2': {
+      id: '/upsell-2'
+      path: '/upsell-2'
+      fullPath: '/upsell-2'
+      preLoaderRoute: typeof Upsell2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/custom-app': {
+      id: '/app/custom-app'
+      path: '/custom-app'
+      fullPath: '/app/custom-app'
+      preLoaderRoute: typeof AppCustomAppRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/favorites': {
+      id: '/app/favorites'
+      path: '/favorites'
+      fullPath: '/app/favorites'
+      preLoaderRoute: typeof AppFavoritesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/library': {
+      id: '/app/library'
+      path: '/library'
+      fullPath: '/app/library'
+      preLoaderRoute: typeof AppLibraryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/plans': {
+      id: '/app/plans'
+      path: '/plans'
+      fullPath: '/app/plans'
+      preLoaderRoute: typeof AppPlansRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/progress': {
+      id: '/app/progress'
+      path: '/progress'
+      fullPath: '/app/progress'
+      preLoaderRoute: typeof AppProgressRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/resources': {
+      id: '/app/resources'
+      path: '/resources'
+      fullPath: '/app/resources'
+      preLoaderRoute: typeof AppResourcesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/rewards': {
+      id: '/app/rewards'
+      path: '/rewards'
+      fullPath: '/app/rewards'
+      preLoaderRoute: typeof AppRewardsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/api/public/hotmart': {
+      id: '/api/public/hotmart'
+      path: '/api/public/hotmart'
+      fullPath: '/api/public/hotmart'
+      preLoaderRoute: typeof ApiPublicHotmartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/activity/$id': {
+      id: '/app/activity/$id'
+      path: '/activity/$id'
+      fullPath: '/app/activity/$id'
+      preLoaderRoute: typeof AppActivityIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/plan/$planId': {
+      id: '/app/plan/$planId'
+      path: '/plan/$planId'
+      fullPath: '/app/plan/$planId'
+      preLoaderRoute: typeof AppPlanPlanIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/resource/$resourceId': {
+      id: '/app/resource/$resourceId'
+      path: '/resource/$resourceId'
+      fullPath: '/app/resource/$resourceId'
+      preLoaderRoute: typeof AppResourceResourceIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppCustomAppRoute: typeof AppCustomAppRoute
+  AppFavoritesRoute: typeof AppFavoritesRoute
+  AppLibraryRoute: typeof AppLibraryRoute
+  AppPlansRoute: typeof AppPlansRoute
+  AppProgressRoute: typeof AppProgressRoute
+  AppResourcesRoute: typeof AppResourcesRoute
+  AppRewardsRoute: typeof AppRewardsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppActivityIdRoute: typeof AppActivityIdRoute
+  AppPlanPlanIdRoute: typeof AppPlanPlanIdRoute
+  AppResourceResourceIdRoute: typeof AppResourceResourceIdRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppCustomAppRoute: AppCustomAppRoute,
+  AppFavoritesRoute: AppFavoritesRoute,
+  AppLibraryRoute: AppLibraryRoute,
+  AppPlansRoute: AppPlansRoute,
+  AppProgressRoute: AppProgressRoute,
+  AppResourcesRoute: AppResourcesRoute,
+  AppRewardsRoute: AppRewardsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppActivityIdRoute: AppActivityIdRoute,
+  AppPlanPlanIdRoute: AppPlanPlanIdRoute,
+  AppResourceResourceIdRoute: AppResourceResourceIdRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccessRoute: AccessRoute,
+  AppRoute: AppRouteWithChildren,
+  Downsell1Route: Downsell1Route,
+  Upsell1Route: Upsell1Route,
+  Upsell2Route: Upsell2Route,
+  ApiPublicHotmartRoute: ApiPublicHotmartRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
