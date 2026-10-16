@@ -66,7 +66,7 @@ function ActivityPage() {
         <Lock className="mx-auto h-10 w-10 text-primary" />
         <h1 className="mt-4 text-2xl">Unlock the Complete Kids Kickboxing Library</h1>
         <p className="mt-2 text-sm opacity-80">“{a.name}” is part of the Premium Plan.</p>
-        <a href="https://pay.hotmart.com/E107903531I?off=72bqrcek&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta mt-6 w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
+        <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta mt-6 w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
       </div>
     );
   }

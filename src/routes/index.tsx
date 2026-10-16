@@ -179,7 +179,7 @@ function Index() {
             <ul className="mt-6 space-y-3">
               {basic.map((f) => <li key={f} className="flex gap-3 font-light"><Check className="mt-0.5 size-5 shrink-0 text-primary" />{f}</li>)}
             </ul>
-            <a href="https://pay.hotmart.com/K107903264S?off=kfq9201o&checkoutMode=10" className="mt-8 flex w-full items-center justify-center rounded-lg border-2 border-foreground py-4 font-display uppercase transition-colors hover:bg-foreground hover:text-background">Choose Basic</a>
+            <a href="https://pay.hotmart.com/Q108064137U?off=4ilv8pvr&checkoutMode=10" className="mt-8 flex w-full items-center justify-center rounded-lg border-2 border-foreground py-4 font-display uppercase transition-colors hover:bg-foreground hover:text-background">Choose Basic</a>
           </div>
           <div className="relative rounded-2xl border-2 border-gold bg-ink p-8 text-ink-foreground shadow-2xl">
             <p className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-5 py-2 eyebrow text-primary-foreground">Best Value — Most Popular</p>
@@ -194,7 +194,7 @@ function Index() {
             <ul className="mt-6 space-y-3">
               {premium.map((f) => <li key={f} className="flex gap-3 font-light"><Check className="mt-0.5 size-5 shrink-0 text-gold" />{f}</li>)}
             </ul>
-            <a href="https://pay.hotmart.com/E107903531I?off=72bqrcek&checkoutMode=10" className="btn-cta mt-8 w-full">Get Complete Access</a>
+            <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" className="btn-cta mt-8 w-full">Get Complete Access</a>
           </div>
         </div>
       </section>

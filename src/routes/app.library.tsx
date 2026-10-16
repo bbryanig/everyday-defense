@@ -132,7 +132,7 @@ function LibraryPage() {
             <p className="font-display uppercase">Unlock the Complete Kids Kickboxing Library</p>
             <p className="text-sm opacity-80">Activities with a lock are part of the Premium Plan.</p>
           </div>
-          <a href="https://pay.hotmart.com/E107903531I?off=72bqrcek&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-5 !py-2.5 text-sm sm:w-auto">Upgrade to Premium</a>
+          <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-5 !py-2.5 text-sm sm:w-auto">Upgrade to Premium</a>
         </div>
       )}
       <p id="activities" className="mt-6 scroll-mt-20 text-sm text-muted-foreground">{list.length} activities</p>

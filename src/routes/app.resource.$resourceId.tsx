@@ -122,7 +122,7 @@ function ResourceDetailPage() {
           Upgrade to the Premium library to unlock this resource plus every premium activity, plan and tool.
         </p>
         <div className="mt-6 grid gap-3 sm:flex sm:justify-center">
-          <a href="https://pay.hotmart.com/E107903531I?off=72bqrcek&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
+          <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
           <Link to="/app/resources" className="inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-semibold">Back to resources</Link>
         </div>
       </div>

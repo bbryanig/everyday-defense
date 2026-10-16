@@ -60,7 +60,7 @@ function PlanDetailPage() {
           Upgrade to the Premium library to unlock this plan plus every premium activity, game and challenge.
         </p>
         <div className="mt-6 grid gap-3 sm:flex sm:justify-center">
-          <a href="https://pay.hotmart.com/E107903531I?off=72bqrcek&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
+          <a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer" className="btn-cta w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
           <Link to="/app/plans" className="inline-flex min-h-11 items-center justify-center rounded-lg border px-4 text-sm font-semibold">Back to plans</Link>
         </div>
       </div>
