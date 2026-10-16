@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/accordion";
 import hero from "@/assets/hero-muaythai-mockup.webp";
 import b1 from "@/assets/mt-bonus-1.jpg";
-import b2 from "@/assets/mt-bonus-2d.jpg";
+import b2 from "@/assets/kickboxing-bonus-drill-videos.jpg";
 import b3 from "@/assets/mt-bonus-3.jpg";
 import p1 from "@/assets/mt-preview-1.jpg";
 import p2 from "@/assets/mt-preview-2.jpg";
