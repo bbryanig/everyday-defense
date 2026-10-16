@@ -5,9 +5,6 @@ import hook from "@/assets/tech/hook.jpg";
 import uppercut from "@/assets/tech/uppercut.jpg";
 import teep from "@/assets/tech/teep.jpg";
 import roundhouse from "@/assets/tech/roundhouse.jpg";
-import knee from "@/assets/tech/knee.jpg";
-import elbow from "@/assets/tech/elbow.jpg";
-import clinch from "@/assets/tech/clinch.jpg";
 import guard from "@/assets/tech/guard.jpg";
 import check from "@/assets/tech/check.jpg";
 import slip from "@/assets/tech/slip.jpg";
@@ -23,12 +20,9 @@ import pads from "@/assets/tech/pads.jpg";
 
 type Img = { src: string; alt: string };
 const T: Record<string, { src: string; alt: string; words: RegExp }> = {
-  teep: { src: teep, alt: "Child throwing a teep push kick into a kick shield", words: /\bteeps?\b|push kick/g },
+  teep: { src: teep, alt: "Child throwing a front kick into a kick shield", words: /\bteeps?\b|push kick/g },
   roundhouse: { src: roundhouse, alt: "Child throwing a roundhouse kick into kick pads", words: /roundhouse|round kick|low kick|switch kick|body kick|\bkicks?\b/g },
   check: { src: check, alt: "Child checking a low kick with a raised shin", words: /\bcheck(s|ing)?\b|shin block/g },
-  knee: { src: knee, alt: "Child driving a straight knee into a kick shield", words: /\bknees?\b/g },
-  elbow: { src: elbow, alt: "Child throwing a controlled elbow strike into a pad", words: /\belbows?\b/g },
-  clinch: { src: clinch, alt: "Two children practicing the Kickboxing clinch", words: /clinch|plum|neck tie|collar tie/g },
   uppercut: { src: uppercut, alt: "Child throwing an uppercut into a coach's mitt", words: /uppercuts?/g },
   hook: { src: hook, alt: "Child throwing a lead hook into a focus mitt", words: /\bhooks?\b/g },
   cross: { src: cross, alt: "Child throwing a rear cross punch into a mitt", words: /\bcross(es)?\b|rear hand|straight right/g },
@@ -55,7 +49,7 @@ const CAT: Record<string, string> = {
 // Category is the strongest signal; then the technique the name/steps describe most.
 const LOCK: Record<string, string[]> = {
   Kicks: ["teep", "roundhouse", "check"], "Kick Combinations": ["roundhouse", "teep", "pads"], Punches: ["jab", "cross", "hook", "uppercut"],
-  Defense: ["guard", "slip", "check"], "Bag Work": ["bag"], "Pad Work": ["pads", "teep", "roundhouse", "knee", "elbow"],
+  Defense: ["guard", "slip", "check"], "Bag Work": ["bag"], "Pad Work": ["pads", "teep", "roundhouse"],
   Footwork: ["footwork"], Movement: ["footwork", "slip"], Coordination: ["coordination", "shadow"],
   "Warm-Ups": ["warmup", "shadow"], Conditioning: ["conditioning"],
 };
