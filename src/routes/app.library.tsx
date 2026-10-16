@@ -1,5 +1,5 @@
 import { createFileRoute, useLocation, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Search } from "lucide-react";
 import { activities, ageGroups, categories, durations, equipmentOf, equipmentOptions, goals, levels } from "@/lib/activities";
