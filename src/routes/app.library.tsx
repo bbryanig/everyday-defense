@@ -1,5 +1,5 @@
 import { createFileRoute, useLocation, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { Search } from "lucide-react";
 import { activities, ageGroups, categories, durations, equipmentOf, equipmentOptions, goals, levels } from "@/lib/activities";
@@ -51,6 +51,9 @@ function LibraryPage() {
     return () => window.clearTimeout(t);
   }, [hash, s.category]);
 
+  const [shown, setShown] = useState(36);
+  const filterKey = JSON.stringify(s);
+  useEffect(() => setShown(36), [filterKey]);
   const q = s.q.toLowerCase();
   const dur = durations.find((d) => d.id === s.duration);
   const list = activities.filter(
@@ -134,8 +137,9 @@ function LibraryPage() {
       )}
       <p id="activities" className="mt-6 scroll-mt-20 text-sm text-muted-foreground">{list.length} activities</p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((a) => <ActivityCard key={a.id} a={a} fav={fav.has(a.id)} done={done.has(a.id)} locked={a.tier === "premium" && !access.premium} />)}
+        {list.slice(0, shown).map((a) => <ActivityCard key={a.id} a={a} fav={fav.has(a.id)} done={done.has(a.id)} locked={a.tier === "premium" && !access.premium} />)}
       </div>
+      {list.length > shown && <div className="mt-6 text-center"><button type="button" onClick={() => setShown((n) => n + 36)} className="btn-cta !px-6 !py-2.5 text-sm">Show more activities</button></div>}
       {list.length === 0 && <p className="mt-8 text-center text-muted-foreground">No activities match these filters.</p>}
     </div>
   );

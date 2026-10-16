@@ -6,14 +6,14 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import hero from "@/assets/hero-kickboxing-mockup.jpg";
+import hero from "@/assets/hero-kickboxing-mockup.webp";
 
 const cats = [
   ["Punches", Hand], ["Kicks", Zap], ["Footwork", Footprints], ["Defense", Shield],
   ["Pad Work", Target], ["Bag Work", Dumbbell], ["Games", Trophy], ["Conditioning", HeartPulse],
 ] as const;
 import b1 from "@/assets/mt-bonus-1.jpg";
-import b2 from "@/assets/kickboxing-bonus-drill-videos.jpg";
+import b2 from "@/assets/kickboxing-bonus-drill-videos.webp";
 import b3 from "@/assets/mt-bonus-3.jpg";
 import p1 from "@/assets/mt-preview-1.jpg";
 import p2 from "@/assets/mt-preview-2.jpg";
