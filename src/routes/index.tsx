@@ -174,7 +174,7 @@ function Index() {
             <h3 className="mt-2 text-3xl">Basic Plan</h3>
             <p className="mt-3 font-light text-muted-foreground">A ready-to-use collection for coaches who want more variety in their Kids Kickboxing classes.</p>
             <p className="mt-5 rounded-lg bg-cream px-4 py-3 font-display text-sm uppercase">150+ Games, Drills &amp; Activities</p>
-            <p className="mt-6 font-display text-5xl">$9.90</p>
+            <p className="mt-6 font-display text-5xl">$9.99</p>
             <p className="mt-2 text-sm text-muted-foreground">One-time payment · Lifetime access</p>
             <ul className="mt-6 space-y-3">
               {basic.map((f) => <li key={f} className="flex gap-3 font-light"><Check className="mt-0.5 size-5 shrink-0 text-primary" />{f}</li>)}
@@ -189,7 +189,7 @@ function Index() {
             <p className="mt-5 rounded-lg bg-gold px-4 py-3 font-display text-sm uppercase text-ink">Complete 300+ Collection + All Bonuses</p>
             <img src={hero} alt="Premium Kickboxing activity library" loading="lazy" decoding="async" className="mt-6 w-full rounded-lg bg-background" />
             <p className="mt-6 font-display text-ink-foreground/60 line-through">Was $67</p>
-            <p className="font-display text-5xl">$19.90</p>
+            <p className="font-display text-5xl">$19.99</p>
             <p className="mt-2 text-sm text-ink-foreground/70">One-time payment · Lifetime access</p>
             <ul className="mt-6 space-y-3">
               {premium.map((f) => <li key={f} className="flex gap-3 font-light"><Check className="mt-0.5 size-5 shrink-0 text-gold" />{f}</li>)}
