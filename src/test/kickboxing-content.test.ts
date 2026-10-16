@@ -23,6 +23,11 @@ describe("Kids Kickboxing content invariants", () => {
     expect(new Set(activities.map((activity) => activity.id)).size).toBe(338);
   });
 
+  it("preserves Basic access to 170 activities and the complete Premium library of 338", () => {
+    expect(activities.filter((activity) => activity.tier === "basic")).toHaveLength(170);
+    expect(activities.filter((activity) => activity.tier === "basic" || activity.tier === "premium")).toHaveLength(338);
+  });
+
   it("keeps a separate photograph for every activity", () => {
     const map: Record<string, string> = images;
     const photos = activities.map((activity) => map[activity.id]);
