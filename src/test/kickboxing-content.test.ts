@@ -5,6 +5,7 @@ import plans from "@/data/plans.json";
 import progress from "@/data/progress.json";
 import resources from "@/data/resources.json";
 import rewards from "@/data/rewards.json";
+import { techniqueImage } from "@/lib/technique-image";
 
 function visibleStrings(value: unknown): string[] {
   if (typeof value === "string") return [value];
@@ -33,6 +34,13 @@ describe("Kids Kickboxing content invariants", () => {
     const photos = activities.map((activity) => map[activity.id]);
     expect(photos.every((photo) => typeof photo === "string" && photo.length > 0)).toBe(true);
     expect(new Set(photos).size).toBe(338);
+  });
+
+  it("resolves each activity to its assigned image through the shared card and detail resolver", () => {
+    const map: Record<string, string> = images;
+    for (const activity of activities) {
+      expect(techniqueImage(activity).src).toBe(map[activity.id]);
+    }
   });
 
   it("contains no other martial arts or forbidden striking techniques in visible product content", () => {
