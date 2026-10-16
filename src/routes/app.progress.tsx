@@ -5,7 +5,15 @@ import { progressLevels, type Student, type SkillMap } from "@/lib/progress";
 import { badges } from "@/lib/rewards";
 import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/progress")({ component: ProgressPage });
+export const Route = createFileRoute("/app/progress")({
+  head: () => ({ meta: [
+    { title: "Student Progress — Kids Kickboxing" },
+    { name: "description", content: "Track student skills and milestones in Kids Kickboxing." },
+    { property: "og:title", content: "Student Progress — Kids Kickboxing" },
+    { property: "og:description", content: "Track student skills and milestones in Kids Kickboxing." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: ProgressPage });
 
 const STUDENTS_KEY = "kmt_students";
 const SKILLS_KEY = "kmt_student_skills";

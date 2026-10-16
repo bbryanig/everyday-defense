@@ -1,17 +1,30 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ArrowLeft, CheckCircle2, Heart, Lock } from "lucide-react";
-import { getActivity } from "@/lib/activities";
+import { getActivity, type Activity } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
 import { techniqueImage } from "@/lib/technique-image";
 import { ActivityTimer } from "@/components/member/ActivityTimer";
 
 export const Route = createFileRoute("/app/activity/$id")({
-  loader: ({ params }) => {
+  loader: ({ params }): Activity => {
     const a = getActivity(params.id);
     if (!a) throw notFound();
     return a;
+  },
+  head: ({ params }) => {
+    const activity = getActivity(params.id);
+    const title = `${activity?.name ?? "Kickboxing Activity"} — Kids Kickboxing`;
+    const description = activity?.objective ?? "Kids Kickboxing activity instructions and safety notes.";
+    return { meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] };
   },
   component: ActivityPage,
   notFoundComponent: () => (

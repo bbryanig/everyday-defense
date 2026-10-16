@@ -9,7 +9,15 @@ import { TOKEN_KEY } from "@/lib/member-store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-export const Route = createFileRoute("/app/custom-app")({ component: CustomAppPage });
+export const Route = createFileRoute("/app/custom-app")({
+  head: () => ({ meta: [
+    { title: "My Custom App — Kids Kickboxing" },
+    { name: "description", content: "Your academy branding for the Kids Kickboxing coach area." },
+    { property: "og:title", content: "My Custom App — Kids Kickboxing" },
+    { property: "og:description", content: "Your academy branding for the Kids Kickboxing coach area." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: CustomAppPage });
 
 /** Resize the chosen logo in the browser so it stays small enough to store with the coach's record. */
 function resizeLogo(file: File): Promise<string> {

@@ -18,6 +18,8 @@ export const Route = createFileRoute("/app")({
       { name: "description", content: "Your Kids Kickboxing activity library, drills and class tools." },
       { property: "og:title", content: "Coach Area — The Training Method" },
       { property: "og:description", content: "Your Kids Kickboxing activity library, drills and class tools." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

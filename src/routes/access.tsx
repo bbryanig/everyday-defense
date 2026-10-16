@@ -13,6 +13,8 @@ export const Route = createFileRoute("/access")({
       { name: "description", content: "Open your Kids Kickboxing member area right after purchase." },
       { property: "og:title", content: "Access Your Coach Area — The Training Method" },
       { property: "og:description", content: "Open your Kids Kickboxing member area right after purchase." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),
