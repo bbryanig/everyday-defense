@@ -1,6 +1,7 @@
 # Final Kids Kickboxing content review
-- [ ] Unify bonus entitlements for approved purchases and preserve Basic/Premium activity tiers.
-- [ ] Verify revocations, locked activity upgrade flow and customer bonus navigation.
+- [x] Unify bonus entitlements for approved purchases and preserve Basic/Premium activity tiers.
+- [x] Test purchase revocations and mixed-tier purchases; open all four bonus areas with the existing approved Bundle test customer.
+- [ ] Verify Basic locks and upgrade checkout with a real Basic customer — no approved Basic purchase exists; entitlement rules are covered by tests.
 - [x] Review the Earmuff activity and its existing photograph.
 - [x] Correct only incompatible visible content, keeping all activity IDs and approved photos.
 - [x] Verify activity count, unique photographs, tests, public text and the existing activity photo.
@@ -11,5 +12,5 @@
 - [x] Run relevant tests and check public desktop/mobile navigation and unauthorized access.
 - [x] Save final technical QA report distinguishing live checks from unavailable authenticated checks.
 - [ ] Verify hosted tracking delivery — hosted preview redirected browser to Lovable login.
-- [ ] Verify real Hotmart grant/revoke flow — no legitimate approved purchase or member available.
+- [ ] Verify real Hotmart grant/revoke flow — Hotmart webhook secret and real purchase events unavailable; existing preview Bundle customer verified.
 - [ ] Resolve email-only access recovery risk before release — changing this access flow requires an owner decision; current rules preserved.
