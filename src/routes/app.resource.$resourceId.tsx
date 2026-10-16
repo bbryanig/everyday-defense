@@ -4,7 +4,15 @@ import { ArrowLeft, Check, Lock, RotateCcw } from "lucide-react";
 import { getResource } from "@/lib/resources";
 import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/resource/$resourceId")({ component: ResourceDetailPage });
+export const Route = createFileRoute("/app/resource/$resourceId")({
+  head: () => ({ meta: [
+    { title: "Coaching Resource — Kids Kickboxing" },
+    { name: "description", content: "Prepare your Kids Kickboxing classes with practical coaching tools." },
+    { property: "og:title", content: "Coaching Resource — Kids Kickboxing" },
+    { property: "og:description", content: "Prepare your Kids Kickboxing classes with practical coaching tools." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: ResourceDetailPage });
 
 function useStoredState<T>(key: string, initial: T): [T, (v: T) => void] {
   const [value, setValue] = useState<T>(initial);

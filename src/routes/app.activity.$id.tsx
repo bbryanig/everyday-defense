@@ -8,6 +8,18 @@ import { techniqueImage } from "@/lib/technique-image";
 import { ActivityTimer } from "@/components/member/ActivityTimer";
 
 export const Route = createFileRoute("/app/activity/$id")({
+  head: ({ loaderData }) => {
+    const title = `${loaderData?.name ?? "Kickboxing Activity"} — Kids Kickboxing`;
+    const description = loaderData?.objective ?? "Kids Kickboxing activity instructions and safety notes.";
+    return { meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ] };
+  },
   loader: ({ params }) => {
     const a = getActivity(params.id);
     if (!a) throw notFound();

@@ -5,7 +5,15 @@ import { getPlan, planVisible } from "@/lib/plans";
 import { getActivity } from "@/lib/activities";
 import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/plan/$planId")({ component: PlanDetailPage });
+export const Route = createFileRoute("/app/plan/$planId")({
+  head: () => ({ meta: [
+    { title: "Practice Plan — Kids Kickboxing" },
+    { name: "description", content: "Teach and track sessions from your Kids Kickboxing practice plan." },
+    { property: "og:title", content: "Practice Plan — Kids Kickboxing" },
+    { property: "og:description", content: "Teach and track sessions from your Kids Kickboxing practice plan." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: PlanDetailPage });
 
 function usePlanProgress(planId: string, count: number) {
   const key = `kmt_plan_${planId}`;

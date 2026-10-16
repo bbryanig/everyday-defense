@@ -4,7 +4,15 @@ import { CalendarRange, Lock } from "lucide-react";
 import { plans, planVisible } from "@/lib/plans";
 import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/plans")({ component: PlansPage });
+export const Route = createFileRoute("/app/plans")({
+  head: () => ({ meta: [
+    { title: "Practice Plans — Kids Kickboxing" },
+    { name: "description", content: "Multi-week Kids Kickboxing practice plans for coaches." },
+    { property: "og:title", content: "Practice Plans — Kids Kickboxing" },
+    { property: "og:description", content: "Multi-week Kids Kickboxing practice plans for coaches." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: PlansPage });
 
 function PlansPage() {
   const access = useContext(AccessContext);

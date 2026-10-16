@@ -20,6 +20,14 @@ const schema = z.object({
 });
 
 export const Route = createFileRoute("/app/library")({
+  head: () => ({ meta: [
+    { title: "Activity Library — Kids Kickboxing" },
+    { name: "description", content: "Browse 338 Kids Kickboxing drills, games and class activities." },
+    { property: "og:title", content: "Activity Library — Kids Kickboxing" },
+    { property: "og:description", content: "Browse 338 Kids Kickboxing drills, games and class activities." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
   validateSearch: (search: Record<string, unknown>) => schema.parse(search),
   component: LibraryPage,
 });

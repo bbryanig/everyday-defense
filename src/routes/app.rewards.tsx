@@ -4,7 +4,15 @@ import { Award, Calendar, Eye, Flame, Handshake, Heart, Lightbulb, Lock, Shield,
 import { badges, rewardSystems, rewardIdeas } from "@/lib/rewards";
 import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/rewards")({ component: RewardsPage });
+export const Route = createFileRoute("/app/rewards")({
+  head: () => ({ meta: [
+    { title: "Motivation & Rewards — Kids Kickboxing" },
+    { name: "description", content: "Celebrate Kids Kickboxing student achievements and teamwork." },
+    { property: "og:title", content: "Motivation & Rewards — Kids Kickboxing" },
+    { property: "og:description", content: "Celebrate Kids Kickboxing student achievements and teamwork." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: RewardsPage });
 
 const iconMap: Record<string, typeof Star> = {
   star: Star, calendar: Calendar, target: Target, zap: Zap, shield: Shield,

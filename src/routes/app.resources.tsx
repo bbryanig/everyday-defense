@@ -4,7 +4,15 @@ import { ClipboardCheck, FileText, Lock } from "lucide-react";
 import { resources } from "@/lib/resources";
 import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/resources")({ component: ResourcesPage });
+export const Route = createFileRoute("/app/resources")({
+  head: () => ({ meta: [
+    { title: "Coaching Resources — Kids Kickboxing" },
+    { name: "description", content: "Kids Kickboxing coaching checklists and planning tools." },
+    { property: "og:title", content: "Coaching Resources — Kids Kickboxing" },
+    { property: "og:description", content: "Kids Kickboxing coaching checklists and planning tools." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: ResourcesPage });
 
 function ResourcesPage() {
   const access = useContext(AccessContext);

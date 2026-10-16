@@ -8,7 +8,15 @@ import drillImg from "@/assets/app-drill-teep.webp";
 import mascot from "@/assets/app-mascot.webp";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
 
-export const Route = createFileRoute("/app/")({ component: Dashboard });
+export const Route = createFileRoute("/app/")({
+  head: () => ({ meta: [
+    { title: "Coach Home — Kids Kickboxing" },
+    { name: "description", content: "Your daily Kids Kickboxing class focus and coaching activities." },
+    { property: "og:title", content: "Coach Home — Kids Kickboxing" },
+    { property: "og:description", content: "Your daily Kids Kickboxing class focus and coaching activities." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: Dashboard });
 
 const focusCycle = ["Kicks", "Punches", "Footwork", "Defense", "Pad Work", "Kick Combinations", "Coordination"];
 const weekFocus = ["Kicks", "Punches", "Combinations", "Footwork", "Pad Work"];

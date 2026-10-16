@@ -3,7 +3,15 @@ import { activities } from "@/lib/activities";
 import { useStoredList } from "@/lib/member-store";
 import { ActivityCard } from "@/components/member/ActivityCard";
 
-export const Route = createFileRoute("/app/favorites")({ component: FavoritesPage });
+export const Route = createFileRoute("/app/favorites")({
+  head: () => ({ meta: [
+    { title: "Favorite Activities — Kids Kickboxing" },
+    { name: "description", content: "Your saved Kids Kickboxing activities for upcoming classes." },
+    { property: "og:title", content: "Favorite Activities — Kids Kickboxing" },
+    { property: "og:description", content: "Your saved Kids Kickboxing activities for upcoming classes." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }), component: FavoritesPage });
 
 function FavoritesPage() {
   const fav = useStoredList("favorites");
