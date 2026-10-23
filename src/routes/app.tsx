@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Award, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Play, Swords, TrendingUp, Trophy, Users, X, Zap } from "lucide-react";
 import { getAccess, getCustomApp, type Access } from "@/lib/access.functions";
 import { BrandingContext, type Branding } from "@/lib/branding-context";
-import { brandingTheme } from "@/lib/branding-theme";
+import { brandingTheme, brandLuminance } from "@/lib/branding-theme";
 import { AccessContext } from "@/lib/access-context";
 import { TOKEN_KEY } from "@/lib/member-store";
 import logoSrc from "@/assets/kb-logo-light.png";
@@ -104,15 +104,20 @@ function AppLayout() {
   };
 
   const brandStyle = brandingTheme(branding);
-  const brandLogo = (cls: string) =>
-    branding?.gym_name ? (
+  const brandLogo = (cls: string) => {
+    // When the gym name renders white (dark secondary), outline it in black so it always stands out.
+    const ink = branding?.secondary_color;
+    const inkIsLight = !!ink && /^#[0-9a-f]{6}$/i.test(ink) && brandLuminance(ink) > 0.179;
+    const nameStyle = inkIsLight ? undefined : { textShadow: "-1.5px -1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px 1.5px 0 #000" };
+    return branding?.gym_name ? (
       <span className="flex min-w-0 items-center gap-2">
         {branding.logo_url && <img src={branding.logo_url} alt={branding.gym_name} className={`${cls} w-auto max-w-20 object-contain`} />}
-        <span className="truncate text-base font-bold uppercase tracking-wide">{branding.gym_name}</span>
+        <span className="truncate text-base font-bold uppercase tracking-wide" style={nameStyle}>{branding.gym_name}</span>
       </span>
     ) : (
       <img src={logo.url} alt="Kids Kickboxing Academy" width={600} height={226} className={`${cls} w-auto max-w-full object-contain object-left`} />
     );
+  };
 
   return (
     <AccessContext.Provider value={access}>

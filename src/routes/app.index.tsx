@@ -8,7 +8,6 @@ import { useStoredList } from "@/lib/member-store";
 import focusImg from "@/assets/app-focus-kick.webp";
 import drillImg from "@/assets/app-drill-teep.webp";
 import mascot from "@/assets/app-mascot.webp";
-import jabCard from "@/assets/card-jab.jpg";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
 
 export const Route = createFileRoute("/app/")({
@@ -52,7 +51,7 @@ function Dashboard() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl leading-tight min-[380px]:text-3xl sm:text-4xl">
-          <span className="text-muted-foreground">Welcome back,</span> <span className="text-foreground font-extrabold">{firstName ?? "Coach"}!</span>
+          <span className="text-muted-foreground">Welcome back,</span> <span className="text-black font-extrabold">{firstName ?? "Coach"}!</span>
         </h1>
         <p className="mt-1 text-muted-foreground">More engaging classes. Stronger kids. A brighter future.</p>
       </div>
@@ -80,17 +79,6 @@ function Dashboard() {
           );
         })}
       </div>
-
-      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
-        <img src={jabCard} alt="Printable technique cards" width={992} height={672} loading="lazy" className="aspect-[3/2] w-full object-cover sm:w-64" />
-        <div className="flex flex-1 flex-col justify-center gap-2 p-5">
-          <p className="eyebrow opacity-80">Bonus</p>
-          <h2 className="text-lg leading-tight sm:text-xl">Bonus Resources — Extra Tools for Better Sessions</h2>
-          <p className="text-sm opacity-85">Printable technique cards (jab, cross, hook, front kick, roundhouse), weekly training planners and coaching checklists.</p>
-          <span className="mt-1 flex items-center gap-2 text-sm font-semibold">Open Bonus Resources <ArrowRight className="h-4 w-4" /></span>
-        </div>
-      </Link>
-
 
       <div className="grid gap-4 lg:grid-cols-4">
         {/* Today's focus */}
