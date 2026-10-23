@@ -55,6 +55,7 @@ function VideoCard({ v }: { v: Video }) {
 
 function VideosPage() {
   const access = useContext(AccessContext);
+  const [open, setOpen] = useState<string | null>(null);
   if (!access?.rewards) {
     return (
       <div className="mx-auto max-w-lg py-20 text-center">
@@ -64,7 +65,6 @@ function VideosPage() {
       </div>
     );
   }
-  const [open, setOpen] = useState<string | null>(null);
   if (open) {
     const list = videos.filter((v) => v.category === open);
     return (
