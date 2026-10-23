@@ -1,6 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useContext, useState } from "react";
-import { CheckCircle2, Lock, Play } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Folder, Lock, Play } from "lucide-react";
+import front from "@/assets/folder-front-kicks.jpg";
+import round from "@/assets/folder-roundhouse-kicks.jpg";
+import combo from "@/assets/folder-punch-kick-combos.jpg";
+import pad from "@/assets/folder-pad-work.jpg";
+
+const COVERS: Record<string, string> = { "Front Kicks": front, "Roundhouse Kicks": round, "Punch-Kick Combos": combo, "Pad Work": pad };
 import videos from "@/data/videos.json";
 import { AccessContext } from "@/lib/access-context";
 
@@ -58,6 +64,22 @@ function VideosPage() {
       </div>
     );
   }
+  const [open, setOpen] = useState<string | null>(null);
+  if (open) {
+    const list = videos.filter((v) => v.category === open);
+    return (
+      <div className="space-y-6">
+        <button onClick={() => setOpen(null)} className="flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="h-4 w-4" /> All folders</button>
+        <div>
+          <h1 className="text-2xl min-[380px]:text-3xl">{open}</h1>
+          <p className="mt-1 text-muted-foreground">{list.length} videos</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {list.map((v) => <VideoCard key={v.id} v={v} />)}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="space-y-10">
       <div>
@@ -65,14 +87,17 @@ function VideosPage() {
         <p className="mt-1 text-muted-foreground">Short technique videos you can watch and apply on the mats right away, with clear coaching cues for each one.</p>
         <p className="mt-2 text-xs text-muted-foreground">Videos are hosted on YouTube by their original creators. Always adapt to kids: strikes on pads and bags only, no head contact.</p>
       </div>
-      {VIDEO_CATEGORIES.map((cat) => (
-        <section key={cat}>
-          <h2 className="mb-4 text-xl">{cat}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {videos.filter((v) => v.category === cat).map((v) => <VideoCard key={v.id} v={v} />)}
-          </div>
-        </section>
-      ))}
+      <div className="grid gap-4 sm:grid-cols-2">
+        {VIDEO_CATEGORIES.map((cat) => (
+          <button key={cat} onClick={() => { setOpen(cat); window.scrollTo({ top: 0 }); }} className="group overflow-hidden rounded-xl border bg-card text-left">
+            <div className="aspect-[3/2] overflow-hidden"><img src={COVERS[cat]} alt={cat} loading="lazy" width={992} height={672} className="h-full w-full object-cover transition group-hover:scale-105" /></div>
+            <div className="flex items-center justify-between gap-3 p-4">
+              <div className="flex items-center gap-2"><Folder className="h-5 w-5 text-primary" /><h2 className="text-lg">{cat}</h2></div>
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">{videos.filter((v) => v.category === cat).length} videos</span>
+            </div>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
