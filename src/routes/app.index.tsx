@@ -51,7 +51,7 @@ function Dashboard() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl leading-tight min-[380px]:text-3xl sm:text-4xl">
-          <span className="text-muted-foreground">Welcome back,</span> <span className="text-black font-extrabold">{firstName ?? "Coach"}!</span>
+          <span className="text-black">Welcome back,</span> <span className="text-accent-text font-extrabold">{firstName ?? "Coach"}!</span>
         </h1>
         <p className="mt-1 text-muted-foreground">More engaging classes. Stronger kids. A brighter future.</p>
       </div>
