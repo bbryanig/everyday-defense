@@ -1,25 +1,12 @@
 import data from "@/data/resources.json";
 
-export type ChecklistResource = {
-  id: string;
-  type: "checklist";
-  tier: "basic" | "premium";
-  name: string;
-  description: string;
-  items: string[];
-};
-
+type Base = { id: string; tier: "basic" | "premium"; name: string; description: string };
+export type ChecklistResource = Base & { type: "checklist"; items: string[] };
 export type PlannerField = { key: string; label: string; placeholder: string };
-export type PlannerResource = {
-  id: string;
-  type: "planner";
-  tier: "basic" | "premium";
-  name: string;
-  description: string;
-  fields: PlannerField[];
-};
+export type PlannerResource = Base & { type: "planner"; fields: PlannerField[] };
+export type CardResource = Base & { type: "card"; image: string; steps: string[]; cues: string[]; mistakes: string[]; safety: string };
 
-export type Resource = ChecklistResource | PlannerResource;
+export type Resource = ChecklistResource | PlannerResource | CardResource;
 
 export const resources = data as Resource[];
 

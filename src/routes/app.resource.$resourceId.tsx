@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useContext, useEffect, useState } from "react";
-import { ArrowLeft, Check, Lock, RotateCcw } from "lucide-react";
+import { ArrowLeft, Check, Lock, Printer, RotateCcw } from "lucide-react";
+import { TechniqueCard } from "@/components/member/TechniqueCard";
 import { getResource } from "@/lib/resources";
 import { AccessContext } from "@/lib/access-context";
 
@@ -136,7 +137,12 @@ function ResourceDetailPage() {
       </Link>
       <h1 className="mt-4 text-2xl leading-tight min-[380px]:text-3xl">{resource.name}</h1>
       <p className="mt-2 text-muted-foreground">{resource.description}</p>
-      {resource.type === "checklist" ? (
+      {resource.type === "card" ? (
+        <div className="mt-6 space-y-4">
+          <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold text-primary print:hidden"><Printer className="h-4 w-4" /> Print card</button>
+          <TechniqueCard card={resource} />
+        </div>
+      ) : resource.type === "checklist" ? (
         <ChecklistView id={resource.id} items={resource.items} />
       ) : (
         <PlannerView id={resource.id} fields={resource.fields} />
