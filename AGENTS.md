@@ -20,3 +20,5 @@
 - ActivityCard derives its lock from member access on every surface. Why: favorites must enforce the same tier indicators as the library.
 - Use the shared branding palette for the member layout, portalled controls and Custom App previews; restore document tokens when leaving the member area. Why: both customer colors must propagate consistently without affecting the public sales funnel.
 - Primary-colored text/icons on light member-area surfaces use `text-accent-text` (darkened automatically when the chosen primary is too light); `text-primary` stays only on dark `bg-ink` surfaces and filled `bg-primary` buttons. Why: a white/near-white Custom App primary must never produce invisible text.
+- Instructor weekly plan is built on its own member page and stored per device; the home "This Week" card reads it. Why: instructors need a fully custom week.
+- Student and badge storage is shared via one helper used by Student Progress and Rewards. Why: both pages must stay in sync.
