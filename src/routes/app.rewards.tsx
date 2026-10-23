@@ -43,7 +43,7 @@ function RewardsPage() {
         Badges, reward systems and ideas that make your kids program the highlight of their week.
       </p>
 
-      <h2 className="mt-8 flex items-center gap-2 text-lg min-[380px]:text-xl sm:mt-10"><Award className="h-5 w-5 shrink-0 text-primary" /> Achievement Badges</h2>
+      <h2 className="mt-8 flex items-center gap-2 text-lg min-[380px]:text-xl sm:mt-10"><Award className="h-5 w-5 shrink-0 text-accent-text" /> Achievement Badges</h2>
       <p className="mt-1 text-sm text-muted-foreground">Award these in your monthly badge ceremony. Each one has a clear, achievable standard.</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {badges.map((b) => {
@@ -51,7 +51,7 @@ function RewardsPage() {
           return (
             <div key={b.id} className="rounded-xl border border-border bg-card p-4">
               <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-accent-text">
                   <Icon className="h-5 w-5" />
                 </span>
                 <h3 className="font-semibold leading-tight">{b.name}</h3>
@@ -68,7 +68,7 @@ function RewardsPage() {
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {rewardSystems.map((s) => (
           <div key={s.id} className="rounded-xl border border-border bg-card p-5">
-            <span className="eyebrow text-primary">{s.bestFor}</span>
+            <span className="eyebrow text-accent-text">{s.bestFor}</span>
             <h3 className="mt-1 text-lg">{s.name}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{s.description}</p>
             <ul className="mt-3 space-y-1.5">
@@ -82,7 +82,7 @@ function RewardsPage() {
         ))}
       </div>
 
-      <h2 className="mt-8 flex items-center gap-2 text-lg min-[380px]:text-xl sm:mt-10"><Lightbulb className="h-5 w-5 shrink-0 text-primary" /> Quick-Win Ideas</h2>
+      <h2 className="mt-8 flex items-center gap-2 text-lg min-[380px]:text-xl sm:mt-10"><Lightbulb className="h-5 w-5 shrink-0 text-accent-text" /> Quick-Win Ideas</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rewardIdeas.map((idea) => (
           <div key={idea.title} className="rounded-xl border border-border bg-card p-4">
@@ -96,5 +96,5 @@ function RewardsPage() {
 }
 
 function TrophyIcon() {
-  return <Award className="h-5 w-5 text-primary" />;
+  return <Award className="h-5 w-5 text-accent-text" />;
 }

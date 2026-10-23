@@ -161,7 +161,7 @@ function AppLayout() {
           </header>
           <div className="hidden items-center justify-end gap-4 border-b bg-card px-8 py-3 lg:flex">
             <Link to="/app/library" className="flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary">
-              <TrendingUp className="h-4 w-4 text-primary" /> Continue Your Progress
+              <TrendingUp className="h-4 w-4 text-accent-text" /> Continue Your Progress
             </Link>
             <span className="flex items-center gap-2 text-sm font-semibold">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-xs text-ink-foreground">{(access.name ?? "C").charAt(0).toUpperCase()}</span>

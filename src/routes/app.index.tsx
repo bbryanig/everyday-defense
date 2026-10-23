@@ -69,7 +69,7 @@ function Dashboard() {
               <ArrowRight className="h-6 w-6 shrink-0" />
             </>
           );
-          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-lg transition hover:opacity-90";
+          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-accent-text-foreground shadow-lg transition hover:opacity-90";
           return c.owned ? (
             <Link key={c.id} to="/app/plan/$planId" params={{ planId: c.id }} className={cls}>{inner}</Link>
           ) : (
@@ -78,7 +78,7 @@ function Dashboard() {
         })}
       </div>
 
-      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
+      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-accent-text-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
         <img src={jabCard} alt="Printable technique cards" width={992} height={672} loading="lazy" className="aspect-[3/2] w-full object-cover sm:w-64" />
         <div className="flex flex-1 flex-col justify-center gap-2 p-5">
           <p className="eyebrow opacity-80">Bonus</p>
@@ -106,7 +106,7 @@ function Dashboard() {
         <Link to="/app/activity/$id" params={{ id: drill.id }} className="group relative min-h-52 overflow-hidden rounded-xl border bg-card p-5 hover:border-primary sm:rounded-2xl">
           <p className="text-xs font-semibold text-muted-foreground">Drill of the Day</p>
           <h3 className="mt-1 max-w-[58%] text-lg leading-tight sm:max-w-[60%]">{drill.name}</h3>
-          <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-primary">Open drill <ArrowRight className="h-3 w-3" /></span>
+          <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-accent-text">Open drill <ArrowRight className="h-3 w-3" /></span>
           <div className="absolute inset-y-0 right-0 w-[42%] bg-secondary/40" aria-hidden="true" />
           <img src={drillImg} alt="Kid demonstrating a controlled front kick" loading="lazy" width={1024} height={1024} className="absolute bottom-0 right-0 h-[76%] w-[42%] object-contain object-bottom" />
         </Link>
@@ -114,7 +114,7 @@ function Dashboard() {
         {/* Quote */}
         <div className="rounded-xl border bg-card p-5 sm:rounded-2xl">
           <p className="text-xs font-semibold text-muted-foreground">Quote of the Day</p>
-          <Quote className="mt-3 h-6 w-6 text-primary" />
+          <Quote className="mt-3 h-6 w-6 text-accent-text" />
           <p className="mt-2 font-semibold leading-snug">{quote}</p>
         </div>
       </div>
@@ -151,7 +151,7 @@ function Dashboard() {
         <div className="rounded-xl border bg-card p-4 sm:rounded-2xl sm:p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold">This Week's Plan</p>
-            <Link to="/app/plans" className="text-xs font-semibold text-primary">All plans</Link>
+            <Link to="/app/plans" className="text-xs font-semibold text-accent-text">All plans</Link>
           </div>
           <div className="mt-4 grid grid-cols-5 gap-1 text-center min-[380px]:gap-2">
             {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => {
@@ -160,7 +160,7 @@ function Dashboard() {
               const past = today !== 0 && idx < today;
               return (
                 <div key={d} className="flex flex-col items-center">
-                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-primary-foreground" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
+                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-accent-text-foreground" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
                   {past ? (
                     <span className="mt-2 grid h-8 w-8 place-items-center rounded-full bg-ink text-ink-foreground"><Check className="h-4 w-4" /></span>
                   ) : isToday ? (
@@ -190,7 +190,7 @@ function Dashboard() {
       <section>
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-lg">Drills Library</h2>
-          <Link to="/app/library" className="text-sm font-semibold text-primary">See all</Link>
+          <Link to="/app/library" className="text-sm font-semibold text-accent-text">See all</Link>
         </div>
         <CategoryTiles />
       </section>

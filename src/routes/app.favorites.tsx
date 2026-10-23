@@ -23,7 +23,7 @@ function FavoritesPage() {
       <p className="mt-1 text-muted-foreground">Your go-to activities, saved on this device.</p>
       {list.length === 0 ? (
         <p className="mt-10 text-center text-muted-foreground">
-          No favorites yet. Tap the heart on any activity — <Link to="/app/library" className="text-primary underline">browse the library</Link>.
+          No favorites yet. Tap the heart on any activity — <Link to="/app/library" className="text-accent-text underline">browse the library</Link>.
         </p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

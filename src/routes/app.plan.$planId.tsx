@@ -46,7 +46,7 @@ function PlanDetailPage() {
     return (
       <div className="py-20 text-center">
         <p className="text-muted-foreground">Plan not found.</p>
-        <Link to="/app/plans" className="mt-3 inline-block text-primary underline">Back to plans</Link>
+        <Link to="/app/plans" className="mt-3 inline-block text-accent-text underline">Back to plans</Link>
       </div>
     );
   }
@@ -60,12 +60,12 @@ function PlanDetailPage() {
       </Link>
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:flex-wrap sm:justify-between sm:gap-4">
         <div className="min-w-0">
-          <span className="eyebrow text-primary">{plan.level} · {plan.weeks} weeks</span>
+          <span className="eyebrow text-accent-text">{plan.level} · {plan.weeks} weeks</span>
           <h1 className="mt-1 text-2xl leading-tight sm:text-3xl">{plan.name}</h1>
           <p className="mt-2 max-w-2xl text-muted-foreground">{plan.description}</p>
         </div>
         <div className="shrink-0 rounded-xl border border-border bg-card px-3 py-3 text-center sm:px-5">
-          <p className="text-2xl font-bold text-primary">{completed}/{plan.sessions.length}</p>
+          <p className="text-2xl font-bold text-accent-text">{completed}/{plan.sessions.length}</p>
           <p className="text-xs uppercase tracking-wide text-muted-foreground">sessions taught</p>
         </div>
       </div>
@@ -84,7 +84,7 @@ function PlanDetailPage() {
               <button
                 onClick={() => toggle(i)}
                 className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:text-sm ${
-                  done[i] ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary"
+                  done[i] ? "bg-primary text-accent-text-foreground" : "border border-border hover:border-primary"
                 }`}
               >
                 <Check className="h-4 w-4" /> {done[i] ? "Taught" : "Mark taught"}
