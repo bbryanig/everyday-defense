@@ -53,6 +53,31 @@ function Dashboard() {
         <p className="mt-1 text-muted-foreground">More engaging classes. Stronger kids. A brighter future.</p>
       </div>
 
+      <div className="grid gap-3 sm:grid-cols-2">
+        {[
+          { owned: access.curriculum12, id: "mastery-12-week", title: "12-Week Mastery Curriculum", sub: "Step-by-step 12-week program", buy: "/upsell-1" as const },
+          { owned: access.fasttrack4, id: "fast-track-4-week", title: "4-Week Fast-Track Curriculum", sub: "Quick-start 4-week program", buy: "/downsell-1" as const },
+        ].map((c) => {
+          const inner = (
+            <>
+              <div>
+                <p className="eyebrow opacity-80">{c.owned ? "Your program" : "Upgrade"}</p>
+                <h2 className="mt-1 text-lg leading-tight">{c.title}</h2>
+                <p className="mt-1 text-sm opacity-80">{c.sub}</p>
+              </div>
+              <ArrowRight className="h-6 w-6 shrink-0" />
+            </>
+          );
+          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-lg transition hover:opacity-90";
+          return c.owned ? (
+            <Link key={c.id} to="/app/plan/$planId" params={{ planId: c.id }} className={cls}>{inner}</Link>
+          ) : (
+            <Link key={c.id} to={c.buy} className={cls}>{inner}</Link>
+          );
+        })}
+      </div>
+
+
       <div className="grid gap-4 lg:grid-cols-4">
         {/* Today's focus */}
         <div className="relative min-h-72 overflow-hidden rounded-xl bg-ink p-5 text-ink-foreground sm:min-h-0 sm:rounded-2xl sm:p-6 lg:col-span-2">
