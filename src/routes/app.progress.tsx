@@ -131,7 +131,7 @@ function ProgressPage() {
           inputMode="text"
           className="w-full rounded-lg border border-border bg-secondary px-3 py-2.5 text-sm outline-none focus:border-primary sm:w-36"
         />
-        <button onClick={addStudent} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-accent-text-foreground sm:w-auto">
+        <button onClick={addStudent} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:w-auto">
           <Plus className="h-4 w-4" /> Add student
         </button>
       </div>
@@ -206,7 +206,7 @@ function ProgressPage() {
                             >
                               <span
                                 className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
-                                  checked ? "border-primary bg-primary text-accent-text-foreground" : "border-muted-foreground"
+                                  checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground"
                                 }`}
                               >
                                 {checked && <Check className="h-3 w-3" />}
@@ -237,7 +237,7 @@ function ProgressPage() {
                                   onClick={() => toggleBadge(s.id, b.id)}
                                   title={b.howToEarn}
                                   className={`flex min-h-12 items-center gap-2 rounded-lg border p-2.5 text-left text-xs font-semibold transition ${
-                                    has ? "border-gold bg-gold/10 text-gold" : "border-border text-muted-foreground hover:border-primary"
+                                    has ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-primary"
                                   }`}
                                 >
                                   <Icon className="h-4 w-4 shrink-0" />

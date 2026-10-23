@@ -84,7 +84,7 @@ function PlanDetailPage() {
               <button
                 onClick={() => toggle(i)}
                 className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition sm:gap-2 sm:px-3 sm:text-sm ${
-                  done[i] ? "bg-primary text-accent-text-foreground" : "border border-border hover:border-primary"
+                  done[i] ? "bg-primary text-primary-foreground" : "border border-border hover:border-primary"
                 }`}
               >
                 <Check className="h-4 w-4" /> {done[i] ? "Taught" : "Mark taught"}

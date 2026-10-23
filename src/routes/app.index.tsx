@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, Quote } from "lucide-react";
+import { DAYS, dayIndex, defaultPlan, loadPlan } from "@/lib/weekly-plan";
 import { activities } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
@@ -20,7 +22,6 @@ export const Route = createFileRoute("/app/")({
   ] }), component: Dashboard });
 
 const focusCycle = ["Kicks", "Punches", "Footwork", "Defense", "Pad Work", "Kick Combinations", "Coordination"];
-const weekFocus = ["Kicks", "Punches", "Combinations", "Footwork", "Pad Work"];
 const quotes = [
   "Discipline today builds stronger kids tomorrow.",
   "Respect first, technique second, power last.",
@@ -41,7 +42,9 @@ function Dashboard() {
   const quote = quotes[day % quotes.length]!;
   const firstName = access.name?.split(" ")[0];
   const pct = Math.round((done.list.length / activities.length) * 100);
-  const today = new Date().getDay(); // 0 Sun
+  const [week, setWeek] = useState(defaultPlan);
+  useEffect(() => setWeek(loadPlan()), []);
+  const todayIdx = dayIndex(new Date().getDay());
   const weekGoal = 5;
   const weekDone = Math.min(done.list.length % (weekGoal + 1), weekGoal);
 
@@ -69,7 +72,7 @@ function Dashboard() {
               <ArrowRight className="h-6 w-6 shrink-0" />
             </>
           );
-          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-accent-text-foreground shadow-lg transition hover:opacity-90";
+          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-lg transition hover:opacity-90";
           return c.owned ? (
             <Link key={c.id} to="/app/plan/$planId" params={{ planId: c.id }} className={cls}>{inner}</Link>
           ) : (
@@ -78,7 +81,7 @@ function Dashboard() {
         })}
       </div>
 
-      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-accent-text-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
+      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
         <img src={jabCard} alt="Printable technique cards" width={992} height={672} loading="lazy" className="aspect-[3/2] w-full object-cover sm:w-64" />
         <div className="flex flex-1 flex-col justify-center gap-2 p-5">
           <p className="eyebrow opacity-80">Bonus</p>
@@ -151,24 +154,25 @@ function Dashboard() {
         <div className="rounded-xl border bg-card p-4 sm:rounded-2xl sm:p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <p className="text-sm font-semibold">This Week's Plan</p>
-            <Link to="/app/plans" className="text-xs font-semibold text-accent-text">All plans</Link>
+            <Link to="/app/weekly-plan" className="text-xs font-semibold text-accent-text">Edit my plan</Link>
           </div>
-          <div className="mt-4 grid grid-cols-5 gap-1 text-center min-[380px]:gap-2">
-            {["Mon", "Tue", "Wed", "Thu", "Fri"].map((d, i) => {
-              const idx = i + 1;
-              const isToday = idx === today;
-              const past = today !== 0 && idx < today;
+          <div className="mt-4 grid grid-cols-7 gap-1 text-center min-[380px]:gap-2">
+            {week.map((d, i) => {
+              const isToday = i === todayIdx;
+              const past = i < todayIdx;
               return (
-                <div key={d} className="flex flex-col items-center">
-                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-accent-text-foreground" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
-                  {past ? (
+                <Link to="/app/weekly-plan" key={DAYS[i]} className="flex flex-col items-center">
+                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-primary-foreground" : "text-muted-foreground"}`}>{DAYS[i]!.toUpperCase()}</p>
+                  {!d.active ? (
+                    <span className="mt-2 text-[10px] text-muted-foreground">Rest</span>
+                  ) : past ? (
                     <span className="mt-2 grid h-8 w-8 place-items-center rounded-full bg-ink text-ink-foreground"><Check className="h-4 w-4" /></span>
                   ) : isToday ? (
-                    <p className="mt-2 break-words text-[10px] font-bold leading-tight text-foreground min-[380px]:text-xs sm:text-sm">{weekFocus[i]} Drills</p>
+                    <p className="mt-2 break-words text-[10px] font-bold leading-tight text-foreground min-[380px]:text-xs sm:text-sm">{d.focus || "Class"}</p>
                   ) : (
-                    <span className="mt-2 h-8 w-8 rounded-full border-2 border-border bg-muted" title={weekFocus[i]} />
+                    <span className="mt-2 h-8 w-8 rounded-full border-2 border-border bg-muted" title={d.focus} />
                   )}
-                </div>
+                </Link>
               );
             })}
           </div>

@@ -1,5 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useContext } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useContext, useEffect, useState } from "react";
+import { Check, UserPlus } from "lucide-react";
+import type { Student } from "@/lib/progress";
+import { countBadge, loadBadges, loadStudents, saveBadges, toggleBadgeFor, type BadgeMap } from "@/lib/student-store";
 import { Award, Calendar, Eye, Flame, Handshake, Heart, Lightbulb, Lock, Shield, Sparkles, Star, Swords, Target, Users, Zap } from "lucide-react";
 import { badges, rewardSystems, rewardIdeas } from "@/lib/rewards";
 import { AccessContext } from "@/lib/access-context";
@@ -22,6 +25,11 @@ const iconMap: Record<string, typeof Star> = {
 
 function RewardsPage() {
   const access = useContext(AccessContext);
+  const [students, setStudents] = useState<Student[]>([]);
+  const [awarded, setAwarded] = useState<BadgeMap>({});
+  const [openBadge, setOpenBadge] = useState<string | null>(null);
+  useEffect(() => { setStudents(loadStudents()); setAwarded(loadBadges()); }, []);
+  const toggle = (sid: string, bid: string) => { const n = toggleBadgeFor(awarded, sid, bid); setAwarded(n); saveBadges(n); };
 
   if (!access?.rewards) {
     return (
@@ -58,6 +66,34 @@ function RewardsPage() {
               </div>
               <p className="mt-2 text-sm text-muted-foreground">{b.description}</p>
               <p className="mt-3 rounded-lg bg-secondary p-2.5 text-xs"><span className="font-semibold">How to earn:</span> {b.howToEarn}</p>
+              <div className="mt-3 flex items-center justify-between gap-2">
+                <span className="text-xs text-muted-foreground">Awarded to {countBadge(awarded, b.id)}</span>
+                <button onClick={() => setOpenBadge(openBadge === b.id ? null : b.id)} className="flex min-h-9 items-center gap-1.5 rounded-lg bg-primary px-3 text-xs font-semibold text-primary-foreground">
+                  <UserPlus className="h-3.5 w-3.5" /> Award to student
+                </button>
+              </div>
+              {openBadge === b.id && (
+                students.length === 0 ? (
+                  <p className="mt-2 rounded-lg border border-border p-2.5 text-xs text-muted-foreground">
+                    Add students in <Link to="/app/progress" className="font-semibold text-accent-text underline">Student Progress</Link> first.
+                  </p>
+                ) : (
+                  <ul className="mt-2 max-h-56 space-y-1 overflow-auto rounded-lg border border-border p-1">
+                    {students.map((st) => {
+                      const has = (awarded[st.id] ?? []).includes(b.id);
+                      return (
+                        <li key={st.id}>
+                          <button onClick={() => toggle(st.id, b.id)} className={`flex w-full items-center gap-2 rounded-md px-2 py-2 text-left text-sm ${has ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary"}`}>
+                            <span className={`grid h-4 w-4 place-items-center rounded border ${has ? "border-current" : "border-muted-foreground"}`}>{has && <Check className="h-3 w-3" />}</span>
+                            <span className="flex-1 font-semibold">{st.name}</span>
+                            {st.ageGroup && <span className="text-xs opacity-75">{st.ageGroup}</span>}
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )
+              )}
             </div>
           );
         })}

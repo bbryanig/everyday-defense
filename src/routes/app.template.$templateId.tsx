@@ -39,7 +39,7 @@ function TemplatePage() {
             <li key={p.name} className="break-inside-avoid rounded-xl border bg-card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-lg">{i + 1}. {p.name}</h2>
-                <span className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-accent-text-foreground"><Clock className="h-3.5 w-3.5" />{p.minutes} min · {from}–{start}′</span>
+                <span className="flex items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground"><Clock className="h-3.5 w-3.5" />{p.minutes} min · {from}–{start}′</span>
               </div>
               <p className="mt-2 text-sm text-muted-foreground">{p.goal}</p>
               {p.activities.length > 0 && (

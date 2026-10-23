@@ -141,7 +141,7 @@ function CustomAppPage() {
                   <div className="rounded-lg bg-ink p-2 text-ink-foreground">
                     <p className="text-[7px] font-bold uppercase text-ink-foreground">Today's focus</p>
                     <p className="mt-0.5 text-[10px] font-bold text-ink-foreground">Kicks</p>
-                    <span className="mt-1 inline-block rounded bg-primary px-1.5 py-0.5 text-[7px] font-bold text-accent-text-foreground">Start class</span>
+                    <span className="mt-1 inline-block rounded bg-primary px-1.5 py-0.5 text-[7px] font-bold text-primary-foreground">Start class</span>
                   </div>
                   {["Library", "Practice Plans", "Student Progress"].map((x) => (
                     <div key={x} className="rounded-md border-l-[3px] border-primary bg-card p-1.5 text-[9px] font-semibold">{x}</div>
@@ -161,7 +161,7 @@ function CustomAppPage() {
                   <div className="border-b border-ink-soft"><BrandBar f={f} /></div>
                   <div className="space-y-0.5 p-2">
                     {["Dashboard", "Drills & Activities", "Kickboxing Games", "Warm-Ups", "Practice Plans", "Coaching Resources", "Student Progress", "Motivation & Rewards", "Favorites", "My Custom App"].map((x, i) => (
-                      <div key={x} className={`truncate rounded px-2 py-1 text-[8px] font-medium ${i === 0 ? "bg-primary text-accent-text-foreground" : "text-ink-foreground opacity-80"}`}>{x}</div>
+                      <div key={x} className={`truncate rounded px-2 py-1 text-[8px] font-medium ${i === 0 ? "bg-primary text-primary-foreground" : "text-ink-foreground opacity-80"}`}>{x}</div>
                     ))}
                   </div>
                 </div>
