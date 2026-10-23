@@ -1,4 +1,5 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
+import { ScrollToTop } from "@/components/member/ScrollToTop";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { Award, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Swords, TrendingUp, Trophy, Users, X, Zap } from "lucide-react";
@@ -168,6 +169,7 @@ function AppLayout() {
           </div>
           <main className="mx-auto max-w-6xl px-3 pb-24 pt-4 min-[380px]:px-4 sm:p-8 lg:pb-8">
             <Outlet />
+            <ScrollToTop />
           </main>
         </div>
         <nav aria-label="Quick navigation" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-ink-soft bg-ink px-2 pb-[max(0.35rem,env(safe-area-inset-bottom))] pt-1.5 text-ink-foreground shadow-[0_-8px_24px_color-mix(in_oklab,var(--ink)_18%,transparent)] lg:hidden">
