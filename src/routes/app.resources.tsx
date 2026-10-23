@@ -28,7 +28,7 @@ function ResourcesPage() {
     <div>
       <h1 className="text-2xl min-[380px]:text-3xl print:hidden">Bonus Resources</h1>
       <p className="mt-1 text-muted-foreground print:hidden">
-        Printable technique cards, weekly training planners and coaching checklists. checklists and planning sheets for running your kids program. Everything saves automatically on this device — nothing to download.
+        Printable technique cards, weekly training planners and coaching checklists — extra tools for better sessions.
       </p>
       <div className="print:hidden">
       {GROUPS.map((g) => (
