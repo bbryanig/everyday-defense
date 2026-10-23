@@ -12,9 +12,10 @@
    "Touch the pad and snap the hand straight back to guard."
   ],
   "cues": [
-   "Keep the rear hand glued to the cheek.",
-   "Exhale on every punch.",
-   "Fast out, fast back."
+   "Keep your guard up",
+   "Extend from the shoulder",
+   "Snap back quickly",
+   "Maintain balance"
   ],
   "mistakes": [
    "Dropping the hand on the way back.",
@@ -35,9 +36,10 @@
    "Return to guard and reset the feet."
   ],
   "cues": [
-   "Power comes from the floor and hips.",
-   "Lead hand stays up to protect the face.",
-   "Rear heel turns out like squashing a bug."
+   "Pivot on supporting foot",
+   "Turn your hip over",
+   "Extend through the target",
+   "Return to stance"
   ],
   "mistakes": [
    "Punching with the arm only.",
@@ -58,9 +60,10 @@
    "Swing through the pad and return to guard."
   ],
   "cues": [
-   "Elbow and fist at the same height.",
-   "Keep the arm shape locked \u2014 the body turns, not the arm.",
-   "Other hand stays on the cheek."
+   "Control the distance",
+   "Drive your hip forward",
+   "Strike with the knuckles",
+   "Keep your core tight"
   ],
   "mistakes": [
    "Opening the arm too wide.",
@@ -81,9 +84,10 @@
    "Pull the foot back and place it in stance."
   ],
   "cues": [
-   "Guard up during the whole kick.",
-   "Lean back slightly for balance.",
-   "Kick through the pad, not at it."
+   "Close the distance",
+   "Lift your knee",
+   "Push with the ball of the foot",
+   "Keep your hands up"
   ],
   "mistakes": [
    "Kicking without lifting the knee first.",
@@ -104,9 +108,10 @@
    "Strike the pad with the shin and return to stance."
   ],
   "cues": [
-   "Arms stay up \u2014 never swing them down.",
-   "Turn the standing heel toward the target.",
-   "Aim for body-height pads."
+   "Pivot on supporting foot",
+   "Turn your hip over",
+   "Strike with the shin",
+   "Return to stance"
   ],
   "mistakes": [
    "Not pivoting the standing foot.",
@@ -228,56 +233,27 @@
  },
  {
   "id": "weekly-class-planner",
-  "type": "planner",
+  "type": "grid",
   "tier": "basic",
-  "name": "Weekly Class Planner",
-  "description": "Plan your week of kids classes: pick a focus, choose activities from your library and add your own notes. Saved automatically on this device.",
-  "fields": [
-   {
-    "key": "week",
-    "label": "Week / dates",
-    "placeholder": "e.g. Week 3 \u2014 Oct 13 to Oct 17"
-   },
-   {
-    "key": "theme",
-    "label": "Weekly theme",
-    "placeholder": "e.g. Front kick week \u2014 balance and distance"
-   },
-   {
-    "key": "monday",
-    "label": "Monday class",
-    "placeholder": "Warm-up, main skill, game\u2026"
-   },
-   {
-    "key": "tuesday",
-    "label": "Tuesday class",
-    "placeholder": "Warm-up, main skill, game\u2026"
-   },
-   {
-    "key": "wednesday",
-    "label": "Wednesday class",
-    "placeholder": "Warm-up, main skill, game\u2026"
-   },
-   {
-    "key": "thursday",
-    "label": "Thursday class",
-    "placeholder": "Warm-up, main skill, game\u2026"
-   },
-   {
-    "key": "friday",
-    "label": "Friday class",
-    "placeholder": "Warm-up, main skill, game\u2026"
-   },
-   {
-    "key": "saturday",
-    "label": "Saturday class",
-    "placeholder": "Warm-up, main skill, game\u2026"
-   },
-   {
-    "key": "notes",
-    "label": "Notes for the week",
-    "placeholder": "Birthdays, gradings, kids to watch\u2026"
-   }
+  "name": "Weekly Training Planner",
+  "description": "Consistency creates progress. Plan every training area for the whole week.",
+  "days": [
+   "MON",
+   "TUE",
+   "WED",
+   "THU",
+   "FRI",
+   "SAT",
+   "SUN"
+  ],
+  "rows": [
+   "Technique",
+   "Pad Work",
+   "Conditioning",
+   "Footwork",
+   "Strength",
+   "Mobility",
+   "Notes"
   ]
  },
  {

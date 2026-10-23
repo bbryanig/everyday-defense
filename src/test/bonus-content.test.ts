@@ -22,3 +22,13 @@ describe("technique cards", () => {
     expect(resources.filter((r) => r.type === "card").map((r) => r.id)).toEqual(["card-jab", "card-cross", "card-hook", "card-front-kick", "card-roundhouse"]);
   });
 });
+
+describe("weekly training planner", () => {
+  it("is a MON–SUN table with kickboxing-only training rows", () => {
+    const g = resources.find((r) => r.id === "weekly-class-planner");
+    expect(g?.type).toBe("grid");
+    if (g?.type !== "grid") return;
+    expect(g.days).toEqual(["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]);
+    expect(g.rows).toEqual(["Technique", "Pad Work", "Conditioning", "Footwork", "Strength", "Mobility", "Notes"]);
+  });
+});

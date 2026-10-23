@@ -100,6 +100,38 @@ function PlannerView({ id, fields }: { id: string; fields: { key: string; label:
   );
 }
 
+function GridPlannerView({ id, days, rows }: { id: string; days: string[]; rows: string[] }) {
+  const [values, setValues] = useStoredState<Record<string, string>>(`kmt_res_${id}`, {});
+  return (
+    <div className="mt-6">
+      <div className="mb-3 flex justify-end print:hidden">
+        <button onClick={() => setValues({})} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><RotateCcw className="h-3.5 w-3.5" /> Clear table</button>
+      </div>
+      <div className="flex gap-3">
+        <div className="flex-1 overflow-x-auto rounded-xl border bg-card">
+          <table className="w-full min-w-[640px] border-collapse text-sm">
+            <thead><tr className="bg-ink text-ink-foreground"><th className="p-2" />{days.map((d) => <th key={d} className="p-2 text-xs font-bold">{d}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r} className="border-t">
+                  <th className="p-2 text-left text-xs font-bold uppercase">{r}</th>
+                  {days.map((d) => (
+                    <td key={d} className="border-l p-0">
+                      <textarea aria-label={`${r} ${d}`} rows={2} value={values[`${r}|${d}`] ?? ""} onChange={(e) => setValues({ ...values, [`${r}|${d}`]: e.target.value })} className="h-full w-full resize-none bg-transparent p-1.5 text-xs outline-none focus:bg-primary/5" />
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="hidden w-28 shrink-0 flex-col justify-center rounded-xl bg-ink p-3 text-center text-sm font-bold uppercase leading-tight text-primary sm:flex print:flex">A stronger you every week</div>
+      </div>
+      <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground print:hidden"><Check className="h-4 w-4 text-primary" /> Saved automatically on this device.</p>
+    </div>
+  );
+}
+
 function ResourceDetailPage() {
   const { resourceId } = Route.useParams();
   const access = useContext(AccessContext);
@@ -131,17 +163,19 @@ function ResourceDetailPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className={resource.type === "grid" ? "mx-auto max-w-5xl" : "mx-auto max-w-2xl"}>
       <Link to="/app/resources" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> All resources
       </Link>
       <h1 className="mt-4 text-2xl leading-tight min-[380px]:text-3xl">{resource.name}</h1>
       <p className="mt-2 text-muted-foreground">{resource.description}</p>
+      <button onClick={() => window.print()} className="mt-3 flex items-center gap-2 text-sm font-semibold text-primary print:hidden"><Printer className="h-4 w-4" /> Download PDF</button>
       {resource.type === "card" ? (
         <div className="mt-6 space-y-4">
-          <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold text-primary print:hidden"><Printer className="h-4 w-4" /> Print card</button>
           <TechniqueCard card={resource} />
         </div>
+      ) : resource.type === "grid" ? (
+        <GridPlannerView id={resource.id} days={resource.days} rows={resource.rows} />
       ) : resource.type === "checklist" ? (
         <ChecklistView id={resource.id} items={resource.items} />
       ) : (

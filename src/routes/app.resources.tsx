@@ -1,13 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useContext } from "react";
-import { ClipboardCheck, FileText, IdCard, Lock, Printer } from "lucide-react";
+import { BarChart3, ClipboardCheck, FileText, IdCard, Lightbulb, Lock, Printer } from "lucide-react";
 import { TechniqueCard } from "@/components/member/TechniqueCard";
 import type { CardResource } from "@/lib/resources";
 
 const GROUPS = [
-  { type: "card", title: "Printable Technique Cards" },
-  { type: "planner", title: "Weekly Training Planners" },
-  { type: "checklist", title: "Coaching Checklists" },
+  { type: ["card"], title: "Printable Technique Cards" },
+  { type: ["grid", "planner"], title: "Weekly Training Planners" },
+  { type: ["checklist"], title: "Coaching Checklists" },
 ] as const;
 import { resources } from "@/lib/resources";
 import { AccessContext } from "@/lib/access-context";
@@ -30,15 +30,21 @@ function ResourcesPage() {
       <p className="mt-1 text-muted-foreground print:hidden">
         Printable technique cards, weekly training planners and coaching checklists — extra tools for better sessions.
       </p>
+      <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-ink p-3 text-ink-foreground sm:grid-cols-4 print:hidden">
+        {[[FileText, "Printable PDF files"], [Printer, "Easy to print"], [Lightbulb, "Practical and clear"], [BarChart3, "Supports real progress"]].map(([I, t]) => {
+          const Icon = I as typeof FileText;
+          return <div key={t as string} className="flex items-center gap-2 text-xs font-semibold uppercase"><Icon className="h-5 w-5 shrink-0 text-primary" />{t as string}</div>;
+        })}
+      </div>
       <div className="print:hidden">
       {GROUPS.map((g) => (
-        <section key={g.type} className="mt-8">
+        <section key={g.title} className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl">{g.title}</h2>
-            {g.type === "card" && <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold text-primary"><Printer className="h-4 w-4" /> Print all cards</button>}
+            {g.type[0] === "card" && <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold text-primary"><Printer className="h-4 w-4" /> Print all cards</button>}
           </div>
       <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {resources.filter((r) => r.type === g.type).map((r) => {
+          {resources.filter((r) => (g.type as readonly string[]).includes(r.type)).map((r) => {
             const locked = r.tier === "premium" && !access?.premium;
             const Icon = r.type === "checklist" ? ClipboardCheck : r.type === "card" ? IdCard : FileText;
             return (
@@ -57,7 +63,7 @@ function ResourcesPage() {
                 <h2 className="mt-3 text-lg leading-snug group-hover:text-primary">{r.name}</h2>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.description}</p>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  {r.type === "checklist" ? `${r.items.length}-point checklist` : r.type === "card" ? "Printable technique card" : "Fillable planning sheet"}
+                  {r.type === "checklist" ? `${r.items.length}-point checklist` : r.type === "card" ? "Printable technique card" : r.type === "grid" ? "Weekly table · MON–SUN" : "Fillable planning sheet"}
                 </p>
               </Link>
             );
