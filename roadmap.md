@@ -18,5 +18,5 @@
 ## 2026-10-23 - Contraste do Custom App
 - [x] Saudação "Welcome back, NAME" legível com primary clara
 - [x] Novo token accent-text escurece primary clara em textos/ícones sobre fundo claro (videos, rewards, resources, plans, cards, nome)
-- [ ] Verificação Playwright com membro teste (acesso /access instável no script)
+- [x] Verificação Playwright: nome, pastas de vídeos e botão "All folders" legíveis
 - [ ] Publicar para valer no site oficial
