@@ -18,8 +18,8 @@ describe("weekly plan", () => {
 describe("badge toggle", () => {
   it("awards then removes a badge", () => {
     const a = toggleBadgeFor({}, "s1", "b1");
-    expect(a.s1).toEqual(["b1"]);
+    expect(a["s1"]).toEqual(["b1"]);
     expect(countBadge(a, "b1")).toBe(1);
-    expect(toggleBadgeFor(a, "s1", "b1").s1).toEqual([]);
+    expect(toggleBadgeFor(a, "s1", "b1")["s1"]).toEqual([]);
   });
 });
