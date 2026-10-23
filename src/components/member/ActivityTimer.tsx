@@ -82,7 +82,7 @@ export function ActivityTimer({ minutes }: { minutes: number }) {
         <button
           aria-label={running ? "Pause timer" : "Start timer"}
           onClick={() => { if (finished) { setLeft(total); } setRunning((r) => !r); }}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary active:scale-95"
+          className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground ring-1 ring-ink-foreground/30 active:scale-95"
         >
           {running ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
         </button>
