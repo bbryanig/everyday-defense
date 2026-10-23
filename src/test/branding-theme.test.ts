@@ -1,0 +1,19 @@
+import { describe, expect, it } from "vitest";
+import { brandingTheme, brandForeground } from "@/lib/branding-theme";
+
+describe("customer branding palette", () => {
+  it("applies both chosen colors without discarding light colors", () => {
+    const theme = brandingTheme({ gym_name: "Test Gym", logo_url: null, primary_color: "#ffffff", secondary_color: "#00703c" });
+    expect(theme["--primary"]).toBe("#ffffff");
+    expect(theme["--ink"]).toBe("#00703c");
+    expect(theme["--ring"]).toBe("#ffffff");
+  });
+  it("selects readable text for light and dark panels", () => {
+    expect(brandForeground("#ffffff")).toBe("var(--brand-dark-foreground)");
+    expect(brandForeground("#111111")).toBe("var(--brand-light-foreground)");
+  });
+  it("preserves the default palette without saved branding or with invalid colors", () => {
+    expect(brandingTheme(null)).toEqual({});
+    expect(brandingTheme({ gym_name: "Test Gym", logo_url: null, primary_color: "invalid", secondary_color: "" })).toEqual({});
+  });
+});
