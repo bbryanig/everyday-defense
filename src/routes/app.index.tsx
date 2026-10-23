@@ -124,11 +124,11 @@ function Dashboard() {
               const past = today !== 0 && idx < today;
               return (
                 <div key={d} className="flex flex-col items-center">
-                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "text-primary" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
+                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-primary-foreground" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
                   {past ? (
                     <span className="mt-2 grid h-8 w-8 place-items-center rounded-full bg-ink text-ink-foreground"><Check className="h-4 w-4" /></span>
                   ) : isToday ? (
-                    <p className="mt-2 break-words text-[10px] font-bold leading-tight text-primary min-[380px]:text-xs sm:text-sm">{weekFocus[i]} Drills</p>
+                    <p className="mt-2 break-words text-[10px] font-bold leading-tight text-foreground min-[380px]:text-xs sm:text-sm">{weekFocus[i]} Drills</p>
                   ) : (
                     <span className="mt-2 h-8 w-8 rounded-full border-2 border-border bg-muted" title={weekFocus[i]} />
                   )}
