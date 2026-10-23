@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-rout
 import { ScrollToTop } from "@/components/member/ScrollToTop";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { Award, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Swords, TrendingUp, Trophy, Users, X, Zap } from "lucide-react";
+import { Award, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Play, Swords, TrendingUp, Trophy, Users, X, Zap } from "lucide-react";
 import { getAccess, getCustomApp, type Access } from "@/lib/access.functions";
 import { BrandingContext, type Branding } from "@/lib/branding-context";
 import { brandingTheme } from "@/lib/branding-theme";
@@ -41,6 +41,7 @@ const nav = [
   { to: "/app/resources", label: "Coaching Resources", icon: ClipboardList, search: undefined, hash: undefined },
   { to: "/app/progress", label: "Student Progress", icon: TrendingUp, search: undefined, hash: undefined },
   { to: "/app/rewards", label: "Motivation & Rewards", icon: Award, search: undefined, hash: undefined },
+  { to: "/app/videos", label: "Drill Videos", icon: Play, search: undefined, hash: undefined },
   { to: "/app/favorites", label: "Favorites", icon: Heart, search: undefined, hash: undefined },
   { to: "/app/custom-app", label: "My Custom App", icon: Smartphone, search: undefined, hash: undefined },
 ] as const;

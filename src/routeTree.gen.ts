@@ -23,6 +23,7 @@ import { Route as AppPlansRouteImport } from './routes/app.plans'
 import { Route as AppProgressRouteImport } from './routes/app.progress'
 import { Route as AppResourcesRouteImport } from './routes/app.resources'
 import { Route as AppRewardsRouteImport } from './routes/app.rewards'
+import { Route as AppVideosRouteImport } from './routes/app.videos'
 import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmart'
 import { Route as AppActivityIdRouteImport } from './routes/app.activity.$id'
 import { Route as AppPlanPlanIdRouteImport } from './routes/app.plan.$planId'
@@ -98,6 +99,11 @@ const AppRewardsRoute = AppRewardsRouteImport.update({
   path: '/rewards',
   getParentRoute: () => AppRoute,
 } as any)
+const AppVideosRoute = AppVideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => AppRoute,
+} as any)
 const ApiPublicHotmartRoute = ApiPublicHotmartRouteImport.update({
   id: '/api/public/hotmart',
   path: '/api/public/hotmart',
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/app/progress': typeof AppProgressRoute
   '/app/resources': typeof AppResourcesRoute
   '/app/rewards': typeof AppRewardsRoute
+  '/app/videos': typeof AppVideosRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
@@ -152,6 +159,7 @@ export interface FileRoutesByTo {
   '/app/progress': typeof AppProgressRoute
   '/app/resources': typeof AppResourcesRoute
   '/app/rewards': typeof AppRewardsRoute
+  '/app/videos': typeof AppVideosRoute
   '/app': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
@@ -173,6 +181,7 @@ export interface FileRoutesById {
   '/app/progress': typeof AppProgressRoute
   '/app/resources': typeof AppResourcesRoute
   '/app/rewards': typeof AppRewardsRoute
+  '/app/videos': typeof AppVideosRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
     | '/app/progress'
     | '/app/resources'
     | '/app/rewards'
+    | '/app/videos'
     | '/app/'
     | '/api/public/hotmart'
     | '/app/activity/$id'
@@ -214,6 +224,7 @@ export interface FileRouteTypes {
     | '/app/progress'
     | '/app/resources'
     | '/app/rewards'
+    | '/app/videos'
     | '/app'
     | '/api/public/hotmart'
     | '/app/activity/$id'
@@ -234,6 +245,7 @@ export interface FileRouteTypes {
     | '/app/progress'
     | '/app/resources'
     | '/app/rewards'
+    | '/app/videos'
     | '/app/'
     | '/api/public/hotmart'
     | '/app/activity/$id'
@@ -351,6 +363,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRewardsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/videos': {
+      id: '/app/videos'
+      path: '/videos'
+      fullPath: '/app/videos'
+      preLoaderRoute: typeof AppVideosRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/api/public/hotmart': {
       id: '/api/public/hotmart'
       path: '/api/public/hotmart'
@@ -390,6 +409,7 @@ interface AppRouteChildren {
   AppProgressRoute: typeof AppProgressRoute
   AppResourcesRoute: typeof AppResourcesRoute
   AppRewardsRoute: typeof AppRewardsRoute
+  AppVideosRoute: typeof AppVideosRoute
   AppIndexRoute: typeof AppIndexRoute
   AppActivityIdRoute: typeof AppActivityIdRoute
   AppPlanPlanIdRoute: typeof AppPlanPlanIdRoute
@@ -404,6 +424,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppProgressRoute: AppProgressRoute,
   AppResourcesRoute: AppResourcesRoute,
   AppRewardsRoute: AppRewardsRoute,
+  AppVideosRoute: AppVideosRoute,
   AppIndexRoute: AppIndexRoute,
   AppActivityIdRoute: AppActivityIdRoute,
   AppPlanPlanIdRoute: AppPlanPlanIdRoute,
