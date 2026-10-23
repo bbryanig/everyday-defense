@@ -1,4 +1,5 @@
 # Final Kids Kickboxing content review
+- [x] Apply both Custom App colors throughout the member area and live previews; verify saving, reload persistence, desktop/mobile navigation and public-theme reset with the existing test customer.
 - [x] Unify bonus entitlements for approved purchases and preserve Basic/Premium activity tiers.
 - [x] Test purchase revocations and mixed-tier purchases; open all four bonus areas with the existing approved Bundle test customer.
 - [ ] Verify Basic locks and upgrade checkout with a real Basic customer — no approved Basic purchase exists; entitlement rules are covered by tests.

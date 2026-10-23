@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Award, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Swords, TrendingUp, Trophy, Users, X, Zap } from "lucide-react";
 import { getAccess, getCustomApp, type Access } from "@/lib/access.functions";
 import { BrandingContext, type Branding } from "@/lib/branding-context";
+import { brandingTheme } from "@/lib/branding-theme";
 import { AccessContext } from "@/lib/access-context";
 import { TOKEN_KEY } from "@/lib/member-store";
 import logoSrc from "@/assets/kb-logo-light.png";
@@ -52,6 +53,18 @@ function AppLayout() {
   const [branding, setBranding] = useState<Branding | null>(null);
 
   useEffect(() => {
+    // Radix dialogs and menus render outside the layout; give them the same palette.
+    const root = document.documentElement;
+    const vars = brandingTheme(branding);
+    const previous = Object.keys(vars).map((key) => [key, root.style.getPropertyValue(key), root.style.getPropertyPriority(key)]);
+    Object.entries(vars).forEach(([key, value]) => root.style.setProperty(key, String(value)));
+    return () => previous.forEach(([key = "", value = "", priority = ""]) => {
+      if (value) root.style.setProperty(key, value, priority);
+      else root.style.removeProperty(key);
+    });
+  }, [branding]);
+
+  useEffect(() => {
     const token = localStorage.getItem(TOKEN_KEY);
     if (!token || !access?.customApp) return;
     loadBrand({ data: { token } }).then((r) => setBranding(r ?? null)).catch(() => {});
@@ -87,7 +100,7 @@ function AppLayout() {
     navigate({ to: "/access", replace: true });
   };
 
-  const brandStyle = brandVars(branding?.primary_color);
+  const brandStyle = brandingTheme(branding);
   const brandLogo = (cls: string) =>
     branding?.gym_name ? (
       <span className="flex min-w-0 items-center gap-2">
@@ -169,11 +182,3 @@ function AppLayout() {
   );
 }
 
-/** Apply the coach's main color as the app accent, skipping near-white colors that would make buttons invisible. */
-function brandVars(hex?: string | null): React.CSSProperties | undefined {
-  if (!hex || !/^#[0-9a-f]{6}$/i.test(hex)) return undefined;
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
-  const lum = 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
-  if (lum > 0.85) return undefined;
-  return { "--primary": hex, "--primary-foreground": lum > 0.55 ? "#111111" : "#ffffff" } as React.CSSProperties;
-}

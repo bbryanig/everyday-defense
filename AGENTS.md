@@ -18,3 +18,4 @@
 - Content discipline is Kickboxing only; never reintroduce Muay Thai/MMA techniques (knees, elbows, clinch) or wording. Activity ids are legacy and kept stable. Why: favorites/progress are keyed by id.
 - Derive member access and branding authorization from approved purchase rows through the shared server entitlement calculation, not cached member flags; use the two existing curriculum flags for plan access. Why: revocations and bonus rules must apply to existing customers immediately without a redundant plans column.
 - ActivityCard derives its lock from member access on every surface. Why: favorites must enforce the same tier indicators as the library.
+- Use the shared branding palette for the member layout, portalled controls and Custom App previews; restore document tokens when leaving the member area. Why: both customer colors must propagate consistently without affecting the public sales funnel.
