@@ -4,6 +4,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import { ImagePlus, LifeBuoy, Smartphone, Trash2 } from "lucide-react";
 import { AccessContext } from "@/lib/access-context";
 import { useBranding } from "@/lib/branding-context";
+import { brandingTheme } from "@/lib/branding-theme";
 import { getCustomApp, saveCustomApp } from "@/lib/access.functions";
 import { TOKEN_KEY } from "@/lib/member-store";
 import { Button } from "@/components/ui/button";
@@ -29,7 +30,9 @@ function resizeLogo(file: File): Promise<string> {
       const c = document.createElement("canvas");
       c.width = Math.round(img.width * scale);
       c.height = Math.round(img.height * scale);
-      c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height);
+      const context = c.getContext("2d");
+      if (!context) { URL.revokeObjectURL(img.src); reject(new Error("Canvas unavailable")); return; }
+      context.drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(img.src);
       resolve(c.toDataURL("image/png"));
     };
@@ -127,26 +130,26 @@ function CustomAppPage() {
           {msg.brand && <p className="text-sm font-medium text-primary">{msg.brand}</p>}
         </form>
 
-        <div className="rounded-xl border border-border bg-card p-4">
+        <div style={brandingTheme(f)} className="rounded-xl border border-border bg-card p-4">
           <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground"><Smartphone className="h-4 w-4" /> Live preview</p>
           <div className="grid grid-cols-2 gap-3 sm:gap-5">
             <figure>
               <Phone>
                 <BrandBar f={f} />
                 <div className="space-y-2 p-2.5">
-                  <p className="text-[12px] font-bold leading-tight">Welcome back, <span style={{ color: f.primary_color }}>Coach!</span></p>
-                  <div className="rounded-lg p-2" style={{ background: f.secondary_color }}>
-                    <p className="text-[7px] font-bold uppercase" style={{ color: f.primary_color }}>Today's focus</p>
+                  <p className="text-[12px] font-bold leading-tight">Welcome back, <span className="text-primary">Coach!</span></p>
+                  <div className="rounded-lg bg-ink p-2 text-ink-foreground">
+                    <p className="text-[7px] font-bold uppercase text-ink-foreground">Today's focus</p>
                     <p className="mt-0.5 text-[10px] font-bold text-ink-foreground">Kicks</p>
-                    <span className="mt-1 inline-block rounded px-1.5 py-0.5 text-[7px] font-bold text-primary-foreground" style={{ background: f.primary_color }}>Start class</span>
+                    <span className="mt-1 inline-block rounded bg-primary px-1.5 py-0.5 text-[7px] font-bold text-primary-foreground">Start class</span>
                   </div>
                   {["Library", "Practice Plans", "Student Progress"].map((x) => (
-                    <div key={x} className="rounded-md bg-card p-1.5 text-[9px] font-semibold" style={{ borderLeft: `3px solid ${f.primary_color}` }}>{x}</div>
+                    <div key={x} className="rounded-md border-l-[3px] border-primary bg-card p-1.5 text-[9px] font-semibold">{x}</div>
                   ))}
                 </div>
-                <div className="absolute inset-x-0 bottom-0 grid grid-cols-4 py-1.5 text-center text-[7px] font-semibold" style={{ background: f.secondary_color }}>
+                <div className="absolute inset-x-0 bottom-0 grid grid-cols-4 bg-ink py-1.5 text-center text-[7px] font-semibold text-ink-foreground">
                   {["Home", "Library", "Favorites", "More"].map((x, i) => (
-                    <span key={x} style={{ color: i === 0 ? f.primary_color : "#ffffffaa" }}>{x}</span>
+                    <span key={x} className={i === 0 ? "text-primary" : "opacity-70"}>{x}</span>
                   ))}
                 </div>
               </Phone>
@@ -154,11 +157,11 @@ function CustomAppPage() {
             </figure>
             <figure>
               <Phone>
-                <div className="absolute inset-0" style={{ background: f.secondary_color }}>
+                <div className="absolute inset-0 bg-ink text-ink-foreground">
                   <div className="border-b border-ink-soft"><BrandBar f={f} /></div>
                   <div className="space-y-0.5 p-2">
                     {["Dashboard", "Drills & Activities", "Kickboxing Games", "Warm-Ups", "Practice Plans", "Coaching Resources", "Student Progress", "Motivation & Rewards", "Favorites", "My Custom App"].map((x, i) => (
-                      <div key={x} className="truncate rounded px-2 py-1 text-[8px] font-medium" style={i === 0 ? { background: f.primary_color, color: "#fff" } : { color: "#ffffffcc" }}>{x}</div>
+                      <div key={x} className={`truncate rounded px-2 py-1 text-[8px] font-medium ${i === 0 ? "bg-primary text-primary-foreground" : "text-ink-foreground opacity-80"}`}>{x}</div>
                     ))}
                   </div>
                 </div>
@@ -200,10 +203,10 @@ function Phone({ children }: { children: React.ReactNode }) {
 
 function BrandBar({ f }: { f: Brand }) {
   return (
-    <div className="flex items-center gap-1.5 px-2.5 pb-2 pt-6" style={{ background: f.secondary_color }}>
+    <div className="flex items-center gap-1.5 bg-ink px-2.5 pb-2 pt-6 text-ink-foreground">
       {f.logo_url && <img src={f.logo_url} alt="" className="h-6 w-auto max-w-10 shrink-0 object-contain" />}
-      <span className="min-w-0 flex-1 truncate text-[10px] font-bold uppercase" style={{ color: f.primary_color }}>{f.gym_name || "Your Gym Name"}</span>
-      <span className="shrink-0 space-y-0.5">{[0, 1, 2].map((i) => <span key={i} className="block h-0.5 w-3" style={{ background: f.primary_color }} />)}</span>
+      <span className="min-w-0 flex-1 truncate text-[10px] font-bold uppercase">{f.gym_name || "Your Gym Name"}</span>
+      <span className="shrink-0 space-y-0.5">{[0, 1, 2].map((i) => <span key={i} className="block h-0.5 w-3 bg-ink-foreground" />)}</span>
     </div>
   );
 }
