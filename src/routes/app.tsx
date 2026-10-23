@@ -31,6 +31,7 @@ export const Route = createFileRoute("/app")({
 const nav = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, search: undefined, hash: undefined },
   { to: "/app/library", label: "Drills & Activities", icon: Library, search: {}, hash: undefined },
+  { to: "/app/videos", label: "Drill Videos", icon: Play, search: undefined, hash: undefined },
   { to: "/app/library", label: "Kickboxing Games", icon: Trophy, search: { category: "Games" }, hash: "activities" },
   { to: "/app/library", label: "Warm-Ups", icon: Flame, search: { category: "Warm-Ups" }, hash: "activities" },
   { to: "/app/library", label: "Movement & Coordination", icon: Zap, search: { category: "Coordination" }, hash: "activities" },
@@ -42,7 +43,6 @@ const nav = [
   { to: "/app/resources", label: "Coaching Resources", icon: ClipboardList, search: undefined, hash: undefined },
   { to: "/app/progress", label: "Student Progress", icon: TrendingUp, search: undefined, hash: undefined },
   { to: "/app/rewards", label: "Motivation & Rewards", icon: Award, search: undefined, hash: undefined },
-  { to: "/app/videos", label: "Drill Videos", icon: Play, search: undefined, hash: undefined },
   { to: "/app/favorites", label: "Favorites", icon: Heart, search: undefined, hash: undefined },
   { to: "/app/custom-app", label: "My Custom App", icon: Smartphone, search: undefined, hash: undefined },
 ] as const;
