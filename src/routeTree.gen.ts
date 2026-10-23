@@ -28,6 +28,7 @@ import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmar
 import { Route as AppActivityIdRouteImport } from './routes/app.activity.$id'
 import { Route as AppPlanPlanIdRouteImport } from './routes/app.plan.$planId'
 import { Route as AppResourceResourceIdRouteImport } from './routes/app.resource.$resourceId'
+import { Route as AppTemplateTemplateIdRouteImport } from './routes/app.template.$templateId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -124,6 +125,11 @@ const AppResourceResourceIdRoute = AppResourceResourceIdRouteImport.update({
   path: '/resource/$resourceId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTemplateTemplateIdRoute = AppTemplateTemplateIdRouteImport.update({
+  id: '/template/$templateId',
+  path: '/template/$templateId',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/app/activity/$id': typeof AppActivityIdRoute
   '/app/plan/$planId': typeof AppPlanPlanIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
+  '/app/template/$templateId': typeof AppTemplateTemplateIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -165,6 +172,7 @@ export interface FileRoutesByTo {
   '/app/activity/$id': typeof AppActivityIdRoute
   '/app/plan/$planId': typeof AppPlanPlanIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
+  '/app/template/$templateId': typeof AppTemplateTemplateIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/app/activity/$id': typeof AppActivityIdRoute
   '/app/plan/$planId': typeof AppPlanPlanIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
+  '/app/template/$templateId': typeof AppTemplateTemplateIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -210,6 +219,7 @@ export interface FileRouteTypes {
     | '/app/activity/$id'
     | '/app/plan/$planId'
     | '/app/resource/$resourceId'
+    | '/app/template/$templateId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -230,6 +240,7 @@ export interface FileRouteTypes {
     | '/app/activity/$id'
     | '/app/plan/$planId'
     | '/app/resource/$resourceId'
+    | '/app/template/$templateId'
   id:
     | '__root__'
     | '/'
@@ -251,6 +262,7 @@ export interface FileRouteTypes {
     | '/app/activity/$id'
     | '/app/plan/$planId'
     | '/app/resource/$resourceId'
+    | '/app/template/$templateId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -398,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppResourceResourceIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/template/$templateId': {
+      id: '/app/template/$templateId'
+      path: '/template/$templateId'
+      fullPath: '/app/template/$templateId'
+      preLoaderRoute: typeof AppTemplateTemplateIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
@@ -414,6 +433,7 @@ interface AppRouteChildren {
   AppActivityIdRoute: typeof AppActivityIdRoute
   AppPlanPlanIdRoute: typeof AppPlanPlanIdRoute
   AppResourceResourceIdRoute: typeof AppResourceResourceIdRoute
+  AppTemplateTemplateIdRoute: typeof AppTemplateTemplateIdRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -429,6 +449,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppActivityIdRoute: AppActivityIdRoute,
   AppPlanPlanIdRoute: AppPlanPlanIdRoute,
   AppResourceResourceIdRoute: AppResourceResourceIdRoute,
+  AppTemplateTemplateIdRoute: AppTemplateTemplateIdRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

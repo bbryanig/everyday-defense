@@ -1,5 +1,120 @@
 [
  {
+  "id": "card-jab",
+  "type": "card",
+  "tier": "basic",
+  "name": "Jab \u2014 Technique Card",
+  "description": "The fast lead-hand straight punch that starts most combos.",
+  "image": "jab",
+  "steps": [
+   "Start in fighting stance, hands up, chin down.",
+   "Extend the lead hand straight out, turning the fist palm-down.",
+   "Touch the pad and snap the hand straight back to guard."
+  ],
+  "cues": [
+   "Keep the rear hand glued to the cheek.",
+   "Exhale on every punch.",
+   "Fast out, fast back."
+  ],
+  "mistakes": [
+   "Dropping the hand on the way back.",
+   "Leaning forward over the front foot."
+  ],
+  "safety": "Strikes on pads and bags only \u2014 zero head contact between kids."
+ },
+ {
+  "id": "card-cross",
+  "type": "card",
+  "tier": "basic",
+  "name": "Cross \u2014 Technique Card",
+  "description": "The powerful rear-hand straight punch.",
+  "image": "cross",
+  "steps": [
+   "From stance, pivot the rear foot and turn the hips.",
+   "Drive the rear hand straight to the pad.",
+   "Return to guard and reset the feet."
+  ],
+  "cues": [
+   "Power comes from the floor and hips.",
+   "Lead hand stays up to protect the face.",
+   "Rear heel turns out like squashing a bug."
+  ],
+  "mistakes": [
+   "Punching with the arm only.",
+   "Looping the punch wide."
+  ],
+  "safety": "Strikes on pads and bags only \u2014 zero head contact between kids."
+ },
+ {
+  "id": "card-hook",
+  "type": "card",
+  "tier": "basic",
+  "name": "Hook \u2014 Technique Card",
+  "description": "A short, curved punch with a bent elbow.",
+  "image": "hook",
+  "steps": [
+   "Bend the lead elbow to about 90 degrees.",
+   "Turn the hips and lead foot together.",
+   "Swing through the pad and return to guard."
+  ],
+  "cues": [
+   "Elbow and fist at the same height.",
+   "Keep the arm shape locked \u2014 the body turns, not the arm.",
+   "Other hand stays on the cheek."
+  ],
+  "mistakes": [
+   "Opening the arm too wide.",
+   "Swinging without turning the hips."
+  ],
+  "safety": "Strikes on pads and bags only \u2014 zero head contact between kids."
+ },
+ {
+  "id": "card-front-kick",
+  "type": "card",
+  "tier": "basic",
+  "name": "Front Kick \u2014 Technique Card",
+  "description": "A straight kick that pushes the target away.",
+  "image": "front-kick",
+  "steps": [
+   "Lift the knee up high in front (chamber).",
+   "Extend the leg and push through the ball of the foot.",
+   "Pull the foot back and place it in stance."
+  ],
+  "cues": [
+   "Guard up during the whole kick.",
+   "Lean back slightly for balance.",
+   "Kick through the pad, not at it."
+  ],
+  "mistakes": [
+   "Kicking without lifting the knee first.",
+   "Dropping the hands while kicking."
+  ],
+  "safety": "Strikes on pads and bags only \u2014 zero head contact between kids."
+ },
+ {
+  "id": "card-roundhouse",
+  "type": "card",
+  "tier": "basic",
+  "name": "Roundhouse Kick \u2014 Technique Card",
+  "description": "The signature kickboxing round kick to the pad.",
+  "image": "roundhouse",
+  "steps": [
+   "Step out slightly with the lead foot.",
+   "Pivot on the ball of the standing foot and turn the hips over.",
+   "Strike the pad with the shin and return to stance."
+  ],
+  "cues": [
+   "Arms stay up \u2014 never swing them down.",
+   "Turn the standing heel toward the target.",
+   "Aim for body-height pads."
+  ],
+  "mistakes": [
+   "Not pivoting the standing foot.",
+   "Kicking with the toes."
+  ],
+  "safety": "Strikes on pads and bags only \u2014 zero head contact between kids."
+ },
+ {
   "id": "class-setup-checklist",
   "type": "checklist",
   "tier": "basic",
@@ -61,7 +176,7 @@
   "type": "checklist",
   "tier": "premium",
   "name": "Student Grading Readiness Checklist",
-  "description": "Use this to decide if a student is ready to move up a level — and to show parents exactly why.",
+  "description": "Use this to decide if a student is ready to move up a level \u2014 and to show parents exactly why.",
   "items": [
    "Holds a stable stance and guard without reminders",
    "Throws jab, cross and hook with correct hip rotation",
@@ -91,7 +206,7 @@
    "Brief kids on rules, sportsmanship and what to expect",
    "Plan warm-up times for each child before their bout",
    "Assign a corner team and a parent liaison for the day",
-   "Debrief every child after their bout — effort first, result second"
+   "Debrief every child after their bout \u2014 effort first, result second"
   ]
  },
  {
@@ -121,47 +236,47 @@
    {
     "key": "week",
     "label": "Week / dates",
-    "placeholder": "e.g. Week 3 — Oct 13 to Oct 17"
+    "placeholder": "e.g. Week 3 \u2014 Oct 13 to Oct 17"
    },
    {
     "key": "theme",
     "label": "Weekly theme",
-    "placeholder": "e.g. Front kick week — balance and distance"
+    "placeholder": "e.g. Front kick week \u2014 balance and distance"
    },
    {
     "key": "monday",
     "label": "Monday class",
-    "placeholder": "Warm-up, main skill, game…"
+    "placeholder": "Warm-up, main skill, game\u2026"
    },
    {
     "key": "tuesday",
     "label": "Tuesday class",
-    "placeholder": "Warm-up, main skill, game…"
+    "placeholder": "Warm-up, main skill, game\u2026"
    },
    {
     "key": "wednesday",
     "label": "Wednesday class",
-    "placeholder": "Warm-up, main skill, game…"
+    "placeholder": "Warm-up, main skill, game\u2026"
    },
    {
     "key": "thursday",
     "label": "Thursday class",
-    "placeholder": "Warm-up, main skill, game…"
+    "placeholder": "Warm-up, main skill, game\u2026"
    },
    {
     "key": "friday",
     "label": "Friday class",
-    "placeholder": "Warm-up, main skill, game…"
+    "placeholder": "Warm-up, main skill, game\u2026"
    },
    {
     "key": "saturday",
     "label": "Saturday class",
-    "placeholder": "Warm-up, main skill, game…"
+    "placeholder": "Warm-up, main skill, game\u2026"
    },
    {
     "key": "notes",
     "label": "Notes for the week",
-    "placeholder": "Birthdays, gradings, kids to watch…"
+    "placeholder": "Birthdays, gradings, kids to watch\u2026"
    }
   ]
  },
@@ -175,7 +290,7 @@
    {
     "key": "date",
     "label": "Date & class",
-    "placeholder": "e.g. Tue Oct 14 — Little Warriors 7–9"
+    "placeholder": "e.g. Tue Oct 14 \u2014 Little Warriors 7\u20139"
    },
    {
     "key": "goal",
@@ -184,7 +299,7 @@
    },
    {
     "key": "warmup",
-    "label": "Warm-up (5–10 min)",
+    "label": "Warm-up (5\u201310 min)",
     "placeholder": "Which warm-up activity?"
    },
    {
@@ -199,7 +314,7 @@
    },
    {
     "key": "game",
-    "label": "Game finisher (5–10 min)",
+    "label": "Game finisher (5\u201310 min)",
     "placeholder": "Which game?"
    },
    {
@@ -210,7 +325,7 @@
    {
     "key": "notes",
     "label": "Coach notes",
-    "placeholder": "Who needs extra help, what to repeat…"
+    "placeholder": "Who needs extra help, what to repeat\u2026"
    }
   ]
  },
@@ -224,7 +339,7 @@
    {
     "key": "student",
     "label": "Student name & age group",
-    "placeholder": "e.g. Mia, 8 — Little Warriors"
+    "placeholder": "e.g. Mia, 8 \u2014 Little Warriors"
    },
    {
     "key": "term",

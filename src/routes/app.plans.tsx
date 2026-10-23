@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useContext } from "react";
-import { CalendarRange } from "lucide-react";
+import { CalendarRange, Clock } from "lucide-react";
+import { classTemplates } from "@/lib/class-templates";
 import { plans, planVisible } from "@/lib/plans";
 import { AccessContext } from "@/lib/access-context";
 
@@ -22,7 +23,19 @@ function PlansPage() {
       <p className="mt-1 text-muted-foreground">
         Ready-made multi-week class plans built from your activity library. Open a plan and check off sessions as you teach them.
       </p>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 className="mt-8 text-xl">Ready-to-Use Class Templates</h2>
+      <p className="mt-1 text-sm text-muted-foreground">Warm-up, footwork, striking, pad work, conditioning and cool-down — timed for you.</p>
+      <div className="mt-3 grid gap-4 sm:grid-cols-3">
+        {classTemplates.map((t) => (
+          <Link key={t.id} to="/app/template/$templateId" params={{ templateId: t.id }} className="group flex flex-col rounded-xl border border-border bg-card p-5 transition hover:border-primary">
+            <span className="flex w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground"><Clock className="h-3.5 w-3.5" />{t.minutes} min</span>
+            <h3 className="mt-3 text-lg group-hover:text-primary">{t.name}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">{t.phases.length} timed phases · printable</p>
+          </Link>
+        ))}
+      </div>
+      <h2 className="mt-10 text-xl">Multi-Week Plans</h2>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[...plans].filter((p) => planVisible(p, access)).sort((a, b) => Number(b.tier.length > 7) - Number(a.tier.length > 7)).map((p) => {
           return (
             <Link
