@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brandingTheme, brandForeground } from "@/lib/branding-theme";
+import { brandingTheme, brandForeground, brandAccentText } from "@/lib/branding-theme";
 
 describe("customer branding palette", () => {
   it("applies both chosen colors without discarding light colors", () => {
