@@ -38,6 +38,7 @@ const nav = [
   { to: "/app/library", label: "Pad & Partner Work", icon: Users, search: { category: "Pad Work" }, hash: "activities" },
   { to: "/app/library", label: "Conditioning", icon: Dumbbell, search: { category: "Conditioning" }, hash: "activities" },
   { to: "/app/plans", label: "Practice Plans", icon: CalendarRange, search: undefined, hash: undefined },
+  { to: "/app/weekly-plan", label: "My Weekly Plan", icon: CalendarRange, search: undefined, hash: undefined },
   { to: "/app/resources", label: "Coaching Resources", icon: ClipboardList, search: undefined, hash: undefined },
   { to: "/app/progress", label: "Student Progress", icon: TrendingUp, search: undefined, hash: undefined },
   { to: "/app/rewards", label: "Motivation & Rewards", icon: Award, search: undefined, hash: undefined },

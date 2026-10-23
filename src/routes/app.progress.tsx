@@ -237,7 +237,7 @@ function ProgressPage() {
                                   onClick={() => toggleBadge(s.id, b.id)}
                                   title={b.howToEarn}
                                   className={`flex min-h-12 items-center gap-2 rounded-lg border p-2.5 text-left text-xs font-semibold transition ${
-                                    has ? "border-gold bg-gold/10 text-gold" : "border-border text-muted-foreground hover:border-primary"
+                                    has ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-primary"
                                   }`}
                                 >
                                   <Icon className="h-4 w-4 shrink-0" />
