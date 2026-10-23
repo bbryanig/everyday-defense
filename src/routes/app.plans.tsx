@@ -28,7 +28,7 @@ function PlansPage() {
       <div className="mt-3 grid gap-4 sm:grid-cols-3">
         {classTemplates.map((t) => (
           <Link key={t.id} to="/app/template/$templateId" params={{ templateId: t.id }} className="group flex flex-col rounded-xl border border-border bg-card p-5 transition hover:border-primary">
-            <span className="flex w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-accent-text-foreground"><Clock className="h-3.5 w-3.5" />{t.minutes} min</span>
+            <span className="flex w-fit items-center gap-1.5 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground"><Clock className="h-3.5 w-3.5" />{t.minutes} min</span>
             <h3 className="mt-3 text-lg group-hover:text-accent-text">{t.name}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{t.phases.length} timed phases · printable</p>
           </Link>
@@ -45,7 +45,7 @@ function PlansPage() {
                 className="group relative flex flex-col rounded-xl border border-border bg-card p-4 transition hover:border-primary min-[380px]:p-5"
             >
               {(p.tier === "curriculum12" || p.tier === "fasttrack4") && (
-                <span className="mb-2 w-fit rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase text-accent-text-foreground">Your program</span>
+                <span className="mb-2 w-fit rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase text-primary-foreground">Your program</span>
               )}
               <span className="eyebrow text-accent-text">{p.level}</span>
               <h2 className="mt-2 text-lg leading-snug group-hover:text-accent-text">{p.name}</h2>

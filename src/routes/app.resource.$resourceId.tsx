@@ -62,7 +62,7 @@ function ChecklistView({ id, items }: { id: string; items: string[] }) {
             >
               <span
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
-                  isChecked(i) ? "border-primary bg-primary text-accent-text-foreground" : "border-muted-foreground"
+                  isChecked(i) ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground"
                 }`}
               >
                 {isChecked(i) && <Check className="h-3.5 w-3.5" />}

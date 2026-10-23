@@ -131,7 +131,7 @@ function ProgressPage() {
           inputMode="text"
           className="w-full rounded-lg border border-border bg-secondary px-3 py-2.5 text-sm outline-none focus:border-primary sm:w-36"
         />
-        <button onClick={addStudent} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-accent-text-foreground sm:w-auto">
+        <button onClick={addStudent} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:w-auto">
           <Plus className="h-4 w-4" /> Add student
         </button>
       </div>
@@ -206,7 +206,7 @@ function ProgressPage() {
                             >
                               <span
                                 className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
-                                  checked ? "border-primary bg-primary text-accent-text-foreground" : "border-muted-foreground"
+                                  checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground"
                                 }`}
                               >
                                 {checked && <Check className="h-3 w-3" />}

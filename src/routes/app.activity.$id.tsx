@@ -103,7 +103,7 @@ function ActivityPage() {
             <Heart className={`h-4 w-4 ${fav.has(a.id) ? "fill-accent-text text-accent-text" : ""}`} />
             {fav.has(a.id) ? "Saved to Favorites" : "Add to Favorites"}
           </button>
-          <button onClick={() => done.toggle(a.id)} className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:w-auto ${done.has(a.id) ? "bg-primary text-accent-text-foreground" : "bg-ink-soft text-ink-foreground"}`}>
+          <button onClick={() => done.toggle(a.id)} className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:w-auto ${done.has(a.id) ? "bg-primary text-primary-foreground" : "bg-ink-soft text-ink-foreground"}`}>
             <CheckCircle2 className="h-4 w-4" /> {done.has(a.id) ? "Completed" : "Mark as Complete"}
           </button>
         </div>

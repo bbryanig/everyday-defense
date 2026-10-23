@@ -69,7 +69,7 @@ function Dashboard() {
               <ArrowRight className="h-6 w-6 shrink-0" />
             </>
           );
-          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-accent-text-foreground shadow-lg transition hover:opacity-90";
+          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-lg transition hover:opacity-90";
           return c.owned ? (
             <Link key={c.id} to="/app/plan/$planId" params={{ planId: c.id }} className={cls}>{inner}</Link>
           ) : (
@@ -78,7 +78,7 @@ function Dashboard() {
         })}
       </div>
 
-      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-accent-text-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
+      <Link to="/app/resources" className="flex flex-col overflow-hidden rounded-xl bg-primary text-primary-foreground shadow-lg transition hover:opacity-90 sm:flex-row">
         <img src={jabCard} alt="Printable technique cards" width={992} height={672} loading="lazy" className="aspect-[3/2] w-full object-cover sm:w-64" />
         <div className="flex flex-1 flex-col justify-center gap-2 p-5">
           <p className="eyebrow opacity-80">Bonus</p>
@@ -160,7 +160,7 @@ function Dashboard() {
               const past = today !== 0 && idx < today;
               return (
                 <div key={d} className="flex flex-col items-center">
-                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-accent-text-foreground" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
+                  <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-primary-foreground" : "text-muted-foreground"}`}>{d.toUpperCase()}</p>
                   {past ? (
                     <span className="mt-2 grid h-8 w-8 place-items-center rounded-full bg-ink text-ink-foreground"><Check className="h-4 w-4" /></span>
                   ) : isToday ? (

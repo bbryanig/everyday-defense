@@ -35,7 +35,7 @@ function VideoCard({ v }: { v: Video }) {
           <button onClick={() => setPlay(true)} className="group absolute inset-0" aria-label={`Play ${v.title}`}>
             <img src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt={v.title} loading="lazy" className="h-full w-full object-cover" />
             <span className="absolute inset-0 grid place-items-center">
-              <span className="grid h-14 w-14 place-items-center rounded-full border border-primary-foreground/30 bg-primary text-accent-text-foreground shadow-lg transition group-hover:scale-110"><Play className="h-6 w-6 fill-current" /></span>
+              <span className="grid h-14 w-14 place-items-center rounded-full border border-primary-foreground/30 bg-primary text-primary-foreground shadow-lg transition group-hover:scale-110"><Play className="h-6 w-6 fill-current" /></span>
             </span>
           </button>
         )}
@@ -93,7 +93,7 @@ function VideosPage() {
             <div className="aspect-[3/2] overflow-hidden"><img src={COVERS[cat]} alt={cat} loading="lazy" width={992} height={672} className="h-full w-full object-cover transition group-hover:scale-105" /></div>
             <div className="flex items-center justify-between gap-3 p-4">
               <div className="flex items-center gap-2"><Folder className="h-5 w-5 text-accent-text" /><h2 className="text-lg">{cat}</h2></div>
-              <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-accent-text-foreground">{videos.filter((v) => v.category === cat).length} videos</span>
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">{videos.filter((v) => v.category === cat).length} videos</span>
             </div>
           </button>
         ))}
