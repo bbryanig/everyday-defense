@@ -40,6 +40,7 @@ export function brandingTheme(branding: Branding | null): ThemeVars {
     vars["--primary"] = primary;
     vars["--primary-foreground"] = brandForeground(primary);
     vars["--ring"] = primary;
+    vars["--accent-text"] = brandAccentText(primary);
     vars["--gold"] = primary;
   }
   if (validColor(secondary)) {
