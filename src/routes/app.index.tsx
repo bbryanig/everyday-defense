@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, Check, Quote } from "lucide-react";
+import { DAYS, dayIndex, defaultPlan, loadPlan } from "@/lib/weekly-plan";
 import { activities } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
@@ -20,7 +22,6 @@ export const Route = createFileRoute("/app/")({
   ] }), component: Dashboard });
 
 const focusCycle = ["Kicks", "Punches", "Footwork", "Defense", "Pad Work", "Kick Combinations", "Coordination"];
-const weekFocus = ["Kicks", "Punches", "Combinations", "Footwork", "Pad Work"];
 const quotes = [
   "Discipline today builds stronger kids tomorrow.",
   "Respect first, technique second, power last.",
@@ -41,6 +42,8 @@ function Dashboard() {
   const quote = quotes[day % quotes.length]!;
   const firstName = access.name?.split(" ")[0];
   const pct = Math.round((done.list.length / activities.length) * 100);
+  const [week, setWeek] = useState(defaultPlan);
+  useEffect(() => setWeek(loadPlan()), []);
   const todayIdx = dayIndex(new Date().getDay());
   const weekGoal = 5;
   const weekDone = Math.min(done.list.length % (weekGoal + 1), weekGoal);
