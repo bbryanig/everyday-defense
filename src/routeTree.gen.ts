@@ -24,6 +24,7 @@ import { Route as AppProgressRouteImport } from './routes/app.progress'
 import { Route as AppResourcesRouteImport } from './routes/app.resources'
 import { Route as AppRewardsRouteImport } from './routes/app.rewards'
 import { Route as AppVideosRouteImport } from './routes/app.videos'
+import { Route as AppWeeklyPlanRouteImport } from './routes/app.weekly-plan'
 import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmart'
 import { Route as AppActivityIdRouteImport } from './routes/app.activity.$id'
 import { Route as AppPlanPlanIdRouteImport } from './routes/app.plan.$planId'
@@ -105,6 +106,11 @@ const AppVideosRoute = AppVideosRouteImport.update({
   path: '/videos',
   getParentRoute: () => AppRoute,
 } as any)
+const AppWeeklyPlanRoute = AppWeeklyPlanRouteImport.update({
+  id: '/weekly-plan',
+  path: '/weekly-plan',
+  getParentRoute: () => AppRoute,
+} as any)
 const ApiPublicHotmartRoute = ApiPublicHotmartRouteImport.update({
   id: '/api/public/hotmart',
   path: '/api/public/hotmart',
@@ -146,6 +152,7 @@ export interface FileRoutesByFullPath {
   '/app/resources': typeof AppResourcesRoute
   '/app/rewards': typeof AppRewardsRoute
   '/app/videos': typeof AppVideosRoute
+  '/app/weekly-plan': typeof AppWeeklyPlanRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/app/resources': typeof AppResourcesRoute
   '/app/rewards': typeof AppRewardsRoute
   '/app/videos': typeof AppVideosRoute
+  '/app/weekly-plan': typeof AppWeeklyPlanRoute
   '/app': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/app/resources': typeof AppResourcesRoute
   '/app/rewards': typeof AppRewardsRoute
   '/app/videos': typeof AppVideosRoute
+  '/app/weekly-plan': typeof AppWeeklyPlanRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
@@ -214,6 +223,7 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/rewards'
     | '/app/videos'
+    | '/app/weekly-plan'
     | '/app/'
     | '/api/public/hotmart'
     | '/app/activity/$id'
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/rewards'
     | '/app/videos'
+    | '/app/weekly-plan'
     | '/app'
     | '/api/public/hotmart'
     | '/app/activity/$id'
@@ -257,6 +268,7 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/rewards'
     | '/app/videos'
+    | '/app/weekly-plan'
     | '/app/'
     | '/api/public/hotmart'
     | '/app/activity/$id'
@@ -382,6 +394,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppVideosRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/weekly-plan': {
+      id: '/app/weekly-plan'
+      path: '/weekly-plan'
+      fullPath: '/app/weekly-plan'
+      preLoaderRoute: typeof AppWeeklyPlanRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/api/public/hotmart': {
       id: '/api/public/hotmart'
       path: '/api/public/hotmart'
@@ -429,6 +448,7 @@ interface AppRouteChildren {
   AppResourcesRoute: typeof AppResourcesRoute
   AppRewardsRoute: typeof AppRewardsRoute
   AppVideosRoute: typeof AppVideosRoute
+  AppWeeklyPlanRoute: typeof AppWeeklyPlanRoute
   AppIndexRoute: typeof AppIndexRoute
   AppActivityIdRoute: typeof AppActivityIdRoute
   AppPlanPlanIdRoute: typeof AppPlanPlanIdRoute
@@ -445,6 +465,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppResourcesRoute: AppResourcesRoute,
   AppRewardsRoute: AppRewardsRoute,
   AppVideosRoute: AppVideosRoute,
+  AppWeeklyPlanRoute: AppWeeklyPlanRoute,
   AppIndexRoute: AppIndexRoute,
   AppActivityIdRoute: AppActivityIdRoute,
   AppPlanPlanIdRoute: AppPlanPlanIdRoute,
