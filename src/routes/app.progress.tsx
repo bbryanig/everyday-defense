@@ -131,7 +131,7 @@ function ProgressPage() {
           inputMode="text"
           className="w-full rounded-lg border border-border bg-secondary px-3 py-2.5 text-sm outline-none focus:border-primary sm:w-36"
         />
-        <button onClick={addStudent} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground sm:w-auto">
+        <button onClick={addStudent} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-accent-text-foreground sm:w-auto">
           <Plus className="h-4 w-4" /> Add student
         </button>
       </div>
@@ -158,7 +158,7 @@ function ProgressPage() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-semibold">{s.name}</span>
                       {s.ageGroup && <span className="rounded-full bg-secondary px-2 py-0.5 text-xs text-muted-foreground">Age {s.ageGroup}</span>}
-                      <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary">{level.name}</span>
+                      <span className="rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-accent-text">{level.name}</span>
                       {access?.rewards && (awarded[s.id]?.length ?? 0) > 0 && (
                         <span className="flex items-center gap-1 rounded-full bg-gold/10 px-2 py-0.5 text-xs font-semibold text-gold">
                           <Award className="h-3 w-3" /> {awarded[s.id]!.length}
@@ -206,7 +206,7 @@ function ProgressPage() {
                             >
                               <span
                                 className={`mt-0.5 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border ${
-                                  checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground"
+                                  checked ? "border-primary bg-primary text-accent-text-foreground" : "border-muted-foreground"
                                 }`}
                               >
                                 {checked && <Check className="h-3 w-3" />}
@@ -223,7 +223,7 @@ function ProgressPage() {
                       </p>
                     )}
                     <div className="mt-6 border-t border-border pt-4">
-                      <h3 className="flex items-center gap-2 font-semibold"><Award className="h-4 w-4 text-primary" /> Awarded Badges</h3>
+                      <h3 className="flex items-center gap-2 font-semibold"><Award className="h-4 w-4 text-accent-text" /> Awarded Badges</h3>
                       {access?.rewards ? (
                         <>
                           <p className="mt-1 text-xs text-muted-foreground">Tap a badge to award it to {s.name}. Tap again to remove.</p>
@@ -266,7 +266,7 @@ function ProgressPage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {progressLevels.map((l) => (
             <div key={l.id} className="rounded-xl border border-border bg-card p-4">
-              <p className="eyebrow text-primary">{l.color}</p>
+              <p className="eyebrow text-accent-text">{l.color}</p>
               <h3 className="mt-1 font-semibold">{l.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{l.description}</p>
               <p className="mt-2 text-xs text-muted-foreground">{l.skills.length} skills to master</p>

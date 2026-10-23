@@ -64,7 +64,7 @@ function CustomAppPage() {
     return (
       <div className="py-20 text-center">
         <p className="text-muted-foreground">This area is only available with the Custom-Branded App upgrade.</p>
-        <Link to="/app" className="mt-3 inline-block text-primary underline">Back to dashboard</Link>
+        <Link to="/app" className="mt-3 inline-block text-accent-text underline">Back to dashboard</Link>
       </div>
     );
   }
@@ -127,7 +127,7 @@ function CustomAppPage() {
               <Input type="color" value={f.secondary_color} onChange={set("secondary_color")} className="mt-1 h-11 p-1" /></label>
           </div>
           <Button type="submit" disabled={busy !== null} className="w-full sm:w-auto">{busy === "brand" ? "Updating…" : "Update now"}</Button>
-          {msg.brand && <p className="text-sm font-medium text-primary">{msg.brand}</p>}
+          {msg.brand && <p className="text-sm font-medium text-accent-text">{msg.brand}</p>}
         </form>
 
         <div style={brandingTheme(f)} className="rounded-xl border border-border bg-card p-4">
@@ -137,11 +137,11 @@ function CustomAppPage() {
               <Phone>
                 <BrandBar f={f} />
                 <div className="space-y-2 p-2.5">
-                  <p className="text-[12px] font-bold leading-tight">Welcome back, <span className="text-primary">Coach!</span></p>
+                  <p className="text-[12px] font-bold leading-tight">Welcome back, <span className="text-accent-text">Coach!</span></p>
                   <div className="rounded-lg bg-ink p-2 text-ink-foreground">
                     <p className="text-[7px] font-bold uppercase text-ink-foreground">Today's focus</p>
                     <p className="mt-0.5 text-[10px] font-bold text-ink-foreground">Kicks</p>
-                    <span className="mt-1 inline-block rounded bg-primary px-1.5 py-0.5 text-[7px] font-bold text-primary-foreground">Start class</span>
+                    <span className="mt-1 inline-block rounded bg-primary px-1.5 py-0.5 text-[7px] font-bold text-accent-text-foreground">Start class</span>
                   </div>
                   {["Library", "Practice Plans", "Student Progress"].map((x) => (
                     <div key={x} className="rounded-md border-l-[3px] border-primary bg-card p-1.5 text-[9px] font-semibold">{x}</div>
@@ -161,7 +161,7 @@ function CustomAppPage() {
                   <div className="border-b border-ink-soft"><BrandBar f={f} /></div>
                   <div className="space-y-0.5 p-2">
                     {["Dashboard", "Drills & Activities", "Kickboxing Games", "Warm-Ups", "Practice Plans", "Coaching Resources", "Student Progress", "Motivation & Rewards", "Favorites", "My Custom App"].map((x, i) => (
-                      <div key={x} className={`truncate rounded px-2 py-1 text-[8px] font-medium ${i === 0 ? "bg-primary text-primary-foreground" : "text-ink-foreground opacity-80"}`}>{x}</div>
+                      <div key={x} className={`truncate rounded px-2 py-1 text-[8px] font-medium ${i === 0 ? "bg-primary text-accent-text-foreground" : "text-ink-foreground opacity-80"}`}>{x}</div>
                     ))}
                   </div>
                 </div>
@@ -174,7 +174,7 @@ function CustomAppPage() {
 
       <form onSubmit={(e) => { e.preventDefault(); persist("support"); }} className="mt-8 space-y-4 rounded-xl border border-border bg-card p-4 sm:p-6">
         <div>
-          <h2 className="flex items-center gap-2 text-lg"><LifeBuoy className="h-5 w-5 text-primary" /> Need help?</h2>
+          <h2 className="flex items-center gap-2 text-lg"><LifeBuoy className="h-5 w-5 text-accent-text" /> Need help?</h2>
           <p className="mt-1 text-sm text-muted-foreground">Only if you need support with your custom app — leave your email and a message.</p>
         </div>
         <label className="block text-sm font-semibold">Contact email

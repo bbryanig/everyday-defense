@@ -12,18 +12,18 @@ export function TechniqueCard({ card }: { card: CardResource }) {
           <p className="mt-1 text-sm text-muted-foreground">{card.description}</p>
         </div>
         <div>
-          <p className="eyebrow text-primary">Steps</p>
+          <p className="eyebrow text-accent-text">Steps</p>
           <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">{card.steps.map((s) => <li key={s}>{s}</li>)}</ol>
         </div>
         <div>
-          <p className="eyebrow text-primary">Coaching cues</p>
-          <ul className="mt-2 space-y-1 text-sm">{card.cues.map((c) => <li key={c} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{c}</li>)}</ul>
+          <p className="eyebrow text-accent-text">Coaching cues</p>
+          <ul className="mt-2 space-y-1 text-sm">{card.cues.map((c) => <li key={c} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />{c}</li>)}</ul>
         </div>
         <div>
-          <p className="eyebrow text-primary">Common mistakes</p>
+          <p className="eyebrow text-accent-text">Common mistakes</p>
           <ul className="mt-2 space-y-1 text-sm">{card.mistakes.map((m) => <li key={m} className="flex gap-2"><XCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />{m}</li>)}</ul>
         </div>
-        <p className="flex gap-2 rounded-lg bg-muted p-3 text-sm"><ShieldCheck className="h-4 w-4 shrink-0 text-primary" />{card.safety}</p>
+        <p className="flex gap-2 rounded-lg bg-muted p-3 text-sm"><ShieldCheck className="h-4 w-4 shrink-0 text-accent-text" />{card.safety}</p>
       </div>
     </article>
   );

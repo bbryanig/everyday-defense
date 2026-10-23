@@ -15,3 +15,8 @@
 - [ ] Verify hosted tracking delivery — hosted preview redirected browser to Lovable login.
 - [ ] Verify real Hotmart grant/revoke flow — Hotmart webhook secret and real purchase events unavailable; existing preview Bundle customer verified.
 - [ ] Resolve email-only access recovery risk before release — changing this access flow requires an owner decision; current rules preserved.
+## 2026-10-23 - Contraste do Custom App
+- [x] Saudação "Welcome back, NAME" legível com primary clara
+- [x] Novo token accent-text escurece primary clara em textos/ícones sobre fundo claro (videos, rewards, resources, plans, cards, nome)
+- [x] Verificação Playwright: nome, pastas de vídeos e botão "All folders" legíveis
+- [ ] Publicar para valer no site oficial

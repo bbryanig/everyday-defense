@@ -33,7 +33,7 @@ function ResourcesPage() {
       <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-ink p-3 text-ink-foreground sm:grid-cols-4 print:hidden">
         {[[FileText, "Printable PDF files"], [Printer, "Easy to print"], [Lightbulb, "Practical and clear"], [BarChart3, "Supports real progress"]].map(([I, t]) => {
           const Icon = I as typeof FileText;
-          return <div key={t as string} className="flex items-center gap-2 text-xs font-semibold uppercase"><Icon className="h-5 w-5 shrink-0 text-primary" />{t as string}</div>;
+          return <div key={t as string} className="flex items-center gap-2 text-xs font-semibold uppercase"><Icon className="h-5 w-5 shrink-0 text-accent-text" />{t as string}</div>;
         })}
       </div>
       <div className="print:hidden">
@@ -41,7 +41,7 @@ function ResourcesPage() {
         <section key={g.title} className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl">{g.title}</h2>
-            {g.type[0] === "card" && <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold text-primary"><Printer className="h-4 w-4" /> Print all cards</button>}
+            {g.type[0] === "card" && <button onClick={() => window.print()} className="flex items-center gap-2 text-sm font-semibold text-accent-text"><Printer className="h-4 w-4" /> Print all cards</button>}
           </div>
       <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {resources.filter((r) => (g.type as readonly string[]).includes(r.type)).map((r) => {
@@ -59,8 +59,8 @@ function ResourcesPage() {
                     <Lock className="h-3 w-3" /> Premium
                   </span>
                 )}
-                <Icon className="h-6 w-6 text-primary" />
-                <h2 className="mt-3 text-lg leading-snug group-hover:text-primary">{r.name}</h2>
+                <Icon className="h-6 w-6 text-accent-text" />
+                <h2 className="mt-3 text-lg leading-snug group-hover:text-accent-text">{r.name}</h2>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.description}</p>
                 <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {r.type === "checklist" ? `${r.items.length}-point checklist` : r.type === "card" ? "Printable technique card" : r.type === "grid" ? "Weekly table · MON–SUN" : "Fillable planning sheet"}

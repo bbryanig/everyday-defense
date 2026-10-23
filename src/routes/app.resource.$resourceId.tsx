@@ -62,7 +62,7 @@ function ChecklistView({ id, items }: { id: string; items: string[] }) {
             >
               <span
                 className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
-                  isChecked(i) ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground"
+                  isChecked(i) ? "border-primary bg-primary text-accent-text-foreground" : "border-muted-foreground"
                 }`}
               >
                 {isChecked(i) && <Check className="h-3.5 w-3.5" />}
@@ -81,7 +81,7 @@ function PlannerView({ id, fields }: { id: string; fields: { key: string; label:
   return (
     <div className="mt-6 space-y-4">
       <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Check className="h-4 w-4 text-primary" /> Saved automatically on this device as you type.
+        <Check className="h-4 w-4 text-accent-text" /> Saved automatically on this device as you type.
       </p>
       {fields.map((f) => (
         <div key={f.key}>
@@ -125,9 +125,9 @@ function GridPlannerView({ id, days, rows }: { id: string; days: string[]; rows:
             </tbody>
           </table>
         </div>
-        <div className="hidden w-28 shrink-0 flex-col justify-center rounded-xl bg-ink p-3 text-center text-sm font-bold uppercase leading-tight text-primary sm:flex print:flex">A stronger you every week</div>
+        <div className="hidden w-28 shrink-0 flex-col justify-center rounded-xl bg-ink p-3 text-center text-sm font-bold uppercase leading-tight text-accent-text sm:flex print:flex">A stronger you every week</div>
       </div>
-      <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground print:hidden"><Check className="h-4 w-4 text-primary" /> Saved automatically on this device.</p>
+      <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground print:hidden"><Check className="h-4 w-4 text-accent-text" /> Saved automatically on this device.</p>
     </div>
   );
 }
@@ -141,7 +141,7 @@ function ResourceDetailPage() {
     return (
       <div className="py-20 text-center">
         <p className="text-muted-foreground">Resource not found.</p>
-        <Link to="/app/resources" className="mt-3 inline-block text-primary underline">Back to resources</Link>
+        <Link to="/app/resources" className="mt-3 inline-block text-accent-text underline">Back to resources</Link>
       </div>
     );
   }
@@ -169,7 +169,7 @@ function ResourceDetailPage() {
       </Link>
       <h1 className="mt-4 text-2xl leading-tight min-[380px]:text-3xl">{resource.name}</h1>
       <p className="mt-2 text-muted-foreground">{resource.description}</p>
-      <button onClick={() => window.print()} className="mt-3 flex items-center gap-2 text-sm font-semibold text-primary print:hidden"><Printer className="h-4 w-4" /> Download PDF</button>
+      <button onClick={() => window.print()} className="mt-3 flex items-center gap-2 text-sm font-semibold text-accent-text print:hidden"><Printer className="h-4 w-4" /> Download PDF</button>
       {resource.type === "card" ? (
         <div className="mt-6 space-y-4">
           <TechniqueCard card={resource} />

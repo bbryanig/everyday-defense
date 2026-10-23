@@ -35,7 +35,7 @@ function VideoCard({ v }: { v: Video }) {
           <button onClick={() => setPlay(true)} className="group absolute inset-0" aria-label={`Play ${v.title}`}>
             <img src={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} alt={v.title} loading="lazy" className="h-full w-full object-cover" />
             <span className="absolute inset-0 grid place-items-center">
-              <span className="grid h-14 w-14 place-items-center rounded-full border border-primary-foreground/30 bg-primary text-primary-foreground shadow-lg transition group-hover:scale-110"><Play className="h-6 w-6 fill-current" /></span>
+              <span className="grid h-14 w-14 place-items-center rounded-full border border-primary-foreground/30 bg-primary text-accent-text-foreground shadow-lg transition group-hover:scale-110"><Play className="h-6 w-6 fill-current" /></span>
             </span>
           </button>
         )}
@@ -43,11 +43,11 @@ function VideoCard({ v }: { v: Video }) {
       <div className="flex flex-1 flex-col p-4">
         <h3 className="text-base leading-tight">{v.title}</h3>
         <p className="mt-2 text-sm text-muted-foreground">{v.setup}</p>
-        <p className="eyebrow mt-3 text-primary">Apply on the mats</p>
+        <p className="eyebrow mt-3 text-accent-text">Apply on the mats</p>
         <ul className="mt-2 space-y-1.5 text-sm">
-          {v.cues.map((c) => <li key={c} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />{c}</li>)}
+          {v.cues.map((c) => <li key={c} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" />{c}</li>)}
         </ul>
-        <Link to="/app/library" search={{ category: v.libraryCategory }} className="mt-auto pt-4 text-sm font-semibold text-primary">Related activities →</Link>
+        <Link to="/app/library" search={{ category: v.libraryCategory }} className="mt-auto pt-4 text-sm font-semibold text-accent-text">Related activities →</Link>
       </div>
     </article>
   );
@@ -69,7 +69,7 @@ function VideosPage() {
     const list = videos.filter((v) => v.category === open);
     return (
       <div className="space-y-6">
-        <button onClick={() => setOpen(null)} className="flex items-center gap-2 text-sm font-semibold text-primary"><ArrowLeft className="h-4 w-4" /> All folders</button>
+        <button onClick={() => setOpen(null)} className="flex items-center gap-2 text-sm font-semibold text-accent-text"><ArrowLeft className="h-4 w-4" /> All folders</button>
         <div>
           <h1 className="text-2xl min-[380px]:text-3xl">{open}</h1>
           <p className="mt-1 text-muted-foreground">{list.length} videos</p>
@@ -92,8 +92,8 @@ function VideosPage() {
           <button key={cat} onClick={() => { setOpen(cat); window.scrollTo({ top: 0 }); }} className="group overflow-hidden rounded-xl border bg-card text-left">
             <div className="aspect-[3/2] overflow-hidden"><img src={COVERS[cat]} alt={cat} loading="lazy" width={992} height={672} className="h-full w-full object-cover transition group-hover:scale-105" /></div>
             <div className="flex items-center justify-between gap-3 p-4">
-              <div className="flex items-center gap-2"><Folder className="h-5 w-5 text-primary" /><h2 className="text-lg">{cat}</h2></div>
-              <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">{videos.filter((v) => v.category === cat).length} videos</span>
+              <div className="flex items-center gap-2"><Folder className="h-5 w-5 text-accent-text" /><h2 className="text-lg">{cat}</h2></div>
+              <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-accent-text-foreground">{videos.filter((v) => v.category === cat).length} videos</span>
             </div>
           </button>
         ))}

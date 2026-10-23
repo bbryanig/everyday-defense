@@ -7,15 +7,28 @@ function validColor(value?: string | null): value is string {
   return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value);
 }
 
-/** Choose the more legible foreground without changing the customer's chosen color. */
-export function brandForeground(hex: string): string {
+/** Relative luminance (0 dark → 1 light) of a #rrggbb color. */
+export function brandLuminance(hex: string): number {
   const channels = [1, 3, 5].map((i) => {
     const channel = parseInt(hex.slice(i, i + 2), 16) / 255;
     return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
   });
   const [r = 0, g = 0, b = 0] = channels;
-  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  return luminance > 0.179 ? "var(--brand-dark-foreground)" : "var(--brand-light-foreground)";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** Choose the more legible foreground without changing the customer's chosen color. */
+export function brandForeground(hex: string): string {
+  return brandLuminance(hex) > 0.179 ? "var(--brand-dark-foreground)" : "var(--brand-light-foreground)";
+}
+
+/**
+ * Accent color for text/icons on light surfaces. The customer's primary is kept
+ * as-is unless it is too light to read on the light app background — then it is
+ * darkened while keeping a hint of the chosen hue.
+ */
+export function brandAccentText(hex: string): string {
+  return brandLuminance(hex) > 0.72 ? "color-mix(in srgb, var(--primary) 22%, var(--foreground))" : hex;
 }
 
 /** One palette for the actual app, its previews, and portalled controls. */
@@ -27,6 +40,7 @@ export function brandingTheme(branding: Branding | null): ThemeVars {
     vars["--primary"] = primary;
     vars["--primary-foreground"] = brandForeground(primary);
     vars["--ring"] = primary;
+    vars["--accent-text"] = brandAccentText(primary);
     vars["--gold"] = primary;
   }
   if (validColor(secondary)) {
