@@ -1,4 +1,8 @@
 # Final Kids Kickboxing content review
+## Member expansion offer
+- [ ] Add weekly member popup with persistent 10-minute countdown and approved checkout.
+- [ ] Add prominent subscription access in More and member home; provide a visual preview.
+- [ ] Test promotion timing and verify authenticated desktop/mobile flow.
 - [x] Apply both Custom App colors throughout the member area and live previews; verify saving, reload persistence, desktop/mobile navigation and public-theme reset with the existing test customer.
 - [x] Unify bonus entitlements for approved purchases and preserve Basic/Premium activity tiers.
 - [x] Test purchase revocations and mixed-tier purchases; open all four bonus areas with the existing approved Bundle test customer.
