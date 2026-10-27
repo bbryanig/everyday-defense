@@ -9,6 +9,7 @@ import focusImg from "@/assets/app-focus-kick.webp";
 import drillImg from "@/assets/app-drill-teep.webp";
 import mascot from "@/assets/app-mascot.webp";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
+import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
 
 export const Route = createFileRoute("/app/")({
   head: () => ({ meta: [
@@ -81,6 +82,7 @@ function Dashboard() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-4">
+        
         {/* Today's focus */}
         <div className="relative min-h-72 overflow-hidden rounded-xl bg-ink p-5 text-ink-foreground sm:min-h-0 sm:rounded-2xl sm:p-6 lg:col-span-2">
           <div className="relative z-10 max-w-[62%] sm:max-w-[48%]">

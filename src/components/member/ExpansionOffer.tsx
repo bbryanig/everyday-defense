@@ -1,0 +1,99 @@
+import { createContext, useContext, useEffect, useState } from "react";
+import { ArrowRight, Check, Clock3, Gift, Layers, Sparkles } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { EXPANSION_CHECKOUT, EXPANSION_PRICE, offerDue, readOffer, secondsRemaining, writeOffer, type OfferState } from "@/lib/expansion-offer";
+import photo from "@/assets/app-focus-kick.webp";
+
+export const ExpansionOfferContext = createContext<() => void>(() => {});
+export const useExpansionOffer = () => useContext(ExpansionOfferContext);
+
+export function ExpansionOfferProvider({ email, children }: { email: string; children: React.ReactNode }) {
+  const key = `kmt_expansion_offer_v1:${email.toLowerCase()}`;
+  const [open, setOpen] = useState(false);
+  const [state, setState] = useState<OfferState | null>(null);
+  const [now, setNow] = useState(Date.now);
+
+  function showOffer() {
+    const time = Date.now();
+    const saved = readOffer(key);
+    const next = offerDue(saved, time) ? { startedAt: time } : saved;
+    if (next) writeOffer(key, next);
+    setState(next);
+    setNow(time);
+    setOpen(true);
+  }
+
+  useEffect(() => {
+    const check = () => {
+      const time = Date.now();
+      const saved = readOffer(key);
+      if (!offerDue(saved, time)) return;
+      const next = { startedAt: time };
+      writeOffer(key, next);
+      setState(next);
+      setNow(time);
+      setOpen(true);
+    };
+    const delay = window.setTimeout(check, 1800);
+    window.addEventListener("focus", check);
+    const weeklyCheck = window.setInterval(check, 60_000);
+    return () => {
+      window.clearTimeout(delay);
+      window.clearInterval(weeklyCheck);
+      window.removeEventListener("focus", check);
+    };
+  }, [key]);
+
+  useEffect(() => {
+    if (!open) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [open]);
+
+  const remaining = secondsRemaining(state, now);
+  const time = `${String(Math.floor(remaining / 60)).padStart(2, "0")}:${String(remaining % 60).padStart(2, "0")}`;
+
+  return (
+    <ExpansionOfferContext.Provider value={showOffer}>
+      {children}
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto rounded-lg border-border bg-card p-0 text-card-foreground">
+          <div className="relative overflow-hidden bg-ink px-6 pb-6 pt-7 text-ink-foreground">
+            <div className="relative z-10 max-w-[78%] sm:max-w-[75%]">
+              <p className="flex items-center gap-2 text-xs font-bold text-gold"><Sparkles className="h-4 w-4" /> EXCLUSIVE MEMBER OFFER</p>
+              <DialogTitle className="mt-4 text-xl leading-tight tracking-normal sm:text-2xl">The Ultimate Drills &amp; Lesson Plans Expansion</DialogTitle>
+              <p className="mt-3 text-sm opacity-85">Fresh ideas. Better lessons. Every month.</p>
+            </div>
+            <img src={photo} alt="Kids Kickboxing controlled pad drill" className="absolute bottom-0 right-0 h-40 w-[32%] object-contain object-bottom opacity-65 sm:h-48" />
+          </div>
+          <div className="space-y-5 p-5 sm:p-6">
+            <DialogDescription>Expand your Kids Kickboxing classes with 150+ coaching drills, activities and ready-to-use lesson material.</DialogDescription>
+            <ul className="space-y-3 text-sm">
+              {[
+                "150+ drills & activities: pad work, combos, movement & games",
+                "Monthly additions: fresh drills, lesson material & bonuses",
+                "Step-by-step coaching notes & round timers",
+              ].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /><span>{item}</span></li>)}
+            </ul>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-4">
+              <div><p className="text-xs font-semibold text-muted-foreground">{remaining > 0 ? "Member offer" : "Offer window ended"}</p><p className="mt-1 text-3xl font-bold">{remaining > 0 ? `$${EXPANSION_PRICE.toFixed(2)}` : "Explore the plan"}{remaining > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">USD</span>}</p></div>
+              <div role="timer" aria-label="Offer time remaining" className="flex items-center gap-2 rounded-md bg-muted px-3 py-2 text-foreground"><Clock3 className="h-4 w-4" /><span className="text-xl font-bold tabular-nums">{time}</span></div>
+            </div>
+            <Button asChild className="h-auto min-h-12 w-full whitespace-normal px-4 py-3 text-base font-bold"><a href={EXPANSION_CHECKOUT} target="_blank" rel="noopener noreferrer">{remaining > 0 ? "Get the Expansion — $12.90" : "View Plan at Hotmart"}<ArrowRight /></a></Button>
+            <p className="text-center text-xs text-muted-foreground">Secure checkout via Hotmart. Payment terms are shown at checkout.</p>
+            <Button variant="ghost" className="w-full text-muted-foreground" onClick={() => setOpen(false)}>Not now</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </ExpansionOfferContext.Provider>
+  );
+}
+
+export function ExpansionHomeOffer() {
+  const show = useExpansionOffer();
+  return <section className="flex flex-col gap-4 border-y border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex items-start gap-3"><Layers className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><p className="flex items-center gap-1.5 text-xs font-bold text-accent-text"><Gift className="h-3.5 w-3.5" /> EXCLUSIVE MEMBER OFFER</p><h2 className="mt-1 text-base leading-tight">The Ultimate Drills &amp; Lesson Plans Expansion</h2><p className="mt-1 text-sm text-muted-foreground">150+ drills & activities · Monthly additions & bonuses</p></div></div>
+    <div className="flex shrink-0 flex-col gap-1"><Button onClick={show} className="h-11 font-bold">Explore & Subscribe <ArrowRight /></Button><Button onClick={show} variant="ghost" size="sm" className="text-muted-foreground">View offer</Button></div>
+  </section>;
+}

@@ -11,6 +11,12 @@ import { TOKEN_KEY } from "@/lib/member-store";
 import logoSrc from "@/assets/kb-logo-light.png";
 const logo = { url: logoSrc };
 import { Button } from "@/components/ui/button";
+import { ExpansionOfferProvider, useExpansionOffer } from "@/components/member/ExpansionOffer";
+
+function ExpansionMenuButton({ onSelect }: { onSelect: () => void }) {
+  const show = useExpansionOffer();
+  return <Button onClick={() => { onSelect(); show(); }} className="mb-3 h-auto min-h-12 w-full justify-start whitespace-normal px-3 py-3 text-left font-bold"><Zap className="h-5 w-5 shrink-0" /><span>Subscribe to the Expansion<span className="mt-0.5 block text-xs font-normal">150+ drills · Monthly additions</span></span></Button>;
+}
 
 export const Route = createFileRoute("/app")({
   ssr: false,
@@ -122,6 +128,7 @@ function AppLayout() {
   return (
     <AccessContext.Provider value={access}>
      <BrandingContext.Provider value={{ branding, setBranding }}>
+      <ExpansionOfferProvider email={access.email}>
       <div style={brandStyle} className="min-h-screen w-full bg-secondary text-foreground lg:flex">
         <aside
           className={`fixed inset-y-0 left-0 z-50 flex w-[min(19rem,88vw)] transform flex-col bg-ink text-ink-foreground shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:translate-x-0 lg:shadow-none ${open ? "translate-x-0" : "-translate-x-full"}`}
@@ -133,6 +140,7 @@ function AppLayout() {
             <Button variant="ghost" size="icon" className="text-ink-foreground hover:bg-ink-soft hover:text-ink-foreground lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X /></Button>
           </div>
           <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-3 py-3">
+            <ExpansionMenuButton onSelect={() => setOpen(false)} />
             {nav.filter((n) => n.to !== "/app/custom-app" || access.customApp).map((n) => (
               <Link
                 key={n.label}
@@ -186,6 +194,7 @@ function AppLayout() {
           <Button variant="ghost" onClick={() => setOpen(true)} className="min-h-14 h-auto flex-col gap-1 rounded-none px-1 py-1 text-[10px] font-semibold text-ink-foreground opacity-70 hover:bg-ink-soft hover:text-ink-foreground" aria-label="Open all tools"><MoreHorizontal className="h-5 w-5" />More</Button>
         </nav>
       </div>
+      </ExpansionOfferProvider>
      </BrandingContext.Provider>
     </AccessContext.Provider>
   );
