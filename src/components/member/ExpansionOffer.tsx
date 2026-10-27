@@ -94,7 +94,7 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
 export function ExpansionHomeOffer() {
   const show = useExpansionOffer();
   return <section className="flex flex-col gap-4 border-y border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-    <div className="flex items-start gap-3"><Layers className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><p className="flex items-center gap-1.5 text-xs font-bold text-accent-text"><Gift className="h-3.5 w-3.5" /> EXCLUSIVE MEMBER OFFER</p><h2 className="mt-1 text-base leading-tight">The Ultimate Drills &amp; Lesson Plans Expansion</h2><p className="mt-1 text-sm text-muted-foreground">150+ video drills & activities · New material every month</p></div></div>
+    <div className="flex items-start gap-3"><Layers className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><p className="flex items-center gap-1.5 text-xs font-bold text-accent-text"><Gift className="h-3.5 w-3.5" /> EXCLUSIVE MEMBER OFFER</p><h2 className="mt-1 text-base leading-tight">The Ultimate Drills &amp; Lesson Plans Expansion</h2><p className="mt-1 text-sm text-muted-foreground">150+ video drills & activities · New updates every month</p></div></div>
     <div className="flex shrink-0 flex-col gap-1"><Button onClick={show} className="h-11 font-bold">Explore & Subscribe <ArrowRight /></Button><Button onClick={show} variant="ghost" size="sm" className="text-muted-foreground">View offer</Button></div>
   </section>;
 }
