@@ -1,5 +1,7 @@
 # Final Kids Kickboxing content review
 ## Member expansion offer
+- [ ] Recognize approved expansion subscriptions and suppress their promotions.
+- [ ] Show active subscription status in home and More; test approved/revoked purchases and member flow.
 - [x] Add weekly member popup with persistent 10-minute countdown and approved checkout.
 - [x] Add prominent subscription access in More and member home; provide a visual preview.
 - [x] Test promotion timing and verify authenticated desktop/mobile flow.
