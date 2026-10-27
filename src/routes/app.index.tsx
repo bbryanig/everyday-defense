@@ -9,6 +9,7 @@ import focusImg from "@/assets/app-focus-kick.webp";
 import drillImg from "@/assets/app-drill-teep.webp";
 import mascot from "@/assets/app-mascot.webp";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
+import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
 
 export const Route = createFileRoute("/app/")({
   head: () => ({ meta: [
@@ -79,6 +80,8 @@ function Dashboard() {
           );
         })}
       </div>
+
+      <ExpansionHomeOffer />
 
       <div className="grid gap-4 lg:grid-cols-4">
         {/* Today's focus */}
