@@ -68,12 +68,12 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
             <img src={photo} alt="Kids Kickboxing controlled pad drill" className="absolute bottom-0 right-0 h-40 w-[32%] object-contain object-bottom opacity-65 sm:h-48" />
           </div>
           <div className="space-y-5 p-5 sm:p-6">
-            <DialogDescription>Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes.</DialogDescription>
+            <DialogDescription>Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes. Your membership keeps growing: new material lands in your app every month.</DialogDescription>
             <ul className="space-y-3 text-sm">
               {[
                 "150+ video drills & activities — watch each drill in action, then apply it on the mat",
                 "Pad work, combos, movement, games & lesson plans — all in one place",
-                "New drills, lesson material & bonuses added every month at no extra cost",
+                "New drills, lesson material & bonuses delivered every month at no extra cost",
                 "Step-by-step coaching notes & built-in round timers — just open and run the class",
               ].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /><span>{item}</span></li>)}
             </ul>
