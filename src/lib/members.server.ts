@@ -6,7 +6,8 @@ export type Entitlement =
   | "bundle"
   | "curriculum12"
   | "fasttrack4"
-  | "customapp";
+  | "customapp"
+  | "expansion";
 // Expansion is independent of the Basic/Premium library tier.
 export const EXPANSION_PRODUCT_CODE = "B108207636X";
 export function isExpansionProduct(productName: string, productId: string, rawPayload = "") {
@@ -17,7 +18,7 @@ export function isExpansionProduct(productName: string, productId: string, rawPa
 // Hotmart checkout codes that always unlock everything (special All-in-One offers).
 export const BUNDLE_CODES = ["A107983920C"];
 
-export function entitlementFor(productName: string, productId: string, rawPayload = ""): Entitlement | "expansion" {
+export function entitlementFor(productName: string, productId: string, rawPayload = ""): Entitlement {
   // Known checkout products take precedence over marketing names.
   if (isExpansionProduct(productName, productId, rawPayload)) return "expansion";
   if (`${productId} ${rawPayload}`.includes("Q108064137U")) return "basic";
@@ -28,7 +29,7 @@ export function entitlementFor(productName: string, productId: string, rawPayloa
     if (raw) {
       const map = JSON.parse(raw) as Record<string, Entitlement>;
       const value = map[productId];
-        if (value && ["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp", "expansion"].includes(value)) return value;
+      if (value && ["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp", "expansion"].includes(value)) return value;
     }
   } catch {
     /* ignore malformed map */
