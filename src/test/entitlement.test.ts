@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { entitlementFor } from "@/lib/members.server";
+import { entitlementFor, monthlyUpdatesForPurchases } from "@/lib/members.server";
 describe("entitlementFor", () => {
   it("special offer A107983920C unlocks everything", () => {
     expect(entitlementFor("Kids Kickboxing Special", "7983920", '{"p":{"ucode":"x"},"o":{"code":"A107983920C"}}')).toBe("bundle");
@@ -65,11 +65,34 @@ describe("flagsFor", () => {
     expect(entitlementFor("Kids Kickboxing", "I108064159Q")).toBe("premium");
   });
   it("Basic customers can open every class plan, including both curricula", () => {
-    const access = { name: null, email: "test@example.com", basic: true, premium: false, progress: true, rewards: true, curriculum12: true, fasttrack4: true, customApp: true };
+    const access = { name: null, email: "test@example.com", basic: true, premium: false, progress: true, rewards: true, curriculum12: true, fasttrack4: true, customApp: true, monthlyUpdates: false };
     expect(plans.filter((p) => p.tier === "curriculum12" || p.tier === "fasttrack4").map((p) => p.weeks).sort((a, b) => a - b)).toEqual([4, 12]);
     expect(plans.every((p) => planVisible(p, access))).toBe(true);
   });
   it("no customer access exposes no class plans", () => {
     expect(plans.some((p) => planVisible(p, null))).toBe(false);
+  });
+});
+describe("monthly expansion subscriptions", () => {
+  it("recognizes the approved checkout code", () => {
+    expect(entitlementFor("Generic product", "B108207636X")).toBe("expansion");
+  });
+  it("recognizes the Hotmart product title with a numeric ID", () => {
+    expect(entitlementFor("THE ULTIMATE DRILLS &amp; LESSON PLANS EXPANSION", "123456")).toBe("expansion");
+  });
+  it("approved expansion enables monthly updates", () => {
+    expect(monthlyUpdatesForPurchases([{ entitlement: "expansion", status: "approved" }])).toBe(true);
+  });
+  it("existing expansion purchases are recognized without cached member flags", () => {
+    expect(monthlyUpdatesForPurchases([{ entitlement: "basic", status: "approved", product_name: "THE ULTIMATE DRILLS & LESSON PLANS EXPANSION" }])).toBe(true);
+  });
+  it("Premium alone does not enable the expansion", () => {
+    expect(monthlyUpdatesForPurchases([{ entitlement: "premium", status: "approved" }])).toBe(false);
+  });
+  it.each(["pending", "revoked", "refunded", "canceled", "chargebacked"])("%s expansion is not active", (status) => {
+    expect(monthlyUpdatesForPurchases([{ entitlement: "expansion", status }])).toBe(false);
+  });
+  it("expansion does not upgrade Basic to Premium", () => {
+    expect(flagsFor(["basic", "expansion"]).has_premium).toBe(false);
   });
 });

@@ -11,6 +11,7 @@ export type Access = {
   curriculum12: boolean;
   fasttrack4: boolean;
   customApp: boolean;
+  monthlyUpdates: boolean;
 };
 
 const COLS = "has_basic, has_premium, has_progress, has_rewards, has_curriculum12, has_fasttrack4, has_custom_app";
@@ -58,7 +59,7 @@ export const claimAccess = createServerFn({ method: "POST" })
 export const getAccess = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string().regex(/^[a-f0-9]{48}$/) }).parse(d))
   .handler(async ({ data }): Promise<Access | null> => {
-    const { getAdmin, approvedFlags } = await import("./members.server");
+    const { getAdmin, approvedMemberAccess } = await import("./members.server");
     const db = await getAdmin();
     const { data: m } = await db
       .from("members")
@@ -66,7 +67,7 @@ export const getAccess = createServerFn({ method: "POST" })
       .eq("access_token", data.token)
       .maybeSingle();
     if (!m) return null;
-    const flags = await approvedFlags(m.id);
+    const { flags, monthlyUpdates } = await approvedMemberAccess(m.id);
     if (!anyAccess(flags)) return null;
     return {
       name: m.name,
@@ -78,6 +79,7 @@ export const getAccess = createServerFn({ method: "POST" })
       curriculum12: flags.has_curriculum12,
       fasttrack4: flags.has_fasttrack4,
       customApp: flags.has_custom_app,
+      monthlyUpdates,
     };
   });
 

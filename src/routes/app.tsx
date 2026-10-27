@@ -6,7 +6,7 @@ import { Award, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smar
 import { getAccess, getCustomApp, type Access } from "@/lib/access.functions";
 import { BrandingContext, type Branding } from "@/lib/branding-context";
 import { brandingTheme, brandLuminance } from "@/lib/branding-theme";
-import { AccessContext } from "@/lib/access-context";
+import { AccessContext, useAccess } from "@/lib/access-context";
 import { TOKEN_KEY } from "@/lib/member-store";
 import logoSrc from "@/assets/kb-logo-light.png";
 const logo = { url: logoSrc };
@@ -15,6 +15,8 @@ import { ExpansionOfferProvider, useExpansionOffer } from "@/components/member/E
 
 function ExpansionMenuButton({ onSelect }: { onSelect: () => void }) {
   const show = useExpansionOffer();
+  const { monthlyUpdates } = useAccess();
+  if (monthlyUpdates) return <Button asChild className="mb-3 h-auto min-h-12 w-full justify-start whitespace-normal px-3 py-3 text-left font-bold"><Link to="/app/videos" onClick={onSelect}><span>Monthly Updates Active ✅<span className="mt-0.5 block text-xs font-normal">New drills &amp; bonuses every month</span></span></Link></Button>;
   return <Button onClick={() => { onSelect(); show(); }} className="mb-3 h-auto min-h-12 w-full justify-start whitespace-normal px-3 py-3 text-left font-bold"><Zap className="h-5 w-5 shrink-0" /><span>Subscribe to the Expansion<span className="mt-0.5 block text-xs font-normal">150+ video drills · New updates every month</span></span></Button>;
 }
 

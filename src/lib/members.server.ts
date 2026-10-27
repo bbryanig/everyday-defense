@@ -7,12 +7,19 @@ export type Entitlement =
   | "curriculum12"
   | "fasttrack4"
   | "customapp";
+// Expansion is independent of the Basic/Premium library tier.
+export const EXPANSION_PRODUCT_CODE = "B108207636X";
+export function isExpansionProduct(productName: string, productId: string, rawPayload = "") {
+  return `${productId} ${rawPayload}`.includes(EXPANSION_PRODUCT_CODE)
+    || /ultimate drills\s*&\s*lesson plans expansion/i.test(productName.replace(/&amp;/gi, "&"));
+}
 
 // Hotmart checkout codes that always unlock everything (special All-in-One offers).
 export const BUNDLE_CODES = ["A107983920C"];
 
-export function entitlementFor(productName: string, productId: string, rawPayload = ""): Entitlement {
+export function entitlementFor(productName: string, productId: string, rawPayload = ""): Entitlement | "expansion" {
   // Known checkout products take precedence over marketing names.
+  if (isExpansionProduct(productName, productId, rawPayload)) return "expansion";
   if (`${productId} ${rawPayload}`.includes("Q108064137U")) return "basic";
   if (`${productId} ${rawPayload}`.includes("I108064159Q")) return "premium";
   // Optional explicit mapping: HOTMART_PRODUCT_MAP='{"123456":"premium","789":"progress"}'
@@ -21,7 +28,7 @@ export function entitlementFor(productName: string, productId: string, rawPayloa
     if (raw) {
       const map = JSON.parse(raw) as Record<string, Entitlement>;
       const value = map[productId];
-      if (value && ["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp"].includes(value)) return value;
+        if (value && ["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp", "expansion"].includes(value)) return value;
     }
   } catch {
     /* ignore malformed map */
@@ -50,7 +57,7 @@ export async function getAdmin() {
 // Any approved purchase unlocks every extra area (upsells/order bumps are marketing only).
 // Only the activity library is tiered: Premium/Bundle unlock the 168 premium activities.
 export function flagsFor(entitlements: Iterable<string>) {
-  const allowed = new Set(["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp"]);
+  const allowed = new Set(["basic", "premium", "progress", "rewards", "bundle", "curriculum12", "fasttrack4", "customapp", "expansion"]);
   const ents = new Set([...entitlements].filter((entitlement) => allowed.has(entitlement)));
   const paid = ents.size > 0;
   const all = ents.has("bundle") || ents.has("premium");
@@ -69,11 +76,22 @@ export function flagsForPurchases(purchases: Iterable<{ entitlement: string; sta
   return flagsFor([...purchases].filter((p) => p.status === "approved").map((p) => p.entitlement));
 }
 
-export async function approvedFlags(memberId: string) {
+type Purchase = { entitlement: string; status: string; product_name?: string | null; product_id?: string | null };
+
+export function monthlyUpdatesForPurchases(purchases: Iterable<Purchase>) {
+  return [...purchases].some((p) => p.status === "approved" &&
+    (p.entitlement === "expansion" || isExpansionProduct(p.product_name ?? "", p.product_id ?? "")));
+}
+
+export async function approvedMemberAccess(memberId: string) {
   const db = await getAdmin();
-  const { data, error } = await db.from("purchases").select("entitlement, status").eq("member_id", memberId);
+  const { data, error } = await db.from("purchases").select("entitlement, status, product_name, product_id").eq("member_id", memberId);
   if (error) throw new Error("Could not verify purchases");
-  return flagsForPurchases(data ?? []);
+  return { flags: flagsForPurchases(data ?? []), monthlyUpdates: monthlyUpdatesForPurchases(data ?? []) };
+}
+
+export async function approvedFlags(memberId: string) {
+  return (await approvedMemberAccess(memberId)).flags;
 }
 
 export async function recomputeMember(memberId: string) {
