@@ -63,7 +63,7 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
             <div className="relative z-10 max-w-[78%] sm:max-w-[75%]">
               <p className="flex items-center gap-2 text-xs font-bold text-gold"><Sparkles className="h-4 w-4" /> EXCLUSIVE MEMBER OFFER</p>
               <DialogTitle className="mt-4 text-xl leading-tight tracking-normal sm:text-2xl">The Ultimate Drills &amp; Lesson Plans Expansion</DialogTitle>
-              <p className="mt-3 text-sm opacity-85">Fresh ideas. Better lessons. Every month.</p>
+              <p className="mt-3 text-sm font-semibold opacity-95">Fresh updates delivered to your app every single month.</p>
             </div>
             <img src={photo} alt="Kids Kickboxing controlled pad drill" className="absolute bottom-0 right-0 h-40 w-[32%] object-contain object-bottom opacity-65 sm:h-48" />
           </div>
