@@ -22,3 +22,4 @@
 - Primary-colored text/icons on light member-area surfaces use `text-accent-text` (darkened automatically when the chosen primary is too light); `text-primary` stays only on dark `bg-ink` surfaces and filled `bg-primary` buttons. Why: a white/near-white Custom App primary must never produce invisible text.
 - Instructor weekly plan is built on its own member page and stored per device; the home "This Week" card reads it. Why: instructors need a fully custom week.
 - Student and badge storage is shared via one helper used by Student Progress and Rewards. Why: both pages must stay in sync.
+- Member expansion promotions use a shared provider and per-customer/device persisted start time; manual reopening never resets an active or expired window. Why: home, More and the weekly popup must share the same truthful countdown; checkout pricing remains controlled by Hotmart.

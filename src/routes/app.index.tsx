@@ -81,8 +81,9 @@ function Dashboard() {
         })}
       </div>
 
+      <ExpansionHomeOffer />
+
       <div className="grid gap-4 lg:grid-cols-4">
-        
         {/* Today's focus */}
         <div className="relative min-h-72 overflow-hidden rounded-xl bg-ink p-5 text-ink-foreground sm:min-h-0 sm:rounded-2xl sm:p-6 lg:col-span-2">
           <div className="relative z-10 max-w-[62%] sm:max-w-[48%]">
