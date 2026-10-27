@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { ArrowRight, Check, Clock3, Gift, Layers, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
+import { useAccess } from "@/lib/access-context";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { EXPANSION_CHECKOUT, EXPANSION_PRICE, offerDue, readOffer, secondsRemaining, writeOffer, type OfferState } from "@/lib/expansion-offer";
 import photo from "@/assets/app-focus-kick.webp";
@@ -9,12 +11,14 @@ export const ExpansionOfferContext = createContext<() => void>(() => {});
 export const useExpansionOffer = () => useContext(ExpansionOfferContext);
 
 export function ExpansionOfferProvider({ email, children }: { email: string; children: React.ReactNode }) {
+  const { monthlyUpdates } = useAccess();
   const key = `kmt_expansion_offer_v1:${email.toLowerCase()}`;
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<OfferState | null>(null);
   const [now, setNow] = useState(Date.now);
 
   function showOffer() {
+    if (monthlyUpdates) return;
     const time = Date.now();
     const saved = readOffer(key);
     const next = offerDue(saved, time) ? { startedAt: time } : saved;
@@ -25,6 +29,10 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
   }
 
   useEffect(() => {
+    if (monthlyUpdates) {
+      setOpen(false);
+      return;
+    }
     const check = () => {
       const time = Date.now();
       const saved = readOffer(key);
@@ -43,7 +51,7 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
       window.clearInterval(weeklyCheck);
       window.removeEventListener("focus", check);
     };
-  }, [key]);
+  }, [key, monthlyUpdates]);
 
   useEffect(() => {
     if (!open) return;
@@ -57,7 +65,7 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
   return (
     <ExpansionOfferContext.Provider value={showOffer}>
       {children}
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={open && !monthlyUpdates} onOpenChange={setOpen}>
         <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto rounded-lg border-border bg-card p-0 text-card-foreground [&>button]:z-20 [&>button]:bg-card [&>button]:p-1 [&>button]:text-card-foreground">
           <div className="relative overflow-hidden bg-ink px-6 pb-6 pt-7 text-ink-foreground">
             <div className="relative z-10 max-w-[78%] sm:max-w-[75%]">
@@ -93,6 +101,11 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
 
 export function ExpansionHomeOffer() {
   const show = useExpansionOffer();
+  const { monthlyUpdates } = useAccess();
+  if (monthlyUpdates) return <section className="flex flex-col gap-4 border-y border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex items-start gap-3"><Check className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><h2 className="text-base leading-tight">Monthly Updates Active ✅</h2><p className="mt-1 text-sm text-muted-foreground">Your expansion subscription is active. New drills, lesson material &amp; bonuses every month.</p></div></div>
+    <Button asChild className="h-11 shrink-0 font-bold"><Link to="/app/videos">Browse Drill Videos <ArrowRight /></Link></Button>
+  </section>;
   return <section className="flex flex-col gap-4 border-y border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
     <div className="flex items-start gap-3"><Layers className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><p className="flex items-center gap-1.5 text-xs font-bold text-accent-text"><Gift className="h-3.5 w-3.5" /> EXCLUSIVE MEMBER OFFER</p><h2 className="mt-1 text-base leading-tight">The Ultimate Drills &amp; Lesson Plans Expansion</h2><p className="mt-1 text-sm text-muted-foreground">150+ video drills & activities · New updates every month</p></div></div>
     <div className="flex shrink-0 flex-col gap-1"><Button onClick={show} className="h-11 font-bold">Explore & Subscribe <ArrowRight /></Button><Button onClick={show} variant="ghost" size="sm" className="text-muted-foreground">View offer</Button></div>
