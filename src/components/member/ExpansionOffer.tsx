@@ -58,7 +58,7 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
     <ExpansionOfferContext.Provider value={showOffer}>
       {children}
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto rounded-lg border-border bg-card p-0 text-card-foreground">
+        <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto rounded-lg border-border bg-card p-0 text-card-foreground [&>button]:z-20 [&>button]:bg-card [&>button]:p-1 [&>button]:text-card-foreground">
           <div className="relative overflow-hidden bg-ink px-6 pb-6 pt-7 text-ink-foreground">
             <div className="relative z-10 max-w-[78%] sm:max-w-[75%]">
               <p className="flex items-center gap-2 text-xs font-bold text-gold"><Sparkles className="h-4 w-4" /> EXCLUSIVE MEMBER OFFER</p>
