@@ -15,7 +15,7 @@ import { ExpansionOfferProvider, useExpansionOffer } from "@/components/member/E
 
 function ExpansionMenuButton({ onSelect }: { onSelect: () => void }) {
   const show = useExpansionOffer();
-  return <Button onClick={() => { onSelect(); show(); }} className="mb-3 h-auto min-h-12 w-full justify-start whitespace-normal px-3 py-3 text-left font-bold"><Zap className="h-5 w-5 shrink-0" /><span>Subscribe to the Expansion<span className="mt-0.5 block text-xs font-normal">150+ video drills · New material every month</span></span></Button>;
+  return <Button onClick={() => { onSelect(); show(); }} className="mb-3 h-auto min-h-12 w-full justify-start whitespace-normal px-3 py-3 text-left font-bold"><Zap className="h-5 w-5 shrink-0" /><span>Subscribe to the Expansion<span className="mt-0.5 block text-xs font-normal">150+ video drills · New updates every month</span></span></Button>;
 }
 
 export const Route = createFileRoute("/app")({
