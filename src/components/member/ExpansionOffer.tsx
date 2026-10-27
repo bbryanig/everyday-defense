@@ -63,17 +63,17 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
             <div className="relative z-10 max-w-[78%] sm:max-w-[75%]">
               <p className="flex items-center gap-2 text-xs font-bold text-gold"><Sparkles className="h-4 w-4" /> EXCLUSIVE MEMBER OFFER</p>
               <DialogTitle className="mt-4 text-xl leading-tight tracking-normal sm:text-2xl">The Ultimate Drills &amp; Lesson Plans Expansion</DialogTitle>
-              <p className="mt-3 text-sm opacity-85">Fresh ideas. Better lessons. Every month.</p>
+              <p className="mt-3 text-sm font-semibold opacity-95">Fresh updates delivered to your app every single month.</p>
             </div>
             <img src={photo} alt="Kids Kickboxing controlled pad drill" className="absolute bottom-0 right-0 h-40 w-[32%] object-contain object-bottom opacity-65 sm:h-48" />
           </div>
           <div className="space-y-5 p-5 sm:p-6">
-            <DialogDescription>Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes.</DialogDescription>
+            <DialogDescription>Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes. Your membership keeps growing: new material lands in your app every month.</DialogDescription>
             <ul className="space-y-3 text-sm">
               {[
                 "150+ video drills & activities — watch each drill in action, then apply it on the mat",
                 "Pad work, combos, movement, games & lesson plans — all in one place",
-                "New drills, lesson material & bonuses added every month at no extra cost",
+                "New drills, lesson material & bonuses delivered every month at no extra cost",
                 "Step-by-step coaching notes & built-in round timers — just open and run the class",
               ].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /><span>{item}</span></li>)}
             </ul>
@@ -94,7 +94,7 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
 export function ExpansionHomeOffer() {
   const show = useExpansionOffer();
   return <section className="flex flex-col gap-4 border-y border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-    <div className="flex items-start gap-3"><Layers className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><p className="flex items-center gap-1.5 text-xs font-bold text-accent-text"><Gift className="h-3.5 w-3.5" /> EXCLUSIVE MEMBER OFFER</p><h2 className="mt-1 text-base leading-tight">The Ultimate Drills &amp; Lesson Plans Expansion</h2><p className="mt-1 text-sm text-muted-foreground">150+ video drills & activities · New material every month</p></div></div>
+    <div className="flex items-start gap-3"><Layers className="mt-1 h-6 w-6 shrink-0 text-accent-text" /><div><p className="flex items-center gap-1.5 text-xs font-bold text-accent-text"><Gift className="h-3.5 w-3.5" /> EXCLUSIVE MEMBER OFFER</p><h2 className="mt-1 text-base leading-tight">The Ultimate Drills &amp; Lesson Plans Expansion</h2><p className="mt-1 text-sm text-muted-foreground">150+ video drills & activities · New updates every month</p></div></div>
     <div className="flex shrink-0 flex-col gap-1"><Button onClick={show} className="h-11 font-bold">Explore & Subscribe <ArrowRight /></Button><Button onClick={show} variant="ghost" size="sm" className="text-muted-foreground">View offer</Button></div>
   </section>;
 }
