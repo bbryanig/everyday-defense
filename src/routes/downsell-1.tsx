@@ -1,16 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FunnelOffer } from "@/components/FunnelOffer";
-import img from "@/assets/downsell-4-week-600.jpg";
+import img from "@/assets/downsell-4-week-starter-600.jpg";
 
-const t = "4-Week Kids Kickboxing Fast-Track";
-const d = "A focused 4-week plan to launch or refresh your kids Kickboxing classes quickly.";
+const t = "Not ready for the complete 12-week system? Start with your next 4 weeks already organized.";
+const d =
+  "The 4-Week Kids Kickboxing Class Starter System gives you 12 ready-to-use class structures, with 3 organized classes per week.";
 
 export const Route = createFileRoute("/downsell-1")({
   head: () => ({
     meta: [
-      { title: `${t} — Last Chance Offer` },
+      { title: "The 4-Week Kids Kickboxing Class Starter System — Last Chance Offer" },
       { name: "description", content: d },
-      { property: "og:title", content: t },
+      { property: "og:title", content: "The 4-Week Kids Kickboxing Class Starter System" },
       { property: "og:description", content: d },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -22,16 +23,22 @@ export const Route = createFileRoute("/downsell-1")({
       o={{
         tag: "Wait — last chance",
         title: t,
-        subtitle: "Not ready for 12 weeks? Start with a focused 4-week plan and get your classes running with structure right away.",
+        subtitle: d,
         image: img,
         bullets: [
-          "4 weeks of ready-to-follow class structure",
-          "Fast start for new coaches or new groups",
-          "Uses the activities already in your coach area",
-          "Smaller commitment, same professional approach",
+          "4 Weeks of Organized Kids Kickboxing Classes",
+          "12 Ready-to-Use Class Structures",
+          "3 Classes Per Week",
+          "Warm-Up & Movement Ideas",
+          "Coordination & Reaction Activities",
+          "Partner Challenges",
+          "Instructor Technical Blocks",
+          "Class-Ending Activities",
+          "Mobile-Friendly Digital Access",
+          "Lifetime Access",
         ],
         oldPrice: "$97",
-        price: "$29.90",
+        price: "$19.00",
       }}
     />
   ),
