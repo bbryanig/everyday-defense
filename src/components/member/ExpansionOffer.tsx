@@ -75,19 +75,19 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
             </div>
             <img src={photo} alt="Kids Kickboxing controlled pad drill" width={320} height={320} fetchPriority="high" decoding="async" className="absolute bottom-0 right-0 h-36 w-[30%] object-contain object-bottom opacity-65 sm:h-48 sm:w-[32%]" />
           </div>
-          <div className="space-y-5 p-5 sm:p-6">
-            <DialogDescription>Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes. Your membership keeps growing: new material lands in your app every month.</DialogDescription>
-            <ul className="space-y-3 text-sm">
+          <div className="space-y-4 p-4 sm:space-y-5 sm:p-6">
+            <DialogDescription className="text-sm sm:text-base">Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes. Your membership keeps growing: new material lands in your app every month.</DialogDescription>
+            <ul className="space-y-2.5 text-sm sm:space-y-3">
               {[
                 "150+ video drills & activities — watch each drill in action, then apply it on the mat",
                 "Pad work, combos, movement, games & lesson plans — all in one place",
                 "New drills, lesson material & bonuses delivered every month at no extra cost",
                 "Step-by-step coaching notes & built-in round timers — just open and run the class",
-              ].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /><span>{item}</span></li>)}
+              ].map((item) => <li key={item} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-text" /><span className="min-w-0">{item}</span></li>)}
             </ul>
-            <div className="flex flex-wrap items-center justify-between gap-3 border-y border-border py-4">
-              <div><p className="text-xs font-semibold text-muted-foreground">{remaining > 0 ? "Member offer" : "Offer window ended"}</p><p className="mt-1 text-3xl font-bold">{remaining > 0 ? `$${EXPANSION_PRICE.toFixed(2)}` : "Explore the plan"}{remaining > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">USD</span>}</p></div>
-              <div role="timer" aria-label="Offer time remaining" className="flex items-center gap-2 rounded-md bg-muted px-3 py-2 text-foreground"><Clock3 className="h-4 w-4" /><span className="text-xl font-bold tabular-nums">{time}</span></div>
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-y border-border py-3.5 sm:py-4">
+              <div className="min-w-0"><p className="text-xs font-semibold text-muted-foreground">{remaining > 0 ? "Member offer" : "Offer window ended"}</p><p className="mt-1 text-2xl font-bold sm:text-3xl">{remaining > 0 ? `$${EXPANSION_PRICE.toFixed(2)}` : "Explore the plan"}{remaining > 0 && <span className="ml-2 text-xs font-normal text-muted-foreground">USD</span>}</p></div>
+              <div role="timer" aria-label="Offer time remaining" className="flex shrink-0 items-center gap-2 rounded-md bg-muted px-3 py-2 text-foreground"><Clock3 className="h-4 w-4 shrink-0" /><span className="text-lg font-bold tabular-nums sm:text-xl">{time}</span></div>
             </div>
             <Button asChild className="h-auto min-h-12 w-full whitespace-normal px-4 py-3 text-base font-bold"><a href={EXPANSION_CHECKOUT} target="_blank" rel="noopener noreferrer">{remaining > 0 ? "Get the Expansion — $12.90" : "View Plan at Hotmart"}<ArrowRight /></a></Button>
             <p className="text-center text-xs text-muted-foreground">Secure checkout via Hotmart. Payment terms are shown at checkout.</p>
