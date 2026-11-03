@@ -42,40 +42,67 @@ export type Offer = {
 
 export function FunnelOffer({ o }: { o: Offer }) {
   return (
-    <div className="min-h-screen bg-[#0b0b0b] text-white">
-      <div className="bg-[#d61f26] px-4 py-3 text-center text-sm font-bold uppercase tracking-wide">
+    <div className="min-h-[100dvh] overflow-x-hidden bg-[#0b0b0b] text-white antialiased">
+      <link rel="preconnect" href="https://checkout.hotmart.com" />
+      <link rel="preconnect" href="https://pay.hotmart.com" />
+      <div className="bg-[#d61f26] px-3 py-2.5 text-center text-[11px] font-bold uppercase leading-snug tracking-wide sm:text-sm">
         Wait! Your order is not complete yet — do not close or refresh this page
       </div>
-      <main className="mx-auto max-w-3xl px-5 py-10 text-center">
-        <span className="inline-block rounded-full border border-[#d61f26] px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#ff4b52]">
-          {o.tag}
-        </span>
-        <h1 className="mt-5 text-3xl font-black uppercase leading-tight md:text-5xl">{o.title}</h1>
-        <p className="mx-auto mt-4 max-w-xl text-base text-white/75 md:text-lg">{o.subtitle}</p>
-        <img
-          src={o.image}
-          alt={o.title}
-          width={600}
-          height={600}
-          className="mx-auto mt-8 w-full max-w-sm rounded-2xl shadow-2xl"
-        />
-        <ul className="mx-auto mt-8 max-w-xl space-y-3 text-left">
-          {o.bullets.map((b) => (
-            <li key={b} className="flex gap-3 rounded-xl bg-white/5 p-4">
-              <span className="font-black text-[#ff4b52]">✓</span>
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-        <div className="mt-10">
-          <p className="text-white/50 line-through">{o.oldPrice}</p>
-          <p className="text-5xl font-black text-[#ffd400]">{o.price}</p>
-          <p className="mt-1 text-sm text-white/60">One-time payment · added to your order in 1 click</p>
+      <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:py-14">
+        <div className="text-center lg:text-left">
+          <span className="inline-block rounded-full border border-[#d61f26] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#ff4b52] sm:text-xs">
+            {o.tag}
+          </span>
         </div>
-        <div className="mx-auto mt-8 max-w-md rounded-2xl bg-white p-4 text-black">
-          <HotmartWidget />
+        <div className="mt-4 grid items-start gap-6 lg:mt-6 lg:grid-cols-2 lg:gap-12">
+          <div className="min-w-0 text-center lg:text-left">
+            <h1 className="text-[1.6rem] font-black uppercase leading-tight break-words sm:text-4xl lg:text-5xl">
+              {o.title}
+            </h1>
+            <img
+              src={o.image}
+              alt={o.title}
+              width={600}
+              height={600}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="mx-auto mt-5 aspect-square w-full max-w-[340px] rounded-2xl object-cover shadow-2xl sm:max-w-sm lg:hidden"
+            />
+            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-white/75 sm:text-lg lg:mx-0">
+              {o.subtitle}
+            </p>
+            <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-left sm:grid-cols-2 sm:gap-3 lg:mx-0">
+              {o.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2.5 rounded-xl bg-white/5 p-3 text-sm sm:text-[15px]">
+                  <span className="shrink-0 font-black text-[#ff4b52]">✓</span>
+                  <span className="min-w-0">{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="min-w-0 lg:sticky lg:top-6">
+            <img
+              src={o.image}
+              alt=""
+              aria-hidden
+              width={600}
+              height={600}
+              loading="lazy"
+              decoding="async"
+              className="hidden aspect-square w-full rounded-2xl object-cover shadow-2xl lg:block"
+            />
+            <div className="mt-6 text-center">
+              <p className="text-white/50 line-through">{o.oldPrice}</p>
+              <p className="text-4xl font-black text-[#ffd400] sm:text-5xl">{o.price}</p>
+              <p className="mt-1 text-xs text-white/60 sm:text-sm">One-time payment · added to your order in 1 click</p>
+            </div>
+            <div className="mx-auto mt-5 w-full max-w-md rounded-2xl bg-white p-3 text-black sm:p-4">
+              <HotmartWidget />
+            </div>
+            {o.note && <p className="mx-auto mt-5 max-w-xl text-center text-sm text-white/60">{o.note}</p>}
+          </div>
         </div>
-        {o.note && <p className="mx-auto mt-6 max-w-xl text-sm text-white/60">{o.note}</p>}
       </main>
     </div>
   );
