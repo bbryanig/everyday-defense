@@ -66,14 +66,14 @@ export function ExpansionOfferProvider({ email, children }: { email: string; chi
     <ExpansionOfferContext.Provider value={showOffer}>
       {children}
       <Dialog open={open && !monthlyUpdates} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto rounded-lg border-border bg-card p-0 text-card-foreground [&>button]:z-20 [&>button]:bg-card [&>button]:p-1 [&>button]:text-card-foreground">
-          <div className="relative overflow-hidden bg-ink px-6 pb-6 pt-7 text-ink-foreground">
-            <div className="relative z-10 max-w-[78%] sm:max-w-[75%]">
-              <p className="flex items-center gap-2 text-xs font-bold text-gold"><Sparkles className="h-4 w-4" /> EXCLUSIVE MEMBER OFFER</p>
-              <DialogTitle className="mt-4 text-xl leading-tight tracking-normal sm:text-2xl">The Ultimate Drills &amp; Lesson Plans Expansion</DialogTitle>
-              <p className="mt-3 text-sm font-semibold opacity-95">Fresh updates delivered to your app every single month.</p>
+        <DialogContent className="max-h-[92dvh] w-[calc(100%-1.5rem)] max-w-xl gap-0 overflow-y-auto overscroll-contain rounded-lg border-border bg-card p-0 text-card-foreground [&>button]:z-20 [&>button]:bg-card [&>button]:p-1 [&>button]:text-card-foreground max-sm:bottom-0 max-sm:left-0 max-sm:top-auto max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-b-none max-sm:rounded-t-2xl max-sm:data-[state=open]:slide-in-from-bottom max-sm:data-[state=closed]:slide-out-to-bottom max-sm:data-[state=open]:zoom-in-100 max-sm:data-[state=closed]:zoom-out-100">
+          <div className="relative overflow-hidden bg-ink px-5 pb-5 pt-6 text-ink-foreground sm:px-6 sm:pb-6 sm:pt-7">
+            <div className="relative z-10 max-w-[72%] sm:max-w-[75%]">
+              <p className="flex items-center gap-2 text-xs font-bold text-gold"><Sparkles className="h-4 w-4 shrink-0" /> EXCLUSIVE MEMBER OFFER</p>
+              <DialogTitle className="mt-3 text-xl leading-tight tracking-normal sm:mt-4 sm:text-2xl">The Ultimate Drills &amp; Lesson Plans Expansion</DialogTitle>
+              <p className="mt-2 text-sm font-semibold opacity-95 sm:mt-3">Fresh updates delivered to your app every single month.</p>
             </div>
-            <img src={photo} alt="Kids Kickboxing controlled pad drill" className="absolute bottom-0 right-0 h-40 w-[32%] object-contain object-bottom opacity-65 sm:h-48" />
+            <img src={photo} alt="Kids Kickboxing controlled pad drill" width={320} height={320} fetchPriority="high" decoding="async" className="absolute bottom-0 right-0 h-36 w-[30%] object-contain object-bottom opacity-65 sm:h-48 sm:w-[32%]" />
           </div>
           <div className="space-y-5 p-5 sm:p-6">
             <DialogDescription>Everything you need to run better kids kickboxing classes — watch real video drills, apply them on the mat and plan your lessons in minutes. Your membership keeps growing: new material lands in your app every month.</DialogDescription>
