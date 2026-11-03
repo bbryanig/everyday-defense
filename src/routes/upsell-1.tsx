@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FunnelOffer } from "@/components/FunnelOffer";
-import img from "@/assets/upsell1-class-system-600.jpg";
+import img from "@/assets/upsell1-class-system-600-v5.jpg";
 
 const t = "Your next 12 weeks of Kids Kickboxing classes are already organized.";
 const d =
