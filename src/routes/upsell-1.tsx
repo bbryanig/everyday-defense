@@ -39,7 +39,7 @@ export const Route = createFileRoute("/upsell-1")({
           "Lifetime Access",
         ],
         oldPrice: "$197",
-        price: "$49.90",
+        price: "$37.00",
       }}
     />
   ),
