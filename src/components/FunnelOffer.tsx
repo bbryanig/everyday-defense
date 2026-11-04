@@ -77,6 +77,19 @@ export function FunnelOffer({ o }: { o: Offer }) {
               {o.subtitle}
             </p>
             {o.intro && <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-funnel-foreground/75 lg:mx-0">{o.intro}</p>}
+            {o.seal ? (
+              <div className="mx-auto mt-6 max-w-xl text-left lg:mx-0">
+                <p className="mb-3 text-base font-bold sm:text-lg">Your complete package includes:</p>
+                <ul className="grid gap-2.5">
+                  {o.bullets.map((b) => (
+                    <li key={b} className="flex items-center gap-3 rounded-xl bg-funnel-foreground/10 px-4 py-3.5 text-sm sm:text-[15px]">
+                      <span className="shrink-0 font-black text-funnel-accent">✓</span>
+                      <span className="min-w-0">{b.split(" – ")[0]}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
             <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-left sm:grid-cols-2 sm:gap-3 lg:mx-0">
               {o.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2.5 rounded-lg bg-funnel-foreground/5 p-3 text-sm sm:text-[15px]">
@@ -85,6 +98,7 @@ export function FunnelOffer({ o }: { o: Offer }) {
                 </li>
               ))}
             </ul>
+            )}
           </div>
           <div className="min-w-0 lg:sticky lg:top-6">
             <img
@@ -98,13 +112,15 @@ export function FunnelOffer({ o }: { o: Offer }) {
               className="hidden aspect-square w-full rounded-lg object-cover lg:block"
             />
             <div className="mt-6 text-center">
-              {o.discount && <p className="mb-3 font-bold text-funnel-accent">{o.discount}</p>}
+              {o.discount && (o.seal ? (
+                <p className="mx-auto mb-4 inline-block -rotate-2 rounded-xl bg-funnel-price px-6 py-3 text-xl font-black uppercase text-funnel-background shadow-[0_0_30px_var(--funnel-price)] sm:text-2xl">{o.discount}</p>
+              ) : <p className="mb-3 font-bold text-funnel-accent">{o.discount}</p>)}
               <div className="flex items-center justify-center gap-4 sm:gap-6">
-                <div>
+                {o.seal && <img src={o.seal} alt="Special Offer" width={112} height={112} decoding="async" className="offer-seal aspect-square w-24 shrink-0 object-contain sm:w-28" />}
+                <div className={o.seal ? "text-left" : ""}>
                   <p className="text-funnel-foreground/50 line-through">{o.oldPrice}</p>
                   <p className="text-4xl font-black text-funnel-price sm:text-5xl">{o.price}</p>
                 </div>
-                {o.seal && <img src={o.seal} alt="Special Offer" width={112} height={112} decoding="async" className="offer-seal aspect-square w-24 shrink-0 object-contain sm:w-28" />}
               </div>
               <p className="mt-2 text-xs text-funnel-foreground/60 sm:text-sm">One-time payment · added to your order in 1 click</p>
             </div>
