@@ -37,9 +37,19 @@
   --color-gold: var(--gold);
   --color-cream: var(--cream);
   --color-body: var(--body);
+  --color-funnel-background: var(--funnel-background);
+  --color-funnel-foreground: var(--funnel-foreground);
+  --color-funnel-warning: var(--funnel-warning);
+  --color-funnel-accent: var(--funnel-accent);
+  --color-funnel-price: var(--funnel-price);
 }
 
 :root {
+  --funnel-background: #0b0b0b;
+  --funnel-foreground: #ffffff;
+  --funnel-warning: #d61f26;
+  --funnel-accent: #ff4b52;
+  --funnel-price: #ffd400;
   --brand-dark-foreground: oklch(0.18 0 0);
   --brand-light-foreground: oklch(1 0 0);
   --radius: 0.75rem;
@@ -79,6 +89,16 @@
     font-family: var(--font-sans);
   }
   h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; }
+}
+
+@keyframes offer-seal-pulse {
+  0%, 100% { transform: rotate(-8deg) scale(1); }
+  50% { transform: rotate(-8deg) scale(1.035); }
+}
+
+.offer-seal { animation: offer-seal-pulse 3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .offer-seal { animation: none; transform: rotate(-8deg); }
 }
 
 @utility eyebrow {
