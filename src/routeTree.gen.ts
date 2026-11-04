@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccessRouteImport } from './routes/access'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as Downsell1RouteImport } from './routes/downsell-1'
+import { Route as Downsell2RouteImport } from './routes/downsell-2'
 import { Route as Upsell1RouteImport } from './routes/upsell-1'
 import { Route as Upsell2RouteImport } from './routes/upsell-2'
 import { Route as AppIndexRouteImport } from './routes/app.index'
@@ -49,6 +50,11 @@ const AppRoute = AppRouteImport.update({
 const Downsell1Route = Downsell1RouteImport.update({
   id: '/downsell-1',
   path: '/downsell-1',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Downsell2Route = Downsell2RouteImport.update({
+  id: '/downsell-2',
+  path: '/downsell-2',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Upsell1Route = Upsell1RouteImport.update({
@@ -142,6 +148,7 @@ export interface FileRoutesByFullPath {
   '/access': typeof AccessRoute
   '/app': typeof AppRouteWithChildren
   '/downsell-1': typeof Downsell1Route
+  '/downsell-2': typeof Downsell2Route
   '/upsell-1': typeof Upsell1Route
   '/upsell-2': typeof Upsell2Route
   '/app/custom-app': typeof AppCustomAppRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
   '/downsell-1': typeof Downsell1Route
+  '/downsell-2': typeof Downsell2Route
   '/upsell-1': typeof Upsell1Route
   '/upsell-2': typeof Upsell2Route
   '/app/custom-app': typeof AppCustomAppRoute
@@ -188,6 +196,7 @@ export interface FileRoutesById {
   '/access': typeof AccessRoute
   '/app': typeof AppRouteWithChildren
   '/downsell-1': typeof Downsell1Route
+  '/downsell-2': typeof Downsell2Route
   '/upsell-1': typeof Upsell1Route
   '/upsell-2': typeof Upsell2Route
   '/app/custom-app': typeof AppCustomAppRoute
@@ -213,6 +222,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/app'
     | '/downsell-1'
+    | '/downsell-2'
     | '/upsell-1'
     | '/upsell-2'
     | '/app/custom-app'
@@ -235,6 +245,7 @@ export interface FileRouteTypes {
     | '/'
     | '/access'
     | '/downsell-1'
+    | '/downsell-2'
     | '/upsell-1'
     | '/upsell-2'
     | '/app/custom-app'
@@ -258,6 +269,7 @@ export interface FileRouteTypes {
     | '/access'
     | '/app'
     | '/downsell-1'
+    | '/downsell-2'
     | '/upsell-1'
     | '/upsell-2'
     | '/app/custom-app'
@@ -282,6 +294,7 @@ export interface RootRouteChildren {
   AccessRoute: typeof AccessRoute
   AppRoute: typeof AppRouteWithChildren
   Downsell1Route: typeof Downsell1Route
+  Downsell2Route: typeof Downsell2Route
   Upsell1Route: typeof Upsell1Route
   Upsell2Route: typeof Upsell2Route
   ApiPublicHotmartRoute: typeof ApiPublicHotmartRoute
@@ -315,6 +328,13 @@ declare module '@tanstack/react-router' {
       path: '/downsell-1'
       fullPath: '/downsell-1'
       preLoaderRoute: typeof Downsell1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/downsell-2': {
+      id: '/downsell-2'
+      path: '/downsell-2'
+      fullPath: '/downsell-2'
+      preLoaderRoute: typeof Downsell2RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/upsell-1': {
@@ -480,6 +500,7 @@ const rootRouteChildren: RootRouteChildren = {
   AccessRoute: AccessRoute,
   AppRoute: AppRouteWithChildren,
   Downsell1Route: Downsell1Route,
+  Downsell2Route: Downsell2Route,
   Upsell1Route: Upsell1Route,
   Upsell2Route: Upsell2Route,
   ApiPublicHotmartRoute: ApiPublicHotmartRoute,
