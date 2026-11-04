@@ -1,4 +1,7 @@
 # Final Kids Kickboxing content review
+## Final complete bundle downsell
+- [ ] Create `/downsell-2` with supplied images, $14.90 pricing and existing Hotmart widget.
+- [ ] Verify final offer and existing funnel pages on mobile and desktop.
 ## Member expansion offer
 - [x] Recognize approved expansion subscriptions and suppress their promotions.
 - [x] Show active subscription status in home and More; verify approved/refunded test events through the protected webhook and desktop/mobile member flow (47 tests passing).
