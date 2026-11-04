@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Post-purchase offer pages reuse FunnelOffer with optional final-offer presentation fields; pricing rules live in a tested data module. Why: the Hotmart integration stays shared without changing member access or the public sales funnel.
 - Member area lives under `/app` (client-only, `ssr: false`); change the `/` sales page only on explicit request. Why: it is the live funnel.
 - Access = private per-customer token in `members.access_token`, granted only by the verified Hotmart webhook (`/api/public/hotmart`, `X-HOTMART-HOTTOK`); no passwords or social login. Why: instant access on purchase, user rejected Google login.
 - `members`/`purchases` tables have RLS with no policies; only server functions via service role touch them. Why: tokens are secrets.
