@@ -59,6 +59,7 @@ function AppLayout() {
   const fetchAccess = useServerFn(getAccess);
   const navigate = useNavigate();
   const [access, setAccess] = useState<Access | null | undefined>(undefined);
+  const [connectionError, setConnectionError] = useState(false);
   const [open, setOpen] = useState(false);
   const loadBrand = useServerFn(getCustomApp);
   const [branding, setBranding] = useState<Branding | null>(null);
@@ -83,17 +84,30 @@ function AppLayout() {
 
   useEffect(() => {
     let active = true;
+    let checking = false;
     const refresh = () => {
+      if (!active || checking) return;
       const token = localStorage.getItem(TOKEN_KEY);
       if (!token) return setAccess(null);
-      fetchAccess({ data: { token } }).then((next) => { if (active) setAccess(next); }).catch(() => { if (active) setAccess(null); });
+      checking = true;
+      fetchAccess({ data: { token } }).then((next) => {
+        if (!active) return;
+        setConnectionError(false);
+        setAccess(next);
+      }).catch(() => {
+        // A failed verification is not a denied purchase. Keep the mounted class
+        // and its last verified access until a successful check says otherwise.
+        if (active) setConnectionError(true);
+      }).finally(() => { checking = false; });
     };
     refresh();
     window.addEventListener("focus", refresh);
+    window.addEventListener("online", refresh);
     const timer = window.setInterval(refresh, 60_000);
     return () => {
       active = false;
       window.removeEventListener("focus", refresh);
+      window.removeEventListener("online", refresh);
       window.clearInterval(timer);
     };
   }, [fetchAccess]);
@@ -103,6 +117,12 @@ function AppLayout() {
   }, [access, navigate]);
 
   if (!access) {
+    if (access === undefined && connectionError) {
+      return <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink px-4 text-center text-ink-foreground">
+        <p role="alert">Connection problem. Your access has not been removed.</p>
+        <Button onClick={() => window.dispatchEvent(new Event("online"))}>Try again</Button>
+      </div>;
+    }
     return <div className="flex min-h-screen items-center justify-center bg-ink text-ink-foreground">Loading your coach area…</div>;
   }
 
