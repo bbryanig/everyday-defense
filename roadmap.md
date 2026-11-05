@@ -1,4 +1,7 @@
 # Final Kids Kickboxing content review
+## Coach-area connection recovery
+- [ ] Preserve the open class on temporary access-check failures; retry without granting unverified access and still redirect on confirmed denial.
+- [ ] Test connection failure, recovery and revoked access; verify the member flow.
 ## Final complete bundle downsell
 - [x] Create `/downsell-2` with supplied images, $14.90 pricing and existing Hotmart widget.
 - [x] Verify final offer and existing funnel pages at 390px and 1280px: images loaded, correct prices, no horizontal overflow, Hotmart iframe mounted; 3 pricing tests passed.

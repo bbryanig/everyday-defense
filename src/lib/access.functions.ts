@@ -61,11 +61,12 @@ export const getAccess = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<Access | null> => {
     const { getAdmin, approvedMemberAccess } = await import("./members.server");
     const db = await getAdmin();
-    const { data: m } = await db
+    const { data: m, error } = await db
       .from("members")
       .select("id, name, email")
       .eq("access_token", data.token)
       .maybeSingle();
+    if (error) throw new Error("Could not verify member access");
     if (!m) return null;
     const { flags, monthlyUpdates } = await approvedMemberAccess(m.id);
     if (!anyAccess(flags)) return null;
