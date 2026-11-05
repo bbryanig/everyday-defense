@@ -1,4 +1,8 @@
 # Final Kids Kickboxing content review
+## Video audit
+- [x] Audit all 100 YouTube links in one parallel oEmbed execution; all returned HTTP 200, with 25 unique IDs per folder; requested video tests passed.
+- [x] Save metadata evidence and audit limitations in `docs/videos-oembed-audit.json`.
+- [ ] Replace unsuitable videos while retaining 100 verified entries — blocked by the oEmbed-only restriction: it provides neither duration nor spoken language nor content/safety evidence, and no verified replacement pool is available. Two titles explicitly describe 10/20-minute workouts; ten titles/channels mention other disciplines and require content review.
 ## Coach-area connection recovery
 - [x] Preserve the open class on temporary access-check failures; retry without granting unverified access and still redirect on confirmed denial.
 - [x] Test connection failure, recovery and revoked access (48 tests passing); verify the existing approved test member stays on the same activity with its timer running while offline and after reconnecting; build OK.
