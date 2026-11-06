@@ -1,4 +1,9 @@
 # Final Kids Kickboxing content review
+## Activity detail demonstrations and related drills
+- [x] Put identification, metadata, exact-match player slot, instructions and three related drills in the requested order; preserve the floating timer. No student quantities invented; organization reuses existing setup.
+- [x] Add strict per-activity video selection and Basic/Premium tests; never reuse a generic category fallback. All 91 project tests passed; preview build OK.
+- [x] Validate approved member favorites and related navigation on desktop and 390px mobile without horizontal overflow; report actual mapping coverage in `docs/activity-video-coverage.json`.
+- [ ] Supply 90%+ unique, exact demonstrations — blocked by absence of fully verified videos for these custom drills: 0/338 registered, 305 required. Two researched candidates match only technique components and lack complete child-safety verification; neither was misrepresented as an exact demonstration.
 ## Video audit
 - [x] Audit all 100 YouTube links in one parallel oEmbed execution; all returned HTTP 200, with 25 unique IDs per folder; requested video tests passed.
 - [x] Save metadata evidence and audit limitations in `docs/videos-oembed-audit.json`.
