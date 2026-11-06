@@ -1,4 +1,9 @@
 # Final Kids Kickboxing content review
+## 250 folder videos and activity-link audit
+- [ ] Reach 250 unique verified folder videos — blocked by missing verified replacement pool: only 100 existing sources; bounded research returned 18 unverified candidates, many explicitly incompatible. None added without evidence.
+- [x] Execute a reproducible audit of all 338 activities and 100 folder videos. Zero exact mappings, zero duplicate source IDs; all 100 return public metadata/player OK and durations, but footage/English/child safety remain unverified.
+- [x] Correct all 100 synthetic display titles to real YouTube titles, record actual durations/canonical sources and move the known combo video from Front Kicks to Punch-Kick Combos. Sales page untouched.
+- [x] All 12 relevant tests passed; approved member opens corrected combo source and 26/24 folder counts on desktop/mobile with no overflow. Embed mounts; full YouTube playback not certified. Preview build OK.
 ## Activity detail demonstrations and related drills
 - [x] Put identification, metadata, exact-match player slot, instructions and three related drills in the requested order; preserve the floating timer. No student quantities invented; organization reuses existing setup.
 - [x] Add strict per-activity video selection and Basic/Premium tests; never reuse a generic category fallback. All 91 project tests passed; preview build OK.
@@ -7,7 +12,7 @@
 ## Video audit
 - [x] Audit all 100 YouTube links in one parallel oEmbed execution; all returned HTTP 200, with 25 unique IDs per folder; requested video tests passed.
 - [x] Save metadata evidence and audit limitations in `docs/videos-oembed-audit.json`.
-- [ ] Replace unsuitable videos while retaining 100 verified entries — blocked by the oEmbed-only restriction: it provides neither duration nor spoken language nor content/safety evidence, and no verified replacement pool is available. Two titles explicitly describe 10/20-minute workouts; ten titles/channels mention other disciplines and require content review.
+- [ ] Replace unsuitable sources while retaining a verified library — blocked by missing footage/language/safety verification and replacement pool. Current audit recovered durations for all 100; 37 exceed five minutes. Historical oEmbed report is superseded by `docs/member-video-audit.json`.
 ## Coach-area connection recovery
 - [x] Preserve the open class on temporary access-check failures; retry without granting unverified access and still redirect on confirmed denial.
 - [x] Test connection failure, recovery and revoked access (48 tests passing); verify the existing approved test member stays on the same activity with its timer running while offline and after reconnecting; build OK.

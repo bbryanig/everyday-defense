@@ -1,0 +1,3865 @@
+{
+  "generatedAt": "2026-11-06T10:23:55.581893+00:00",
+  "summary": {
+    "totalActivities": 338,
+    "folderVideos": 100,
+    "folderTarget": 250,
+    "folders": {
+      "Front Kicks": 24,
+      "Punch-Kick Combos": 26,
+      "Roundhouse Kicks": 25,
+      "Pad Work": 25
+    },
+    "mappedActivities": 0,
+    "missingActivities": 338,
+    "duplicateFolderVideoIds": [],
+    "duplicateDemonstrationVideoIds": [],
+    "duplicateActivityLinks": []
+  },
+  "missingActivityLinks": [
+    {
+      "activityId": "traffic-light-power-stops",
+      "title": "Traffic Light Power Stops",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-roundhouse-clock",
+      "title": "The Roundhouse Clock",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-and-climb-burner",
+      "title": "The Kick-and-Combo Burner",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "echo-chamber-strike-back",
+      "title": "Echo Chamber Strike-Back",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-wall-of-defense",
+      "title": "The Wall of Defense",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "low-mid-high-flow",
+      "title": "Low-Mid-High Flow",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-teep-challenge",
+      "title": "The Statue Front Kick Challenge",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-marching-race",
+      "title": "Shield Marching Race",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-knee-burner",
+      "title": "The Kick & Cardio Burner",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-4-point-reaction-challenge",
+      "title": "The 4-Point Reaction Challenge",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-gauntlet-of-50",
+      "title": "The Gauntlet of 50",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "guard-breach-challenge",
+      "title": "Guard Breach Challenge",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-erpillar-race",
+      "title": "The Front-Kick-erpillar Race",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "clinch-knee-sprints",
+      "title": "Rapid Fire Kick Sprints",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-8-limb-ladder",
+      "title": "The High-Volume Power Ladder",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-sprint-reaction",
+      "title": "Shadow-Sprint Reaction",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-wall-push-backs",
+      "title": "Shield Wall Push-Backs",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-stadium-circuit",
+      "title": "The Championship Circuit",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-noodle-guard-bridge",
+      "title": "The Noodle Guard Bridge",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-jab-cross-ball-drop",
+      "title": "The Jab-Cross Ball Drop",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "clinch-mirror-weaving",
+      "title": "Guard Mirror Weaving",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "stance-square-scramble",
+      "title": "Stance Square Scramble",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-roundhouse-relay",
+      "title": "The Roundhouse Relay",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "teep-timing-shadows",
+      "title": "Front Kick Timing Shadows",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-of-liberty-teep-defense",
+      "title": "The Statue of Liberty (Front Kick Defense)",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shield-wall-covering-up",
+      "title": "The High Guard Parry Drill",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-check-and-fire-drill",
+      "title": "The Check and Fire Drill",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-bulldozer-resistance-clinch-intro",
+      "title": "The Bulldozer Resistance (Base and Pivot)",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-mirror-defense-game",
+      "title": "The Mirror Defense Game",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-long-guard-escape",
+      "title": "The Distant Lead-Hand Frame",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-lily-pad-guard",
+      "title": "The Lily Pad Guard",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-compass-drill",
+      "title": "The Compass Drill",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "mirror-shadow-clinch-prep",
+      "title": "Mirror Shadow Distance Control",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "ladder-switch-hitter",
+      "title": "Ladder Switch-Hitter",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "guard-dog-circle",
+      "title": "Guard Dog Circle",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-wall-pressure",
+      "title": "Shield Wall Pressure",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "statue-of-the-warrior",
+      "title": "Statue of the Warrior",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-thief",
+      "title": "Shield Thief",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-relay",
+      "title": "The Kick-Combo Relay",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "noodle-ninja-defense",
+      "title": "Noodle Ninja Defense",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "muay-thai-minesweeper",
+      "title": "Kickboxing Minesweeper",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-guarded-crab-walk",
+      "title": "The Guarded Crab Walk",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-flamingo-teep-challenge",
+      "title": "The Flamingo Front Kick Challenge",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-wall-rhythm",
+      "title": "Shield Wall Rhythm",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-guard-to-grip-transition",
+      "title": "The Long-to-Short Combo",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "pivot-ring-hunters",
+      "title": "Pivot Ring Hunters",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "noodle-ninja-teeps",
+      "title": "Noodle Target Front Kicks",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-counter-kick-exchange",
+      "title": "The Counter-Kick Exchange",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-clinch-game",
+      "title": "The Statue Guard Game",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shield-driver",
+      "title": "The Shield Driver",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "clinch-pop-burner",
+      "title": "Combo & Reset Burner",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-knee-mirror-drill",
+      "title": "The Kick Mirror Drill",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "knee-the-balloon",
+      "title": "Kick the Balloon",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-counter-sequence",
+      "title": "The Counter-Attack Sequence",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-stance-race",
+      "title": "The Statue Stance Race",
+      "category": "Movement",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-hungry-hippo",
+      "title": "The Hungry Hippo",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "mirror-image-combo-construction",
+      "title": "Mirror Image Combo Construction",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-and-release-drill",
+      "title": "The Strike-and-Release Drill",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shield-wall-sprint",
+      "title": "The Shield Wall Sprint",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "muay-thai-relay-races",
+      "title": "Kickboxing Relay Races",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "reactionary-counters-drill",
+      "title": "Reactionary Counters Drill",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-mirror-the-shadow",
+      "title": "The Mirror & The Shadow",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-bridge-challenge",
+      "title": "The Front Kick Bridge Challenge",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "clinch-control-knee-flow",
+      "title": "Jab-Cross & Roundhouse Flow",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "gloves-to-gloves-the-high-five-combo",
+      "title": "Gloves to Gloves: The High-Five Combo",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "catch-and-counter-the-teep-defense",
+      "title": "Catch and Counter: The Front Kick Defense",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-guard-statue-game",
+      "title": "The Guard Statue Game",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-punching-pendulum",
+      "title": "The Punching Pendulum",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-to-cross-counter",
+      "title": "The Space-Maker Counter",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "muay-thai-mirror-master",
+      "title": "Kickboxing Mirror Master",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shield-sprints",
+      "title": "The Shield Sprints",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-slip-and-return-3-piece",
+      "title": "The 'Slip and Return' 3-Piece",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-of-liberty-stance-stability",
+      "title": "The Statue of Liberty (Stance Stability)",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-timber-challenge",
+      "title": "The Front Kick Timber Challenge",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-pendulum-roundhouse-drill",
+      "title": "The Pendulum Roundhouse Drill",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-mirrors-jab-cross-flow",
+      "title": "Shadow Mirrors: Jab-Cross Flow",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-muay-thai-simon-says-kru-says",
+      "title": "The Kickboxing Simon Says (Coach Says)",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "statue-stance-sprints",
+      "title": "Statue Stance Sprints",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-off-relay",
+      "title": "The Front-Kick Relay",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "clinch-mirror-tag",
+      "title": "Boxing Mirror Tag",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "sensei-says-muay-thai-edition",
+      "title": "Coach Says (Kickboxing Edition)",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "roundhouse-island-jump",
+      "title": "Roundhouse Island Jump",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shadow-stalker",
+      "title": "The Shadow Stalker",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-anchor-and-blast",
+      "title": "The Anchor and Blast",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-elephant-trunk-teep",
+      "title": "The Elephant Trunk Front Kick",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shin-guard-shield-wall",
+      "title": "The Shin-Guard Shield Wall",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-engine-room-sprint",
+      "title": "The Engine Room Sprint",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shadow-hunter-loop",
+      "title": "The Shadow Hunter Loop",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-nutcracker-knee-grip",
+      "title": "The Nutcracker Roundhouse",
+      "category": "Bag Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-pendulum-pressure-drill",
+      "title": "The Pendulum Pressure Drill",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-hungry-hippo-clinch",
+      "title": "The Hungry Hippo Kicks",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-four-corner-firestorm",
+      "title": "The Four-Corner Firestorm",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "shadow-and-strike-sniper",
+      "title": "Shadow and Strike Sniper",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-counter-strike-maze",
+      "title": "The Counter-Strike Maze",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shield-breaker-challenge",
+      "title": "The Shield Breaker Challenge",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-silent-sniper-sweep",
+      "title": "The Silent Sniper Kick",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-structural-architect",
+      "title": "The Structural Architect",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-tactical-relay-square",
+      "title": "The Tactical Relay Square",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-fortress-defender",
+      "title": "The Fortress Defender",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-logic-ladder",
+      "title": "The Range-Logic Ladder",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-treasure-guard-jump",
+      "title": "The Treasure Guard Jump",
+      "category": "Bag Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-anchor-challenge",
+      "title": "The Guard Stability Challenge",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-firefly-teep-hunt",
+      "title": "The Firefly Front Kick Hunt",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-pocket-defense-maze-mazes",
+      "title": "Defensive Footwork Corridor",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-relay-roundhouse-rally",
+      "title": "The Relay Roundhouse Rally",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-boxing-simon-says",
+      "title": "Shadow Boxing Simon Says",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-ghost-jab-duel",
+      "title": "The Ghost Jab Duel",
+      "category": "Challenges",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-tock-pendulum",
+      "title": "The Front-Kick Pendulum",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-counter-matrix",
+      "title": "The Shadow-Counter Matrix",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "triple-threat-extraction",
+      "title": "Triple Threat Circuit",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-wall-of-power-challenge-lights",
+      "title": "The Wall of Power Challenge Lights",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-rhythmic-sniper-relay",
+      "title": "The Rhythmic Sniper Relay",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-nak-muay-navigator",
+      "title": "The Kickboxing Navigator",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-mirror-master-protocol",
+      "title": "The Mirror Master Protocol",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-eight-limbs-labyrinth",
+      "title": "The Four Corners Combination Course",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-great-wall-of-siam",
+      "title": "The Great Kickboxing Wall",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-counter-strike-relay",
+      "title": "The Precision Reaction Relay",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-temple-guardian-escape",
+      "title": "The Fortress Guardian Escape",
+      "category": "Challenges",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-and-crunch-relay",
+      "title": "The Kick-and-Crunch Relay",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "statue-stance-hold-down",
+      "title": "Statue Stance Hold-Down",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-50-kick-firefight",
+      "title": "The 50-Kick Firefight",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "guard-up-gauntlet",
+      "title": "Guard-Up Gauntlet",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-squeeze-squat-jumps",
+      "title": "Shield-Squeeze Squat Jumps",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shadow-box-shuffle",
+      "title": "The Shadow-Box Shuffle",
+      "category": "Conditioning",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-nak-muay-toll-booth",
+      "title": "The Kickboxer Toll Booth",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-pendulum",
+      "title": "The Balance Battle",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "eight-limb-engine-room",
+      "title": "Full-Power Engine Room",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-guard-dog-gauntlet-objective",
+      "title": "The Guard-Dog Gauntlet",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-king-square",
+      "title": "The Shadow King Square",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-three-tier-takedown",
+      "title": "The Triple Threat Relay",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pad-holder-s-balance-beam",
+      "title": "The Pad-Holder's Balance Beam",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-golden-mountain-ascent",
+      "title": "The Golden Mountain Ascent",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-statue-of-ayutthaya",
+      "title": "The Unshakeable Champion",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-8-count-command-center",
+      "title": "The 8-Count Command Center",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-nak-muay-navigators",
+      "title": "The Kickboxing Navigators",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-iron-guard-gauntlet",
+      "title": "The Iron Guard Gauntlet",
+      "category": "Conditioning",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pad-tap-pivot",
+      "title": "The Pad-Tap Pivot",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "knee-the-meteor",
+      "title": "Kick the Meteor",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-combo-ladder-crawl",
+      "title": "The Combo Ladder Crawl",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-glove-touch-compass",
+      "title": "The Glove-Touch Compass",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "statue-strike-command",
+      "title": "Statue Strike Command",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shield-surfing-rhythm",
+      "title": "Shield-Surfing Rhythm",
+      "category": "Coordination",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-lateral-lightning-bolt",
+      "title": "The Lateral Lightning Bolt",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "rhythm-switch-reaction",
+      "title": "Rhythm Switch Reaction",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-compass-pivot",
+      "title": "The Shadow Pivot & Counter Drill",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "stork-to-teep-balance-quest",
+      "title": "Stork-to-Front-Kick Balance Quest",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-shield-walk",
+      "title": "The Pendulum Shield Walk",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "parry-rip-roll-flow",
+      "title": "Parry-Rip-Roll Flow",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-lotus-petal-pivot",
+      "title": "The Lotus Petal Pivot",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-nak-muay-pendulum",
+      "title": "The Kickboxer Pendulum",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-serpent-path-clinch",
+      "title": "The Serpent Path Flow",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-8-limb-architecture",
+      "title": "The Kickboxing Flow Circuit",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-temple-guard-sentinel",
+      "title": "The Fortress Guard Sentinel",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-clone-gambit",
+      "title": "The Shadow-Clone Gambit",
+      "category": "Coordination",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-turtle-shell-peek-a-boo",
+      "title": "The Turtle Shell Peek-a-Boo",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "noodle-ninja-lean-backs",
+      "title": "Noodle Ninja Torso Tucks",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-parry-pilot-drill",
+      "title": "The Parry Pilot Drill",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shield-step-off",
+      "title": "The Shield Step-Off",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-elbow-earmuff-challenge",
+      "title": "The Body-Hook Shield Challenge",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-neck-checker",
+      "title": "Parry and Counter Drill",
+      "category": "Defense",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-invisible-shield-drill",
+      "title": "The Invisible Shield Drill",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-three-floor-elevator",
+      "title": "The Three-Floor Elevator",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-compass",
+      "title": "The Pivot Compass",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ninja-laser-maze",
+      "title": "The Ninja Laser Maze",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pocket-escape-artist",
+      "title": "The Pocket Escape Artist",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-fortress-wall-rhythm",
+      "title": "The Fortress Wall Rhythm",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-of-the-ring",
+      "title": "The Ghost of the Ring",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "fortress-extraction",
+      "title": "Fortress Extraction",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-parry",
+      "title": "The Pendulum Parry",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-landmine-labyrinth",
+      "title": "The Landmine Labyrinth",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-counter-strike-gauntlet",
+      "title": "The Counter-Strike Gauntlet",
+      "category": "Defense",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-sticky-toe-tightrope",
+      "title": "The Sticky Toe Tightrope",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-pendulum-pivot",
+      "title": "The Pendulum Pivot",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shadow-box-shuttle",
+      "title": "The Shadow Box Shuttle",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-hula-hoop-hover",
+      "title": "The Hula Hoop Hover",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-marching-tank",
+      "title": "The Marching Tank",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-rhythm-switch-rodeo",
+      "title": "The Rhythm Switch Rodeo",
+      "category": "Footwork",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-ghost-step-gauntlet",
+      "title": "The Ghost Step Gauntlet",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-viper-switch-sprint",
+      "title": "The Viper Switch-Sprint",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-trap",
+      "title": "The Pendulum Trap",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "neon-ninja-shadows",
+      "title": "Neon Ninja Shadows",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-tightrope-titan",
+      "title": "The Tightrope Titan",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-pivot-carousel",
+      "title": "The Pivot-Counter Carousel",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-hippo-and-the-hummingbird",
+      "title": "The Hippo and the Hummingbird",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-sniper",
+      "title": "The Pendulum Sniper",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-octagon-anchor",
+      "title": "The Octagon Anchor",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "rope-bridge-ninja",
+      "title": "Rope Bridge Ninja",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-in-the-pocket",
+      "title": "The Ghost in the Pocket",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "traffic-light-prowl",
+      "title": "Traffic Light Prowl",
+      "category": "Footwork",
+      "tier": "premium"
+    },
+    {
+      "activityId": "mirror-the-master",
+      "title": "Mirror the Master",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-kicking-carousel",
+      "title": "The Kicking Carousel",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-box-tag",
+      "title": "Shadow Box Tag",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "combo-construction-crew",
+      "title": "Combo Construction Crew",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-takedown-tower",
+      "title": "The Front Kick Tower Tumble",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "reaction-reactor",
+      "title": "Reaction Reactor",
+      "category": "Games",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-counter-strike-carousel",
+      "title": "The Counter-Strike Carousel",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-and-sprint-gauntlet",
+      "title": "The Strike-and-Sprint Gauntlet",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "shadow-master-simon-says",
+      "title": "Shadow-Master Simon Says",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-tactical-pocket-duel",
+      "title": "The Tactical Pocket Duel",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-rhythm-rider-relay",
+      "title": "The Rhythm Rider Relay",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-great-wall-of-teeps",
+      "title": "The Great Wall of Front Kicks",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-syndicate-relay",
+      "title": "The Shadow Syndicate Relay",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-eight-limb-traffic-jam",
+      "title": "The Kickboxing Traffic Jam",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "fortress-under-siege",
+      "title": "Fortress Under Siege",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-cobra-and-the-mongoose",
+      "title": "The Cobra and the Mongoose",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-librarian-s-challenge",
+      "title": "The Librarian's Challenge",
+      "category": "Games",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-piston",
+      "title": "The Pendulum Piston",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "low-kick-limbo",
+      "title": "Low Kick Limbo",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-elevator-teep",
+      "title": "The Elevator Front Kick",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "orbit-kick-circles",
+      "title": "Orbit Kick Circles",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-wall-breaker-drive",
+      "title": "The Wall-Breaker Drive",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shadow-guard-bridge",
+      "title": "The Shadow Guard Bridge",
+      "category": "Kicks",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-orbiting-roundhouse-circuit",
+      "title": "The Orbiting Roundhouse Circuit",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-counter-switch-blueprint",
+      "title": "The Counter-Switch Blueprint",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-siege-engine-challenge",
+      "title": "The Siege Engine Challenge",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-three-level-apex",
+      "title": "The Three-Level Apex",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-statue-of-siam",
+      "title": "The Kickboxing Statue",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-paintbrush",
+      "title": "The Pendulum Paintbrush",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-statue-snatch-counter",
+      "title": "The Statue Snatch Counter",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "lian-thai-leapfrog-logic",
+      "title": "Kickboxing Leapfrog Logic",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-golden-ratio-combo",
+      "title": "The Golden Ratio Combo",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-master-s-mirror-game",
+      "title": "The Master's Mirror Game",
+      "category": "Kicks",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pressure-chamber-blitz",
+      "title": "The Pressure Chamber Blitz",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-spear-and-shield-sprint",
+      "title": "The Power Kick Sprint",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "hungry-hippo-knees",
+      "title": "Hungry Hippo Front Kicks",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "clinch-navigator-challenge",
+      "title": "Combo Navigator Challenge",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-elevator-knee-rise",
+      "title": "The Elevator Kick Rise",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-knee-zig-zag",
+      "title": "Shadow Kick Zig-Zag",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-bridge-builder",
+      "title": "The Combo Bridge Builder",
+      "category": "Kick Combinations",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-hungry-hippo-knee-walk",
+      "title": "The Hungry Hippo Front Kick",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-pivot-power-up",
+      "title": "The Pendulum Pivot Power-Up",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-rhythmic-clinch-architect",
+      "title": "The Rhythmic Combo Architect",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-long-guard-lunge",
+      "title": "The Range-Finder Roundhouse",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-island-hopper-knee-strike",
+      "title": "The Island Hopper Kick Combo",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-escalator",
+      "title": "The Kick Combo Escalator",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-kangaroo-island-jump-in",
+      "title": "The Kangaroo Island Jump-In",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pendulum-power-up",
+      "title": "The Pendulum Power-Up",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-plumb-pilot-navigation",
+      "title": "The Angle Pilot Navigation",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-siege-engine-sprint",
+      "title": "The Siege Engine Sprint",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-guard-entry",
+      "title": "The Ghost Guard Entry",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-diamond-guard-protocol",
+      "title": "The Diamond Guard Protocol",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pad-pilot-slalom",
+      "title": "The Pad-Pilot Slalom",
+      "category": "Movement",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-mirror-tag",
+      "title": "Shadow Mirror Tag",
+      "category": "Movement",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-jungle-knee-jump",
+      "title": "The Jungle Kick Jump",
+      "category": "Movement",
+      "tier": "basic"
+    },
+    {
+      "activityId": "hoop-hunter-footwork",
+      "title": "Hoop-Hunter Footwork",
+      "category": "Movement",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-compass-kick-drill",
+      "title": "The Compass Kick Drill",
+      "category": "Movement",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-compass-clinch-maze",
+      "title": "The Compass Pivot Maze",
+      "category": "Movement",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-long-guard-ladder-run",
+      "title": "The High-Guard Ladder Run",
+      "category": "Movement",
+      "tier": "premium"
+    },
+    {
+      "activityId": "rhythm-rower-roundhouses",
+      "title": "Rhythm Rower Roundhouses",
+      "category": "Movement",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-shadow-parry",
+      "title": "The Ghost Shadow-Parry",
+      "category": "Movement",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pivot-point-challenge",
+      "title": "The Pivot Point Challenge",
+      "category": "Movement",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-traffic-light-burner",
+      "title": "The Traffic Light Burner",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-builder",
+      "title": "The Statue Builder",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-secret-code-combo",
+      "title": "The Secret Code Combo",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-power-piston-press",
+      "title": "The Power Piston Press",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-pad-work-carousel",
+      "title": "The Pad Work Carousel",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-guard-dog-challenge",
+      "title": "The Guard Dog Challenge",
+      "category": "Pad Work",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-rhythm-thief",
+      "title": "The Rhythm Thief",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-swiss-watch-progression",
+      "title": "The Swiss Watch Progression",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-navigator-s-map",
+      "title": "The Navigator's Map",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-dragon-s-tail-tag",
+      "title": "The Dragon's Tail Tag",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-logic-matrix",
+      "title": "The Long-Range Transition Matrix",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-signal-system",
+      "title": "The Shadow Signal System",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-silent-assassin-stations",
+      "title": "The Silent Assassin Stations",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-swiss-army-combo-builder",
+      "title": "The Swiss Army Combo Builder",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-perimeter-patrol-relay",
+      "title": "The Perimeter Patrol Relay",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-firefly-hunter",
+      "title": "The Firefly Hunter",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-tower-of-power-progression",
+      "title": "The Tower of Power Progression",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-rhythm-master-challenge",
+      "title": "The Rhythm Master Challenge",
+      "category": "Pad Work",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shield-and-spear",
+      "title": "The Shield and Spear",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-low-kick-pendulum",
+      "title": "The Low Kick Pendulum",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-and-the-sculptor",
+      "title": "The Statue and the Sculptor",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-great-wall-reset",
+      "title": "The Great Wall Reset",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-turbo-engine-push",
+      "title": "The Turbo Engine Push",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-hook-and-roll-rhythm",
+      "title": "The Hook and Roll Rhythm",
+      "category": "Partner Drills",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-statue-and-the-sapper",
+      "title": "The Statue and the Sapper",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-counter-clockwork-combo",
+      "title": "The Counter-Clockwork Combo",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "clinch-chess-the-plumb-battle",
+      "title": "Ring Chess: The Footwork Battle",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-wall-of-power-sprint",
+      "title": "The Wall of Power Sprint",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-path-defense",
+      "title": "The Ghost Path Defense",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-rhythm-master-sequence",
+      "title": "The Rhythm Master Sequence",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-interceptor-s-chessboard",
+      "title": "The Interceptor's Chessboard",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-statue-and-the-storm",
+      "title": "The Statue and the Storm",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "monkey-in-the-middle-guard",
+      "title": "Shield and Slide Express",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-synchronized-striking-engine",
+      "title": "The Synchronized Striking Engine",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shield-wall-advance-objective",
+      "title": "The Shield Wall Advance",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-silent-sentry-clinch",
+      "title": "The Silent Sentry Guard",
+      "category": "Partner Drills",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-target-hunter",
+      "title": "The Target Hunter",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-hook-and-hustle-circuit",
+      "title": "The Hook-and-Hustle Circuit",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-punching-engine",
+      "title": "The Punching Engine",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "shadow-freeze-frame",
+      "title": "Shadow Freeze-Frame",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-body-snatcher-drill",
+      "title": "The Body-Snatcher Drill",
+      "category": "Punches",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-compass-punching-quest",
+      "title": "The Compass Punching Quest",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-hunter-counter",
+      "title": "The Shadow-Hunter Counter",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-piston-pivot-drill",
+      "title": "The Piston Pivot Drill",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "noodle-sniper-skirmish",
+      "title": "Noodle Sniper Skirmish",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-iron-wall-pressure-test",
+      "title": "The Iron-Wall Pressure Test",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-eight-limb-blitz",
+      "title": "The Rapid-Fire Blitz",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-morse-code-combo",
+      "title": "The Morse Code Combo",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-pocket-navigator",
+      "title": "The Pocket Navigator",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-triple-threat-relay",
+      "title": "The Triple-Threat Relay",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-bubble-wrap-gauntlet",
+      "title": "The Bubble-Wrap Gauntlet",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shadow-strike-synchronizer",
+      "title": "The Shadow-Strike Synchronizer",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-fortress-defense-drill",
+      "title": "The Fortress Defense Drill",
+      "category": "Punches",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-muay-thai-tightrope",
+      "title": "The Kickboxing Tightrope",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "noodle-shield-defense",
+      "title": "Noodle Shield Defense",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-traffic-light",
+      "title": "The Front Kick Traffic Light",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-roundhouse-rocketship",
+      "title": "The Roundhouse Rocketship",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-steering-wheel",
+      "title": "The Shadow Steering Drill",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-shadow-combo-builder",
+      "title": "The Shadow Combo Builder",
+      "category": "Striking Fundamentals",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-clinch-compass-flow",
+      "title": "The Footwork Compass Flow",
+      "category": "Kick Combinations",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-shield-sniper-race",
+      "title": "The Shield Sniper Race",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-counter-strike-matrix",
+      "title": "The Technical Counter Sequence",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-eight-limbs-ladder",
+      "title": "The Kickboxing Combo Ladder",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-rhythm-breaker-drill-tube",
+      "title": "The Rhythm Breaker Drill Tube",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-silent-ninja-combo-chain",
+      "title": "The Silent Ninja Combo Chain",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-guard-rail-gauntlet",
+      "title": "The Guard-Rail Gauntlet",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "tactical-tag-team-sparring",
+      "title": "Rapid Response Tag-Team Drills",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-bulldozer-advance",
+      "title": "The Bulldozer Advance",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-combo-architect",
+      "title": "The Combo Architect",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-and-counter-carousel",
+      "title": "The Combo-and-Counter Carousel",
+      "category": "Striking Fundamentals",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-guard-gatekeeper",
+      "title": "The Guard Gatekeeper",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "march-of-the-nak-muay",
+      "title": "The High-Knee Rhythm March",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "sync-strike-squads",
+      "title": "Sync-Strike Squads",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-teep-tank",
+      "title": "The Front Kick Tank",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-elbow-escape-room",
+      "title": "The Hook Escape Room",
+      "category": "Warm-Ups",
+      "tier": "basic"
+    },
+    {
+      "activityId": "the-eight-limb-scramble",
+      "title": "The Rapid-Fire Scramble",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "rhythm-of-the-ram-muay-shuffle",
+      "title": "Rhythm of the Kickboxer Shuffle",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-clinch-gatekeeper-drill",
+      "title": "The Combo Gatekeeper Drill",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-four-corner-firefight",
+      "title": "The Four-Corner Firefight",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "shield-wall-sprints",
+      "title": "Shield Wall Sprints",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-counter-shadow-box",
+      "title": "The Ghost Counter Shadow-Box",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-nak-muay-compass",
+      "title": "The Kickboxing Compass",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-engine-room-relay",
+      "title": "The Engine Room Relay",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-eight-limb-matrix",
+      "title": "The Kickboxing Matrix",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "rhythm-ruin-progressions",
+      "title": "Rhythm & Flow Progressions",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "the-ghost-of-bangkok",
+      "title": "The Ghost of the Ring",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    },
+    {
+      "activityId": "fortress-defense-drill",
+      "title": "Fortress Defense Drill",
+      "category": "Warm-Ups",
+      "tier": "premium"
+    }
+  ],
+  "activityLinks": [],
+  "folderVideos": [
+    {
+      "id": "front-kicks-1",
+      "folder": "Front Kicks",
+      "youtubeId": "LXTguEsVWvs",
+      "displayTitle": "How to Do a Front Kick | Kickboxing Lessons",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do a Front Kick | Kickboxing Lessons",
+        "channel": "HowcastSportsFitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=LXTguEsVWvs&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-2",
+      "folder": "Front Kicks",
+      "youtubeId": "yEahzq_MUZU",
+      "displayTitle": "How to Do a Kickboxing Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do a Kickboxing Front Kick",
+        "channel": "LIVESTRONG",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=yEahzq_MUZU&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-3",
+      "folder": "Front Kicks",
+      "youtubeId": "UsupeI5w1oA",
+      "displayTitle": "How to Do a Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do a Front Kick",
+        "channel": "Your House Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=UsupeI5w1oA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-4",
+      "folder": "Front Kicks",
+      "youtubeId": "C5g_63GzRTM",
+      "displayTitle": "How to improve your Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "How to improve your Front Kick",
+        "channel": "SenseiDavid",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=C5g_63GzRTM&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-5",
+      "folder": "Front Kicks",
+      "youtubeId": "Y9d01K8qIgo",
+      "displayTitle": "3 Step Front Kick Drill | Martial Arts Training",
+      "metadata": {
+        "status": "available",
+        "title": "3 Step Front Kick Drill | Martial Arts Training",
+        "channel": "Kbands Training",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Y9d01K8qIgo&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-6",
+      "folder": "Front Kicks",
+      "youtubeId": "u2BaDGZ_ICM",
+      "displayTitle": "Front Kick Drill | ART OF ONE DOJO",
+      "metadata": {
+        "status": "available",
+        "title": "Front Kick Drill | ART OF ONE DOJO",
+        "channel": "Art of One Dojo",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=u2BaDGZ_ICM&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-7",
+      "folder": "Front Kicks",
+      "youtubeId": "gYSo7GbHZKA",
+      "displayTitle": "Kickboxing for Beginners: How to Throw a Lead Leg Front Kick (Step-by-Step Tutorial)",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing for Beginners: How to Throw a Lead Leg Front Kick (Step-by-Step Tutorial)",
+        "channel": "Owen King (Fighter Training Online Academy)",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=gYSo7GbHZKA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-8",
+      "folder": "Front Kicks",
+      "youtubeId": "QmzEvx8FNLs",
+      "displayTitle": "Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Front Kick",
+        "channel": "ATA Martial Arts Ormond Beach",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=QmzEvx8FNLs&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-9",
+      "folder": "Front Kicks",
+      "youtubeId": "Yu91W40Fp8s",
+      "displayTitle": "How to Throw a Front Kick | Kickboxing For Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How to Throw a Front Kick | Kickboxing For Beginners",
+        "channel": "KICKHOUSE",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Yu91W40Fp8s&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-10",
+      "folder": "Front Kicks",
+      "youtubeId": "e64AtWekQVo",
+      "displayTitle": "Learn Martial Arts: 3 Basic Kicks for Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "Learn Martial Arts: 3 Basic Kicks for Beginners",
+        "channel": "Black Belt Samery",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=e64AtWekQVo&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [
+        "folder_topic_requires_review"
+      ],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-11",
+      "folder": "Front Kicks",
+      "youtubeId": "zxOLoeqbbPQ",
+      "displayTitle": "How to perfect your front kick✅which kick next? #shorts",
+      "metadata": {
+        "status": "available",
+        "title": "How to perfect your front kick✅which kick next? #shorts",
+        "channel": "Nat Hearn",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=zxOLoeqbbPQ&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-12",
+      "folder": "Front Kicks",
+      "youtubeId": "5xKEnQtdycI",
+      "displayTitle": "How to Do Front Kicks for Kids | Front Kick Martial Arts Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do Front Kicks for Kids | Front Kick Martial Arts Tutorial",
+        "channel": "Lyla Crane - Little Hero Project",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=5xKEnQtdycI&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-13",
+      "folder": "Front Kicks",
+      "youtubeId": "EVZVu9TFLUE",
+      "displayTitle": "How To Front Kick | Become A Ninja Kicking Course",
+      "metadata": {
+        "status": "available",
+        "title": "How To Front Kick | Become A Ninja Kicking Course",
+        "channel": "Modern Ninja",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=EVZVu9TFLUE&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-14",
+      "folder": "Front Kicks",
+      "youtubeId": "VpCMhSITncY",
+      "displayTitle": "Quick tip for your front kick✅",
+      "metadata": {
+        "status": "available",
+        "title": "Quick tip for your front kick✅",
+        "channel": "Nat Hearn",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=VpCMhSITncY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-15",
+      "folder": "Front Kicks",
+      "youtubeId": "pMuc_ZImfhQ",
+      "displayTitle": "#4 Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "#4 Front Kick",
+        "channel": "ATA Martial Arts Ormond Beach",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=pMuc_ZImfhQ&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-16",
+      "folder": "Front Kicks",
+      "youtubeId": "sxT9rnxP-_w",
+      "displayTitle": "How to Throw a Proper Front Kick | Beginner Kickboxing Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "How to Throw a Proper Front Kick | Beginner Kickboxing Tutorial",
+        "channel": "Malli's Fight School",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=sxT9rnxP-_w&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-17",
+      "folder": "Front Kicks",
+      "youtubeId": "tf9J15T5xqw",
+      "displayTitle": "Front Kick and Side Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Front Kick and Side Kick",
+        "channel": "Third Eye Martial Arts",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=tf9J15T5xqw&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-18",
+      "folder": "Front Kicks",
+      "youtubeId": "CJw8nUtaYdA",
+      "displayTitle": "How to hit the Perfect Front Kick (@naglisraivis)",
+      "metadata": {
+        "status": "available",
+        "title": "How to hit the Perfect Front Kick (@naglisraivis)",
+        "channel": "More Than Average",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=CJw8nUtaYdA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-19",
+      "folder": "Front Kicks",
+      "youtubeId": "o_B70r02rAI",
+      "displayTitle": "Kickboxing for Beginners: How to Throw a Rear Leg Front Kick (Power Kick Tutorial)",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing for Beginners: How to Throw a Rear Leg Front Kick (Power Kick Tutorial)",
+        "channel": "Owen King (Fighter Training Online Academy)",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=o_B70r02rAI&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-20",
+      "folder": "Front Kicks",
+      "youtubeId": "qW9KOubt5qk",
+      "displayTitle": "Kickboxing Basics: How to Use the Lead Leg Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Basics: How to Use the Lead Leg Front Kick",
+        "channel": "Owen King (Fighter Training Online Academy)",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qW9KOubt5qk&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-21",
+      "folder": "Front Kicks",
+      "youtubeId": "ibVVDo3gvng",
+      "displayTitle": "Front Kick Basics (Thrust and Snap)",
+      "metadata": {
+        "status": "available",
+        "title": "Front Kick Basics (Thrust and Snap)",
+        "channel": "Kovar's Satori Academy of Martial Arts - Waterman",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ibVVDo3gvng&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-22",
+      "folder": "Front Kicks",
+      "youtubeId": "WV_OH8cuJFw",
+      "displayTitle": "How To Throw A Front Kick | Striking Basics Series | Kickboxing",
+      "metadata": {
+        "status": "available",
+        "title": "How To Throw A Front Kick | Striking Basics Series | Kickboxing",
+        "channel": "Hayabusa",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=WV_OH8cuJFw&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-23",
+      "folder": "Front Kicks",
+      "youtubeId": "Hx9QE_f-skA",
+      "displayTitle": "Kickboxing Tutorial | Red Belt Front Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Tutorial | Red Belt Front Kick",
+        "channel": "Hastings Kombat Academy",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Hx9QE_f-skA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-24",
+      "folder": "Front Kicks",
+      "youtubeId": "FT-rbypOwZs",
+      "displayTitle": "Master the front kick",
+      "metadata": {
+        "status": "available",
+        "title": "Master the front kick",
+        "channel": "Raivis Naglis",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=FT-rbypOwZs&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "front-kicks-25",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "9s7Mvi0Nhwc",
+      "displayTitle": "Basic Kickboxing Combos",
+      "metadata": {
+        "status": "available",
+        "title": "Basic Kickboxing Combos",
+        "channel": "NightmareTV",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=9s7Mvi0Nhwc&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-1",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "sOPFUfXpxVI",
+      "displayTitle": "How To Do A Round Kick | Kickboxing for Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How To Do A Round Kick | Kickboxing for Beginners",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=sOPFUfXpxVI&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-2",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "ABwfSg-6sA8",
+      "displayTitle": "How to do a Roundhouse Kick",
+      "metadata": {
+        "status": "available",
+        "title": "How to do a Roundhouse Kick",
+        "channel": "Sellsword Academy",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ABwfSg-6sA8&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-3",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "C8rZzVGrfwI",
+      "displayTitle": "How to Roundhouse Kick | Martial Arts for Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How to Roundhouse Kick | Martial Arts for Beginners",
+        "channel": "Black Belt Samery",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=C8rZzVGrfwI&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-4",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "PublZT73Rlg",
+      "displayTitle": "How to Teach Kids a Round Kick | Simple Drills for Ages 4–7 years",
+      "metadata": {
+        "status": "available",
+        "title": "How to Teach Kids a Round Kick | Simple Drills for Ages 4–7 years",
+        "channel": "West Coast Martial Arts",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=PublZT73Rlg&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-5",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "sCe5hCXyEu8",
+      "displayTitle": "How To : Teaching Kids Beginner Round Kicks w/ Thunder Paper / X-Ray Film :)",
+      "metadata": {
+        "status": "available",
+        "title": "How To : Teaching Kids Beginner Round Kicks w/ Thunder Paper / X-Ray Film :)",
+        "channel": "Headkicks Martial Arts & Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=sCe5hCXyEu8&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-6",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "m9JjW0s_O0k",
+      "displayTitle": "How To Do A Roundhouse Kick l Step By Step For Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How To Do A Roundhouse Kick l Step By Step For Beginners",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=m9JjW0s_O0k&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-7",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "Og3Bqb6_GhA",
+      "displayTitle": "How To Do A Roundhouse Kick l 5 Common Mistakes To Avoid",
+      "metadata": {
+        "status": "available",
+        "title": "How To Do A Roundhouse Kick l 5 Common Mistakes To Avoid",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Og3Bqb6_GhA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-8",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "JH2Vk7UNaOY",
+      "displayTitle": "How to Do a Kickboxing Roundhouse Kick",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do a Kickboxing Roundhouse Kick",
+        "channel": "LIVESTRONG",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=JH2Vk7UNaOY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-9",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "YzpCtSJA748",
+      "displayTitle": "How to Throw a Roundhouse Kick | Kickboxing For Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How to Throw a Roundhouse Kick | Kickboxing For Beginners",
+        "channel": "KICKHOUSE",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=YzpCtSJA748&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-10",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "k2czJ6pESw0",
+      "displayTitle": "How to do a Roundhouse Kick by Steve Tansey (Technique Guide)",
+      "metadata": {
+        "status": "available",
+        "title": "How to do a Roundhouse Kick by Steve Tansey (Technique Guide)",
+        "channel": "Les Mills UK",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=k2czJ6pESw0&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-11",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "GHKJeN0mFcU",
+      "displayTitle": "Roundhouse Kick | Step By Step Tutorial #shorts",
+      "metadata": {
+        "status": "available",
+        "title": "Roundhouse Kick | Step By Step Tutorial #shorts",
+        "channel": "Trevor Hannant",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=GHKJeN0mFcU&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-12",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "n7whaeolsDQ",
+      "displayTitle": "Technique Tuesday - How To: The Roundhouse Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Technique Tuesday - How To: The Roundhouse Kick",
+        "channel": "Stephen Wonderboy Thompson",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=n7whaeolsDQ&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-13",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "R0WcFxtKFj8",
+      "displayTitle": "How to Do a Roundhouse Kick | Kickboxing Lessons",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do a Roundhouse Kick | Kickboxing Lessons",
+        "channel": "HowcastSportsFitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=R0WcFxtKFj8&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-14",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "GUhv-Bp3fFc",
+      "displayTitle": "Advanced Roundhouse Kick Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Advanced Roundhouse Kick Tutorial",
+        "channel": "FMACTV",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=GUhv-Bp3fFc&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-15",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "7dm4TgMj_Gg",
+      "displayTitle": "How To Roundhouse Kick | For Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How To Roundhouse Kick | For Beginners",
+        "channel": "Gabriel Varga",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=7dm4TgMj_Gg&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-16",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "g35dLK3EdEE",
+      "displayTitle": "Round Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Round Kick",
+        "channel": "ATA Martial Arts Ormond Beach",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=g35dLK3EdEE&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-17",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "zxVCvRH3tqE",
+      "displayTitle": "PROPER Hand Positioning for A Roundhouse Kick | For Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "PROPER Hand Positioning for A Roundhouse Kick | For Beginners",
+        "channel": "Gabriel Varga",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=zxVCvRH3tqE&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-18",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "pKr8LS6XwhM",
+      "displayTitle": "KICKBOXING FUNDAMENTALS | How to perform a Switch Round Kick",
+      "metadata": {
+        "status": "available",
+        "title": "KICKBOXING FUNDAMENTALS | How to perform a Switch Round Kick",
+        "channel": "iLoveKickboxing",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=pKr8LS6XwhM&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-19",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "Cf-0PAxl5OM",
+      "displayTitle": "Learn how to do a ROUNDHOUSE KICK like the NINJA KIDZ!",
+      "metadata": {
+        "status": "available",
+        "title": "Learn how to do a ROUNDHOUSE KICK like the NINJA KIDZ!",
+        "channel": "Ninja Kidz Club",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Cf-0PAxl5OM&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-20",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "RbR2GrfJB5E",
+      "displayTitle": "ROUND HOUSE KICK DRILLS FOR KIDS #martialarts #fight",
+      "metadata": {
+        "status": "available",
+        "title": "ROUND HOUSE KICK DRILLS FOR KIDS #martialarts #fight",
+        "channel": "Mayo martial arts",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=RbR2GrfJB5E&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-21",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "x6xLcxd-SiU",
+      "displayTitle": "How to Do a Roundhouse Kick",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do a Roundhouse Kick",
+        "channel": "Your House Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=x6xLcxd-SiU&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-22",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "1_wdA9IsijM",
+      "displayTitle": "5 TIPS FOR THE ROUNDHOUSE KICK | For Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "5 TIPS FOR THE ROUNDHOUSE KICK | For Beginners",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=1_wdA9IsijM&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-23",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "F18NzhBCEWU",
+      "displayTitle": "Basic Roundhouse Kick Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Basic Roundhouse Kick Tutorial",
+        "channel": "Ji Martial Arts",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=F18NzhBCEWU&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-24",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "vqVeYX1fPrY",
+      "displayTitle": "Roundhouse kick tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Roundhouse kick tutorial",
+        "channel": "Modern Ninja",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=vqVeYX1fPrY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "roundhouse-kicks-25",
+      "folder": "Roundhouse Kicks",
+      "youtubeId": "W1uZhq8O_R4",
+      "displayTitle": "How To: Lead Leg Round Kick | Stephen Wonderboy Thompson",
+      "metadata": {
+        "status": "available",
+        "title": "How To: Lead Leg Round Kick | Stephen Wonderboy Thompson",
+        "channel": "Stephen Wonderboy Thompson",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=W1uZhq8O_R4&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-1",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "2SVkH1aKo1M",
+      "displayTitle": "Kickboxing Combos for Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Combos for Beginners",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=2SVkH1aKo1M&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-2",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "C2x7RTrLYmY",
+      "displayTitle": "2 Ways to do the Jab Cross Roundhouse Kick!",
+      "metadata": {
+        "status": "available",
+        "title": "2 Ways to do the Jab Cross Roundhouse Kick!",
+        "channel": "Zen-Dragon (Michael)",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=C2x7RTrLYmY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-3",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "8zK-BQpW3Zg",
+      "displayTitle": "Kids Kickboxing CORE Curriculum 1",
+      "metadata": {
+        "status": "available",
+        "title": "Kids Kickboxing CORE Curriculum 1",
+        "channel": "Headkicks Martial Arts & Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=8zK-BQpW3Zg&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-4",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "qYpSYvZYQ2k",
+      "displayTitle": "12 Basic Kickboxing Combinations | FightCamp | COACHES CORNER",
+      "metadata": {
+        "status": "available",
+        "title": "12 Basic Kickboxing Combinations | FightCamp | COACHES CORNER",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qYpSYvZYQ2k&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-5",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "Rxh6bab5y3U",
+      "displayTitle": "5 Most Important Kick/Punch Combos For Kickboxing",
+      "metadata": {
+        "status": "available",
+        "title": "5 Most Important Kick/Punch Combos For Kickboxing",
+        "channel": "Gabriel Varga",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Rxh6bab5y3U&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-6",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "hHy_dkVmh_g",
+      "displayTitle": "Kids Kickboxing Lesson 1 : Combinations #1 - #4",
+      "metadata": {
+        "status": "available",
+        "title": "Kids Kickboxing Lesson 1 : Combinations #1 - #4",
+        "channel": "Headkicks Martial Arts & Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=hHy_dkVmh_g&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-7",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "irE87bHhAe0",
+      "displayTitle": "3 KICKBOXING COMBOS TO PRACTICE | For Beginners and Advanced",
+      "metadata": {
+        "status": "available",
+        "title": "3 KICKBOXING COMBOS TO PRACTICE | For Beginners and Advanced",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=irE87bHhAe0&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-8",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "PXec8kTKTcw",
+      "displayTitle": "Esther (4) Kickboxing Combos #1-#9",
+      "metadata": {
+        "status": "available",
+        "title": "Esther (4) Kickboxing Combos #1-#9",
+        "channel": "Headkicks Martial Arts & Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=PXec8kTKTcw&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-9",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "-cMC1biPf5Q",
+      "displayTitle": "Kickboxing Combinations Tutorial- 3 Effective Combos",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Combinations Tutorial- 3 Effective Combos",
+        "channel": "NY Martial Arts Academy",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=-cMC1biPf5Q&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-10",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "E-88x-eiwg4",
+      "displayTitle": "10 Kickboxing Combos To Practice",
+      "metadata": {
+        "status": "available",
+        "title": "10 Kickboxing Combos To Practice",
+        "channel": "Gabriel Varga",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=E-88x-eiwg4&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-11",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "DYBExzyv4-M",
+      "displayTitle": "10 Killer Kickboxing Combos for Beginners to Advanced",
+      "metadata": {
+        "status": "available",
+        "title": "10 Killer Kickboxing Combos for Beginners to Advanced",
+        "channel": "First Strike Athletics",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DYBExzyv4-M&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-12",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "LCIIK1-jXkU",
+      "displayTitle": "Basic Progressive Kickboxing Combo",
+      "metadata": {
+        "status": "available",
+        "title": "Basic Progressive Kickboxing Combo",
+        "channel": "Sakan Lam",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=LCIIK1-jXkU&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-13",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "sRuzFXj4LTA",
+      "displayTitle": "3 Advanced Combinations | Kickboxing Training Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "3 Advanced Combinations | Kickboxing Training Tutorial",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=sRuzFXj4LTA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-14",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "9uyxeZry1Vc",
+      "displayTitle": "KICKBOXING COMBINATIONS 🦿 Punches & Kicks Tutorial for Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "KICKBOXING COMBINATIONS 🦿 Punches & Kicks Tutorial for Beginners",
+        "channel": "OneHowto",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=9uyxeZry1Vc&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-15",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "4FOUZAU4GpI",
+      "displayTitle": "Japanese Kickboxing Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Japanese Kickboxing Tutorial  ",
+        "channel": "Stefan Keeney (Martial Arts) ",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=4FOUZAU4GpI&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [
+        "display_title_differs_from_source"
+      ],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-16",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "K2kt96DfhYw",
+      "displayTitle": "PUNCH Combo to High KICK Tutorial 🔥 Beginner Martial Arts & Kickboxing Training",
+      "metadata": {
+        "status": "available",
+        "title": "PUNCH Combo to High KICK Tutorial 🔥 Beginner Martial Arts & Kickboxing Training",
+        "channel": "OneHowto",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=K2kt96DfhYw&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-17",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "JHoNrnJepns",
+      "displayTitle": "💪👊Kickboxing Combos on the Bag Beginners to Advanced",
+      "metadata": {
+        "status": "available",
+        "title": "💪👊Kickboxing Combos on the Bag Beginners to Advanced",
+        "channel": "Martial Lee - Vegan Roundhouse Kicks",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=JHoNrnJepns&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-18",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "ICBBOzTWnzY",
+      "displayTitle": "Sticking with the Basics. Coach Lance Gorman teaches a Basic Kickboxing Combo 1,2,3 Right Kick",
+      "metadata": {
+        "status": "available",
+        "title": "Sticking with the Basics. Coach Lance Gorman teaches a Basic Kickboxing Combo 1,2,3 Right Kick",
+        "channel": "Ultimate Combat Training Center",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ICBBOzTWnzY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-19",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "15xMtzjglB8",
+      "displayTitle": "USKA Kickboxing Combination Of The Week #3",
+      "metadata": {
+        "status": "available",
+        "title": "USKA Kickboxing Combination Of The Week #3",
+        "channel": "USKA Fight Factory",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=15xMtzjglB8&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-20",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "4Ijqq1KI9f4",
+      "displayTitle": "3 beginner kickboxing combos",
+      "metadata": {
+        "status": "available",
+        "title": "3 beginner kickboxing combos",
+        "channel": "Ji Martial Arts",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=4Ijqq1KI9f4&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-21",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "dP0jMIrVO84",
+      "displayTitle": "Japanese Kickboxing Combinations: Detailed Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Japanese Kickboxing Combinations: Detailed Tutorial ",
+        "channel": "Stefan Keeney (Martial Arts) ",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=dP0jMIrVO84&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [
+        "display_title_differs_from_source"
+      ],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-22",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "vhJxr6yQLfE",
+      "displayTitle": "Kickboxing for Kids | How to Teach Kickboxing to Children (Beginner’s Guide)",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing for Kids | How to Teach Kickboxing to Children (Beginner’s Guide)",
+        "channel": "Malli's Fight School",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=vhJxr6yQLfE&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-23",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "TgVibrBuVDI",
+      "displayTitle": "Cool 4 Count Kickboxing Drills for Any Beginner",
+      "metadata": {
+        "status": "available",
+        "title": "Cool 4 Count Kickboxing Drills for Any Beginner",
+        "channel": "Martial Arts Unlimited",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=TgVibrBuVDI&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-24",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "PDnUv8gOxvk",
+      "displayTitle": "BEGINNER KICKBOXING COMBOS",
+      "metadata": {
+        "status": "available",
+        "title": "BEGINNER KICKBOXING COMBOS",
+        "channel": "Joshua Iyalla",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=PDnUv8gOxvk&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "punch-kick-combos-25",
+      "folder": "Punch-Kick Combos",
+      "youtubeId": "TM7cU9y84VY",
+      "displayTitle": "Japanese Kickboxing Combinations Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Japanese Kickboxing Combinations Tutorial ",
+        "channel": "Stefan Keeney (Martial Arts) ",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=TM7cU9y84VY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [
+        "display_title_differs_from_source"
+      ],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-1",
+      "folder": "Pad Work",
+      "youtubeId": "hnS99MDEqV4",
+      "displayTitle": "Kickboxing Pad Work Drill Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Pad Work Drill Tutorial",
+        "channel": "Stuart Tomlinson",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=hnS99MDEqV4&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-2",
+      "folder": "Pad Work",
+      "youtubeId": "_pmXqD2wuc4",
+      "displayTitle": "Kickboxing Progressive Pad Work Drills for Speed Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Progressive Pad Work Drills for Speed Tutorial",
+        "channel": "Stuart Tomlinson",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=_pmXqD2wuc4&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-3",
+      "folder": "Pad Work",
+      "youtubeId": "F0p80B6qLY0",
+      "displayTitle": "4 Kids Beginner Kickboxing Combos on Century Clapper Pads",
+      "metadata": {
+        "status": "available",
+        "title": "4 Kids Beginner Kickboxing Combos on Century Clapper Pads",
+        "channel": "Headkicks Martial Arts & Fitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=F0p80B6qLY0&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-4",
+      "folder": "Pad Work",
+      "youtubeId": "QVSG1eQh_Zk",
+      "displayTitle": "Boxing Pad Work Skills & Drills Childrens Focus Mitt Routine",
+      "metadata": {
+        "status": "available",
+        "title": "Boxing Pad Work Skills & Drills Childrens Focus Mitt Routine",
+        "channel": "Alpha Boxing Coach Academy",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=QVSG1eQh_Zk&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-5",
+      "folder": "Pad Work",
+      "youtubeId": "AHALClm2RAQ",
+      "displayTitle": "Kickboxing class for kids! (Combos and drills)",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing class for kids! (Combos and drills)",
+        "channel": "Thomas Diagne",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=AHALClm2RAQ&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-6",
+      "folder": "Pad Work",
+      "youtubeId": "ePEjRgR_n-o",
+      "displayTitle": "Four Fun Kickboxing Drills Everyone Can Use",
+      "metadata": {
+        "status": "available",
+        "title": "Four Fun Kickboxing Drills Everyone Can Use",
+        "channel": "Martial Arts Unlimited",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ePEjRgR_n-o&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-7",
+      "folder": "Pad Work",
+      "youtubeId": "69r3NrkouyY",
+      "displayTitle": "Beginner Pad Work Tutorial - Kickboxing Pad Holding, Common Mistakes, Correct Technique and Workout",
+      "metadata": {
+        "status": "available",
+        "title": "Beginner Pad Work Tutorial - Kickboxing Pad Holding, Common Mistakes, Correct Technique and Workout",
+        "channel": "Martial Lee - Vegan Roundhouse Kicks",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=69r3NrkouyY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-8",
+      "folder": "Pad Work",
+      "youtubeId": "KfXXNhhbdzg",
+      "displayTitle": "Beginner Boxing Pad Drills | Also for Shadow Boxing or on the Heavy Bag",
+      "metadata": {
+        "status": "available",
+        "title": "Beginner Boxing Pad Drills | Also for Shadow Boxing or on the Heavy Bag",
+        "channel": "Precision Striking",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=KfXXNhhbdzg&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-9",
+      "folder": "Pad Work",
+      "youtubeId": "uheeNG2tO94",
+      "displayTitle": "Kickboxing Tutorial | Pad Holding Intro",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing Tutorial | Pad Holding Intro",
+        "channel": "Hastings Kombat Academy",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=uheeNG2tO94&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-10",
+      "folder": "Pad Work",
+      "youtubeId": "AY2vhJcDLl4",
+      "displayTitle": "How to Hold Pads PROPERLY: Coaching Tutorial",
+      "metadata": {
+        "status": "available",
+        "title": "How to Hold Pads PROPERLY: Coaching Tutorial",
+        "channel": "Oliver Betts Boxing ",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=AY2vhJcDLl4&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-11",
+      "folder": "Pad Work",
+      "youtubeId": "odufJDc9PdQ",
+      "displayTitle": "Kickboxing 101: Pad Rounds",
+      "metadata": {
+        "status": "available",
+        "title": "Kickboxing 101: Pad Rounds",
+        "channel": "ColoradoVictoryMMA",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=odufJDc9PdQ&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-12",
+      "folder": "Pad Work",
+      "youtubeId": "sosj4UnSeFU",
+      "displayTitle": "How to Hold Mitts for Boxing | Ultimate Mitt Work Training Guide for Beginners",
+      "metadata": {
+        "status": "available",
+        "title": "How to Hold Mitts for Boxing | Ultimate Mitt Work Training Guide for Beginners",
+        "channel": "Tony Jeffries",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=sosj4UnSeFU&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-13",
+      "folder": "Pad Work",
+      "youtubeId": "ua1kACKoAyk",
+      "displayTitle": "I'M THE ONLY PERSON IN THE WORLD TO HOLD PADS FOR KICKS THIS WAY | BAZOOKATRAINING.COM",
+      "metadata": {
+        "status": "available",
+        "title": "I'M THE ONLY PERSON IN THE WORLD TO HOLD PADS FOR KICKS THIS WAY | BAZOOKATRAINING.COM",
+        "channel": "Bazooka Joe Valtellini",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ua1kACKoAyk&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-14",
+      "folder": "Pad Work",
+      "youtubeId": "QheTyaFkpsk",
+      "displayTitle": "How To HIT The PADS  (For a Beginner)",
+      "metadata": {
+        "status": "available",
+        "title": "How To HIT The PADS  (For a Beginner)",
+        "channel": "Boxing On The Edge - TUTORIALS ",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=QheTyaFkpsk&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-15",
+      "folder": "Pad Work",
+      "youtubeId": "iEFljrFIFtk",
+      "displayTitle": "BEGINNERS TUTORIAL ON HOW TO HOLD KICKING PADDLES | MATT PASQUINILLI",
+      "metadata": {
+        "status": "available",
+        "title": "BEGINNERS TUTORIAL ON HOW TO HOLD KICKING PADDLES | MATT PASQUINILLI",
+        "channel": "Matt Pasquinilli",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=iEFljrFIFtk&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-16",
+      "folder": "Pad Work",
+      "youtubeId": "A-PVMd1af8I",
+      "displayTitle": "Use these Techniques to Improve your Kick Shield Holding! Punch Equipment®",
+      "metadata": {
+        "status": "available",
+        "title": "Use these Techniques to Improve your Kick Shield Holding! Punch Equipment®",
+        "channel": "Punch Equipment",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=A-PVMd1af8I&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-17",
+      "folder": "Pad Work",
+      "youtubeId": "T4rYraeFuSY",
+      "displayTitle": "Kids Boxing Training -  How to Hold Boxing Focus Mitts",
+      "metadata": {
+        "status": "available",
+        "title": "Kids Boxing Training -  How to Hold Boxing Focus Mitts",
+        "channel": "boxout",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=T4rYraeFuSY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-18",
+      "folder": "Pad Work",
+      "youtubeId": "WMGrnFIUZMQ",
+      "displayTitle": "3 Kicking Drills for Kids to Practice Martial Arts At Home",
+      "metadata": {
+        "status": "available",
+        "title": "3 Kicking Drills for Kids to Practice Martial Arts At Home",
+        "channel": "Black Belt Samery",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=WMGrnFIUZMQ&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-19",
+      "folder": "Pad Work",
+      "youtubeId": "d1-GdP8LCvY",
+      "displayTitle": "Holding the Kick Shield for Basic Combos",
+      "metadata": {
+        "status": "available",
+        "title": "Holding the Kick Shield for Basic Combos",
+        "channel": "NightmareTV",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=d1-GdP8LCvY&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-20",
+      "folder": "Pad Work",
+      "youtubeId": "kxc0ZqCnqCA",
+      "displayTitle": "Kid’s Kickboxing: Dynamic Pad Drills in Action! #sports #training #kickboxing #coach #action #texas",
+      "metadata": {
+        "status": "available",
+        "title": "Kid’s Kickboxing: Dynamic Pad Drills in Action! #sports #training #kickboxing #coach #action #texas",
+        "channel": "Sugar Land Sports Center",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=kxc0ZqCnqCA&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-21",
+      "folder": "Pad Work",
+      "youtubeId": "SQVbm5VX-Zo",
+      "displayTitle": "How To Hold Pads For Kickboxing | Partner Training",
+      "metadata": {
+        "status": "available",
+        "title": "How To Hold Pads For Kickboxing | Partner Training",
+        "channel": "FightCamp",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=SQVbm5VX-Zo&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-22",
+      "folder": "Pad Work",
+      "youtubeId": "m_GfzUVcaRE",
+      "displayTitle": "Beginner Pad Workout - Kickboxing Edition",
+      "metadata": {
+        "status": "available",
+        "title": "Beginner Pad Workout - Kickboxing Edition",
+        "channel": "Kickboxing Online Training",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=m_GfzUVcaRE&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-23",
+      "folder": "Pad Work",
+      "youtubeId": "ko05snQ31ys",
+      "displayTitle": "How to hold focus mitts for your child: the basics",
+      "metadata": {
+        "status": "available",
+        "title": "How to hold focus mitts for your child: the basics",
+        "channel": "WinspersKickboxing",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ko05snQ31ys&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-24",
+      "folder": "Pad Work",
+      "youtubeId": "grPHBrG-wog",
+      "displayTitle": "How to Do Partner Pad Training | Kickboxing Lessons",
+      "metadata": {
+        "status": "available",
+        "title": "How to Do Partner Pad Training | Kickboxing Lessons",
+        "channel": "HowcastSportsFitness",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=grPHBrG-wog&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    },
+    {
+      "id": "pad-work-25",
+      "folder": "Pad Work",
+      "youtubeId": "y3fIrE2Qkgg",
+      "displayTitle": "Mixed Ability Kickboxing Pad Drill 2 | Owen & Chloe Pad Work for All Levels",
+      "metadata": {
+        "status": "available",
+        "title": "Mixed Ability Kickboxing Pad Drill 2 | Owen & Chloe Pad Work for All Levels",
+        "channel": "Owen King (Fighter Training Online Academy)",
+        "sourceUrl": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=y3fIrE2Qkgg&format=json",
+        "playerMetadata": "unverified",
+        "errorType": "HTTPError"
+      },
+      "issues": [],
+      "durationSeconds": null,
+      "spokenEnglish": "unverified",
+      "childSafety": "unverified"
+    }
+  ],
+  "limitations": [
+    "oEmbed checks public metadata only, not duration, spoken language, embed permissions or child safety.",
+    "Folder category links are navigation, not claims of an exact activity demonstration.",
+    "Missing exact demonstrations remain hidden; no generic fallback or invented mapping is added."
+  ]
+}
