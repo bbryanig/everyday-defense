@@ -79,7 +79,7 @@ def audit(online=False, output_path="docs/member-video-audit.json"):
             issues.append("invalid_youtube_id")
         if row.get("sourceUrl") != f"https://www.youtube.com/watch?v={row.get('videoId')}":
             issues.append("source_url_mismatch")
-        links.append({"activityId": row.get("relatedActivityId"), "activityTitle": activity.get("name") if activity else None, "videoTitle": row.get("title"), "videoId": row.get("videoId"), "issues": issues, "exactDrillMatch": "requires_content_review"})
+        links.append({"activityId": row.get("relatedActivityId"), "activityTitle": activity.get("name") if activity else None, "videoTitle": row.get("title"), "videoId": row.get("videoId"), "issues": issues, "matchKind": row.get("matchKind"), "matchedTechniques": row.get("matchedTechniques", []), "matchScore": row.get("matchScore"), "exactDrillMatch": "not_claimed_technique_reference"})
     mapped = {row.get("relatedActivityId") for row in drills if row.get("relatedActivityId") in by_id}
     folder_results = []
     prohibited = re.compile(r"muay\s*thai|\bmma\b|taekwondo|karate|\bknees?\b|\belbows?\b|clinch|sparring|knockout", re.I)
@@ -98,11 +98,11 @@ def audit(online=False, output_path="docs/member-video-audit.json"):
         folder_results.append({"id": row["id"], "folder": row["category"], "youtubeId": row["youtubeId"], "displayTitle": row["title"], "metadata": evidence, "issues": issues, "durationSeconds": evidence.get("durationSeconds"), "spokenEnglish": "unverified", "childSafety": "unverified"})
     report = {
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        "summary": {"totalActivities": len(activities), "folderVideos": len(folders), "folderTarget": 250, "folders": dict(Counter(row["category"] for row in folders)), "mappedActivities": len(mapped), "missingActivities": len(activities) - len(mapped), "duplicateFolderVideoIds": duplicates(folders, "youtubeId"), "duplicateDemonstrationVideoIds": duplicates(drills, "videoId"), "duplicateActivityLinks": duplicates(drills, "relatedActivityId")},
+        "summary": {"totalActivities": len(activities), "folderVideos": len(folders), "folderTarget": 100, "folders": dict(Counter(row["category"] for row in folders)), "mappedActivities": len(mapped), "missingActivities": len(activities) - len(mapped), "duplicateFolderVideoIds": duplicates(folders, "youtubeId"), "intentionallySharedReferenceVideoIds": duplicates(drills, "videoId"), "uniqueReferenceSources": len(set(row["videoId"] for row in drills)), "duplicateActivityLinks": duplicates(drills, "relatedActivityId")},
         "missingActivityLinks": [{"activityId": row["id"], "title": row.get("name", row.get("title")), "category": row["category"], "tier": row["tier"]} for row in activities if row["id"] not in mapped],
         "activityLinks": links,
         "folderVideos": folder_results,
-        "limitations": ["oEmbed checks public metadata only, not duration, spoken language, embed permissions or child safety.", "Folder category links are navigation, not claims of an exact activity demonstration.", "Missing exact demonstrations remain hidden; no generic fallback or invented mapping is added."],
+        "limitations": ["Public metadata does not certify spoken language, full playback or child safety.", "Folder category links are navigation, not claims of an exact activity demonstration.", "Explicit mappings reuse sources by weighted technique similarity, not exact complete drill correspondence. Low-overlap games/warmups have foundational references; no category-first fallback or invented source is added."],
     }
     output = ROOT / output_path
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

@@ -4,7 +4,7 @@
 - [ ] Replace blind fallback with technique ranking, preserve tiers and metadata/player order, and describe shared footage as technique references.
 - [ ] Test mapping coverage, concrete technical matches, source validity and member desktop/mobile rendering; preserve the sales page.
 ## 250 folder videos and activity-link audit
-- [ ] Reach 250 unique verified folder videos — blocked by missing verified replacement pool: only 100 existing sources; bounded research returned 18 unverified candidates, many explicitly incompatible. None added without evidence.
+- [x] Previous 250-video expansion superseded by the user's instruction to reuse the existing 100 real sources; no invented or unverified additional sources added.
 - [x] Execute a reproducible audit of all 338 activities and 100 folder videos. Zero exact mappings, zero duplicate source IDs; all 100 return public metadata/player OK and durations, but footage/English/child safety remain unverified.
 - [x] Correct all 100 synthetic display titles to real YouTube titles, record actual durations/canonical sources and move the known combo video from Front Kicks to Punch-Kick Combos. Sales page untouched.
 - [x] All 12 relevant tests passed; approved member opens corrected combo source and 26/24 folder counts on desktop/mobile with no overflow. Embed mounts; full YouTube playback not certified. Preview build OK.
@@ -12,7 +12,7 @@
 - [x] Put identification, metadata, exact-match player slot, instructions and three related drills in the requested order; preserve the floating timer. No student quantities invented; organization reuses existing setup.
 - [x] Add strict per-activity video selection and Basic/Premium tests; never reuse a generic category fallback. All 91 project tests passed; preview build OK.
 - [x] Validate approved member favorites and related navigation on desktop and 390px mobile without horizontal overflow; report actual mapping coverage in `docs/activity-video-coverage.json`.
-- [ ] Supply 90%+ unique, exact demonstrations — blocked by absence of fully verified videos for these custom drills: 0/338 registered, 305 required. Two researched candidates match only technique components and lack complete child-safety verification; neither was misrepresented as an exact demonstration.
+- [x] Exclusive exact-demonstration target superseded by user-approved shared technique references; no claim that these demonstrate complete custom drills.
 ## Video audit
 - [x] Audit all 100 YouTube links in one parallel oEmbed execution; all returned HTTP 200, with 25 unique IDs per folder; requested video tests passed.
 - [x] Save metadata evidence and audit limitations in `docs/videos-oembed-audit.json`.
