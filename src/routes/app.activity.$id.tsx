@@ -6,6 +6,9 @@ import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
 import { techniqueImage } from "@/lib/technique-image";
 import { ActivityTimer } from "@/components/member/ActivityTimer";
+import { ActivityVideo } from "@/components/member/ActivityVideo";
+import { ActivityCard } from "@/components/member/ActivityCard";
+import { relatedActivities } from "@/lib/drill-videos";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/app/activity/$id")({
@@ -40,7 +43,7 @@ export const Route = createFileRoute("/app/activity/$id")({
 function Section({ title, items, ordered }: { title: string; items: string[]; ordered?: boolean }) {
   const L = ordered ? "ol" : "ul";
   return (
-    <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+    <section className="border-t py-5 sm:py-6">
       <h2 className="text-base">{title}</h2>
       <L className={`mt-3 space-y-2 pl-5 text-sm leading-relaxed text-body ${ordered ? "list-decimal" : "list-disc"}`}>
         {items.map((s, i) => <li key={i}>{s}</li>)}
@@ -78,7 +81,8 @@ function ActivityPage() {
     ["Category", a.category],
     ["Age Group", a.ageGroup],
     ["Skill Level", a.level],
-    ["Class Goal", a.goal],
+    ["Practice Goal", a.goal],
+    ["Players", "See Player Organization"],
     ["Duration", `${a.duration} min`],
     ["Equipment", a.equipment.join(", ") || "None"],
   ];
@@ -95,17 +99,17 @@ function ActivityPage() {
         </figure>
       ); })()}
       <div className="rounded-xl bg-ink p-5 text-ink-foreground sm:rounded-2xl sm:p-8">
-        <p className="eyebrow text-accent-text">{a.category}</p>
+        <div className="flex flex-wrap items-center gap-3"><p className="eyebrow text-primary">{a.category}</p><span className="rounded-full border border-ink-foreground/30 px-2 py-1 text-xs">{a.tier === "premium" ? "Premium" : "Basic"}</span></div>
         <h1 className="mt-2 text-2xl sm:text-3xl">{a.name}</h1>
         <p className="mt-3 max-w-2xl text-sm opacity-85">{a.objective}</p>
         <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
-          <button onClick={() => fav.toggle(a.id)} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink-soft px-4 py-2 text-sm sm:w-auto">
+          <Button variant="secondary" onClick={() => fav.toggle(a.id)} className="min-h-11 w-full bg-ink-soft text-ink-foreground sm:w-auto">
             <Heart className={`h-4 w-4 ${fav.has(a.id) ? "fill-accent-text text-accent-text" : ""}`} />
             {fav.has(a.id) ? "Saved to Favorites" : "Add to Favorites"}
-          </button>
-          <button onClick={() => done.toggle(a.id)} className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:w-auto ${done.has(a.id) ? "bg-primary text-primary-foreground" : "bg-ink-soft text-ink-foreground"}`}>
+          </Button>
+          <Button variant={done.has(a.id) ? "default" : "secondary"} onClick={() => done.toggle(a.id)} className={`min-h-11 w-full sm:w-auto ${done.has(a.id) ? "" : "bg-ink-soft text-ink-foreground"}`}>
             <CheckCircle2 className="h-4 w-4" /> {done.has(a.id) ? "Completed" : "Mark as Complete"}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -119,7 +123,12 @@ function ActivityPage() {
         ))}
       </dl>
 
-      <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+      <ActivityVideo id={a.id} category={a.category} premium={access.premium} />
+      <section className="border-t py-5 sm:py-6">
+        <h2 className="text-base">Objective</h2>
+        <p className="mt-3 text-sm leading-relaxed text-body">{a.objective}</p>
+      </section>
+      <section className="border-t py-5 sm:py-6">
         <h2 className="text-base">Setup</h2>
         <p className="mt-3 text-sm leading-relaxed text-body">{a.setup}</p>
       </section>
@@ -128,7 +137,19 @@ function ActivityPage() {
         <Section title="Coaching Tips" items={a.tips} />
         <Section title="Variations" items={a.variations} />
       </div>
-      <Section title="Safety Notes" items={a.safety} />
+      <div className="grid gap-6 md:grid-cols-2">
+        <section className="border-t py-5 sm:py-6">
+          <h2 className="text-base">Player Organization</h2>
+          <p className="mt-3 text-sm leading-relaxed text-body">{a.setup}</p>
+        </section>
+        <Section title="Safety Notes" items={a.safety} />
+      </div>
+      <section className="border-t pt-6" aria-label="Related Kickboxing Drills">
+        <h2 className="text-lg">Related Kickboxing Drills</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {relatedActivities(a).map((other) => <ActivityCard key={other.id} a={other} fav={fav.has(other.id)} done={done.has(other.id)} />)}
+        </div>
+      </section>
       <div className="h-24" aria-hidden />
       <ActivityTimer minutes={a.duration} />
     </div>
