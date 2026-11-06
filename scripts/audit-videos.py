@@ -31,6 +31,27 @@ def metadata(video_id):
     except Exception as error:
         return video_id, {"status": "unverified", "errorType": type(error).__name__}
 
+def player_details(video_id):
+    try:
+        with urllib.request.urlopen(f"https://www.youtube.com/watch?v={video_id}", timeout=20) as response:
+            html = response.read().decode("utf-8")
+        match = re.search(r"(?:var\s+)?ytInitialPlayerResponse\s*=\s*", html)
+        if not match:
+            return video_id, {"playerMetadata": "unverified"}
+        player, _ = json.JSONDecoder().raw_decode(html[match.end():])
+        details = player.get("videoDetails", {})
+        tracks = player.get("captions", {}).get("playerCaptionsTracklistRenderer", {}).get("captionTracks", [])
+        return video_id, {
+            "durationSeconds": int(details["lengthSeconds"]) if details.get("lengthSeconds") else None,
+            "description": details.get("shortDescription", ""),
+            "captionLanguages": [track.get("languageCode") for track in tracks],
+            "playabilityStatus": player.get("playabilityStatus", {}).get("status", "unverified"),
+            "spokenEnglish": "unverified",
+            "childSafety": "unverified",
+        }
+    except Exception as error:
+        return video_id, {"playerMetadata": "unverified", "errorType": type(error).__name__}
+
 def audit(online=False):
     activities = load("src/data/activities.json")
     folders = load("src/data/videos.json")
@@ -41,6 +62,8 @@ def audit(online=False):
         ids = set(row["youtubeId"] for row in folders) | set(row["videoId"] for row in drills)
         with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
             sources = dict(pool.map(metadata, sorted(ids)))
+            for video_id, details in pool.map(player_details, sorted(ids)):
+                sources[video_id].update(details)
     links = []
     for row in drills:
         activity = by_id.get(row.get("relatedActivityId"))
@@ -70,7 +93,9 @@ def audit(online=False):
             issues.append("display_title_differs_from_source")
         if evidence.get("status") == "unavailable":
             issues.append("unavailable")
-        folder_results.append({"id": row["id"], "folder": row["category"], "youtubeId": row["youtubeId"], "displayTitle": row["title"], "metadata": evidence, "issues": issues, "duration": "unverified", "spokenEnglish": "unverified", "childSafety": "unverified"})
+        if title and row["category"] == "Front Kicks" and not re.search(r"front|push|teep", title, re.I):
+            issues.append("folder_topic_requires_review")
+        folder_results.append({"id": row["id"], "folder": row["category"], "youtubeId": row["youtubeId"], "displayTitle": row["title"], "metadata": evidence, "issues": issues, "durationSeconds": evidence.get("durationSeconds"), "spokenEnglish": "unverified", "childSafety": "unverified"})
     report = {
         "generatedAt": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "summary": {"totalActivities": len(activities), "folderVideos": len(folders), "folderTarget": 250, "folders": dict(Counter(row["category"] for row in folders)), "mappedActivities": len(mapped), "missingActivities": len(activities) - len(mapped), "duplicateFolderVideoIds": duplicates(folders, "youtubeId"), "duplicateDemonstrationVideoIds": duplicates(drills, "videoId"), "duplicateActivityLinks": duplicates(drills, "relatedActivityId")},
