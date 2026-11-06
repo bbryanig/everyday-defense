@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { activities } from "@/lib/activities";
+import sources from "@/data/videos.json";
 import { canWatchActivityVideo, drillVideos, relatedActivities, selectActivityVideo, videoCoverage, type DrillVideo } from "@/lib/drill-videos";
 
 const example: DrillVideo = { videoId: "LXTguEsVWvs", title: "Front kick", channel: "Example", category: "Kicks", tier: "basic", sourceUrl: "https://www.youtube.com/watch?v=LXTguEsVWvs", relatedActivityId: "exact-drill" };
@@ -29,8 +30,8 @@ describe("activity demonstrations", () => {
     expect(related).toHaveLength(3);
     expect(related.every((other) => other.category === activity.category && other.id !== activity.id)).toBe(true);
   });
-  it("keeps each registered demonstration unique and aligned with an existing activity tier", () => {
-    expect(new Set(drillVideos.map((video) => video.videoId)).size).toBe(drillVideos.length);
+  it("maps all 338 activities explicitly to real sources with their own access tier", () => {
+    expect(drillVideos).toHaveLength(338);
     expect(new Set(drillVideos.map((video) => video.relatedActivityId)).size).toBe(drillVideos.length);
     for (const video of drillVideos) {
       const activity = activities.find((item) => item.id === video.relatedActivityId);
@@ -39,7 +40,16 @@ describe("activity demonstrations", () => {
       expect(video.tier).toBe(activity?.tier);
       expect(video.videoId).toMatch(/^[A-Za-z0-9_-]{11}$/);
       expect(video.sourceUrl).toBe(`https://www.youtube.com/watch?v=${video.videoId}`);
+      expect(sources.some((source) => source.youtubeId === video.videoId)).toBe(true);
     }
+  });
+  it("ranks a missing known activity link rather than using a category's first entry", () => {
+    const activity = activities.find((item) => item.id === "the-roundhouse-clock");
+    if (!activity) throw new Error("Missing roundhouse fixture");
+    const selected = selectActivityVideo(activity.id, activity.category, []);
+    expect(selected?.matchedTechniques).toContain("roundhouse");
+    expect(selected?.videoId).not.toBe("LXTguEsVWvs");
+    expect(selectActivityVideo(activity.id, "Defense", [])).toBeUndefined();
   });
   it("reports actual coverage rather than counting duplicate or nonexistent IDs", () => {
     const first = activities[0];

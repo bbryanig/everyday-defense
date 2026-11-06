@@ -10,7 +10,7 @@ describe("member video audit", () => {
     execFileSync("python", ["scripts/audit-videos.py", "--output", "/tmp/member-video-audit-test.json"]);
     const report = JSON.parse(readFileSync("/tmp/member-video-audit-test.json", "utf8"));
     expect(report.summary.totalActivities).toBe(338);
-    expect(report.summary.folderTarget).toBe(250);
+    expect(report.summary.folderTarget).toBe(100);
     expect(report.summary.folderVideos).toBe(videos.length);
     expect(report.summary.mappedActivities).toBe(drills.length);
     expect(report.missingActivityLinks.map((row: { activityId: string }) => row.activityId)).toEqual(

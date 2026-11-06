@@ -30,7 +30,7 @@ function Demonstration({ video }: { video: DrillVideo }) {
         )}
       </div>
       <div>
-        <p className="eyebrow text-accent-text">Video Demonstration</p>
+        <p className="eyebrow text-accent-text">{video.matchKind === "foundation" ? "Kickboxing Fundamentals" : "Technique Reference"}</p>
         <h2 className="mt-1 text-base">{video.title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{video.channel}</p>
       </div>
