@@ -3,9 +3,9 @@ import { activities, type Activity } from "@/lib/activities";
 import sources from "@/data/videos.json";
 import { closestTechniqueVideo, techniqueTags } from "@/lib/video-matching";
 
-const base = activities[0];
-if (!base) throw new Error("Missing activity fixture");
 function fixture(name: string): Activity {
+  const base = activities[0];
+  if (!base) throw new Error("Missing activity fixture");
   return { ...base, id: name, name, objective: name, steps: [name], setup: "", equipment: [] };
 }
 

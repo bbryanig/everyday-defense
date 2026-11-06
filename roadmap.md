@@ -1,8 +1,8 @@
 # Final Kids Kickboxing content review
 ## Reuse real videos by technique
-- [ ] Persist one closest-technique reference for each of 338 activities using the existing 100 sources, permitting intentional reuse and deterministic variety.
-- [ ] Replace blind fallback with technique ranking, preserve tiers and metadata/player order, and describe shared footage as technique references.
-- [ ] Test mapping coverage, concrete technical matches, source validity and member desktop/mobile rendering; preserve the sales page.
+- [x] Persist 338 technique references from the existing 100-source pool (55 selected sources reused); seven low-overlap exercises use explicitly identified foundational references.
+- [x] Replace blind fallback with weighted keyword ranking and deterministic near-equal rotation; preserve tiers and metadata/player order; label shared footage as technique references.
+- [x] All 21 relevant tests pass; all 100 source metadata/player responses available/OK. Approved member metadata-before-player, embed mounting and related navigation verified on desktop/390px without overflow. Full footage/English/child-safety certification remains outside this mapping check; sales page untouched.
 ## 250 folder videos and activity-link audit
 - [x] Previous 250-video expansion superseded by the user's instruction to reuse the existing 100 real sources; no invented or unverified additional sources added.
 - [x] Execute a reproducible audit of all 338 activities and 100 folder videos. Zero exact mappings, zero duplicate source IDs; all 100 return public metadata/player OK and durations, but footage/English/child safety remain unverified.

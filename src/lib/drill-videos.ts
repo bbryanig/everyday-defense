@@ -15,7 +15,10 @@ export type DrillVideo = {
   matchScore?: number;
 };
 
-export const drillVideos: DrillVideo[] = data;
+export const drillVideos: DrillVideo[] = data.map((video) => {
+  if (video.tier !== "basic" && video.tier !== "premium") throw new Error("Invalid activity video tier");
+  return { ...video, tier: video.tier };
+});
 
 // Prefer fixed activity links. A missing link is ranked by the actual activity,
 // never by the first item in a category. Incompatible/unknown IDs stay hidden.
