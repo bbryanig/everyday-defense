@@ -7,8 +7,8 @@ import drills from "@/data/drill-videos.json";
 
 describe("member video audit", () => {
   it("reports every missing activity link and both registries without inventing mappings", () => {
-    execFileSync("python", ["scripts/audit-videos.py"]);
-    const report = JSON.parse(readFileSync("docs/member-video-audit.json", "utf8"));
+    execFileSync("python", ["scripts/audit-videos.py", "--output", "/tmp/member-video-audit-test.json"]);
+    const report = JSON.parse(readFileSync("/tmp/member-video-audit-test.json", "utf8"));
     expect(report.summary.totalActivities).toBe(338);
     expect(report.summary.folderTarget).toBe(250);
     expect(report.summary.folderVideos).toBe(videos.length);

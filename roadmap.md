@@ -1,8 +1,9 @@
 # Final Kids Kickboxing content review
 ## 250 folder videos and activity-link audit
-- [ ] Expand the four member folders toward 250 unique real videos; never invent IDs, duplicate footage or certify language/safety from titles alone. Preserve the sales page.
-- [ ] Execute a reproducible audit of every activity and demonstration link, including missing mappings, duplicate IDs, mismatched topics/categories/tiers and availability evidence.
-- [ ] Apply supported corrections, run relevant tests and verify the member video flow; report any unverified content or missing exact mappings honestly.
+- [ ] Reach 250 unique verified folder videos — blocked by missing verified replacement pool: only 100 existing sources; bounded research returned 18 unverified candidates, many explicitly incompatible. None added without evidence.
+- [x] Execute a reproducible audit of all 338 activities and 100 folder videos. Zero exact mappings, zero duplicate source IDs; all 100 return public metadata/player OK and durations, but footage/English/child safety remain unverified.
+- [x] Correct all 100 synthetic display titles to real YouTube titles, record actual durations/canonical sources and move the known combo video from Front Kicks to Punch-Kick Combos. Sales page untouched.
+- [ ] Verify updated tests and approved member folder navigation.
 ## Activity detail demonstrations and related drills
 - [x] Put identification, metadata, exact-match player slot, instructions and three related drills in the requested order; preserve the floating timer. No student quantities invented; organization reuses existing setup.
 - [x] Add strict per-activity video selection and Basic/Premium tests; never reuse a generic category fallback. All 91 project tests passed; preview build OK.

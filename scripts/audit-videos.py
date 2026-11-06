@@ -52,7 +52,7 @@ def player_details(video_id):
     except Exception as error:
         return video_id, {"playerMetadata": "unverified", "errorType": type(error).__name__}
 
-def audit(online=False):
+def audit(online=False, output_path="docs/member-video-audit.json"):
     activities = load("src/data/activities.json")
     folders = load("src/data/videos.json")
     drills = load("src/data/drill-videos.json")
@@ -104,7 +104,7 @@ def audit(online=False):
         "folderVideos": folder_results,
         "limitations": ["oEmbed checks public metadata only, not duration, spoken language, embed permissions or child safety.", "Folder category links are navigation, not claims of an exact activity demonstration.", "Missing exact demonstrations remain hidden; no generic fallback or invented mapping is added."],
     }
-    output = ROOT / "docs/member-video-audit.json"
+    output = ROOT / output_path
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(report["summary"], indent=2))
     return report
@@ -112,4 +112,6 @@ def audit(online=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--online", action="store_true")
-    audit(parser.parse_args().online)
+    parser.add_argument("--output", default="docs/member-video-audit.json")
+    args = parser.parse_args()
+    audit(args.online, args.output)
