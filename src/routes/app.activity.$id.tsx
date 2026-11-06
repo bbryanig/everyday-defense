@@ -82,7 +82,7 @@ function ActivityPage() {
     ["Age Group", a.ageGroup],
     ["Skill Level", a.level],
     ["Practice Goal", a.goal],
-    ["Players", "See Player Organization"],
+    ["Players", "Not specified"],
     ["Duration", `${a.duration} min`],
     ["Equipment", a.equipment.join(", ") || "None"],
   ];

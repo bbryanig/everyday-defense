@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-06",
+  "activityCount": 338,
+  "registeredDemonstrations": 0,
+  "coveragePercent": 0,
+  "targetPercent": 90,
+  "requiredUniqueDemonstrations": 305,
+  "status": "blocked_pending_exact_drill_and_full_content_verification",
+  "notes": [
+    "Existing 100 bonus videos remain unchanged; their broad folder labels do not establish exact activity correspondence.",
+    "Missing demonstrations render no player rather than a generic category fallback.",
+    "Players quantities are absent from activity data; no student counts were invented. Player Organization reuses existing setup text.",
+    "All 91 project tests passed; approved member navigation, favorites and activity layout verified at desktop and 390px mobile."
+  ],
+  "unapprovedCandidates": [
+    {
+      "relatedActivityId": "echo-chamber-strike-back",
+      "videoId": "hHy_dkVmh_g",
+      "title": "Kids Kickboxing Lesson 1 : Combinations #1 - #4",
+      "channel": "Headkicks Martial Arts & Fitness",
+      "durationSeconds": 84,
+      "reasonNotRegistered": "Only the punch combinations match; full echo game, kicking component and full child safety remain unverified."
+    },
+    {
+      "relatedActivityId": "the-pendulum-roundhouse-drill",
+      "videoId": "m9JjW0s_O0k",
+      "title": "How To Do A Roundhouse Kick l Step By Step For Beginners",
+      "channel": "FightCamp",
+      "durationSeconds": 284,
+      "reasonNotRegistered": "Technique reference uses a bag rather than the paired pad drill; full child safety and exact exercise correspondence remain unverified."
+    }
+  ]
+}
