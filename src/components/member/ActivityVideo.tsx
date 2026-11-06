@@ -34,6 +34,7 @@ function Demonstration({ video }: { video: DrillVideo }) {
         <h2 className="mt-1 text-base">{video.title}</h2>
         <p className="mt-1 text-sm text-muted-foreground">{video.channel}</p>
       </div>
+      <p className="text-sm leading-relaxed text-muted-foreground"><strong>Note:</strong> This video is a technique reference and may not exactly match the activity described. Use it for ideas on how to perform the movements, and follow the activity instructions and safety notes.</p>
     </section>
   );
 }
