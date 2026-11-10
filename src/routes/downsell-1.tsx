@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { FunnelOffer } from "@/components/FunnelOffer";
-import img from "@/assets/downsell-4-week-starter-600.jpg";
+import img from "@/assets/downsell-4-week-starter-v2.jpg";
 
 const t = "Not ready for the complete 12-week system? Start with your next 4 weeks already organized.";
 const d =
