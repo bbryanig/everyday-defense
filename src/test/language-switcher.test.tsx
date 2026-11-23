@@ -1,6 +1,6 @@
 import { act, cleanup, render } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { LanguageSwitcher, LANGUAGE_STORAGE_KEY, resetBrowserLanguage } from "@/components/LanguageSwitcher";
 
 const location = vi.hoisted(() => ({ pathname: "/app" }));
 vi.mock("@tanstack/react-router", () => ({
@@ -36,6 +36,16 @@ describe("language application", () => {
     await act(async () => { await vi.advanceTimersByTimeAsync(400); });
     expect(combo.value).toBe("pt");
     expect(changed).toHaveBeenCalled();
+  });
+  it("Auto clears the saved choice, sets Portuguese from the browser and reloads", () => {
+    vi.spyOn(navigator, "language", "get").mockReturnValue("pt-BR");
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, "de");
+    const reload = vi.fn();
+    resetBrowserLanguage(reload);
+    expect(localStorage.getItem(LANGUAGE_STORAGE_KEY)).toBeNull();
+    expect(document.cookie).toContain("googtrans=/en/pt");
+    expect(reload).toHaveBeenCalledTimes(1);
+    vi.restoreAllMocks();
   });
   it("hides the control while the plan popup is open and restores it on close", async () => {
     const view = render(<LanguageSwitcher />);

@@ -9,7 +9,7 @@ const LANGS = [
   { code: "de", flag: "🇩🇪", label: "Deutsch" },
 ] as const;
 type Lang = string;
-const KEY = "tm-lang";
+export const LANGUAGE_STORAGE_KEY = "tm-lang";
 
 function setCookie(lang: Lang) {
   const host = window.location.hostname;
@@ -20,13 +20,20 @@ function setCookie(lang: Lang) {
   if (lang !== "en") document.cookie = `googtrans=/en/${lang};path=/`;
 }
 
-function detect(): Lang {
-  const saved = localStorage.getItem(KEY) as Lang | null;
-  if (saved && LANGS.some((l) => l.code === saved)) return saved;
-  if (saved) return saved;
+function browserLanguage(): Lang {
   const raw = (navigator.language || "en").toLowerCase();
   if (raw.startsWith("zh")) return raw.includes("tw") || raw.includes("hk") ? "zh-TW" : "zh-CN";
   return raw.split("-")[0] || "en";
+}
+
+function detect(): Lang {
+  return localStorage.getItem(LANGUAGE_STORAGE_KEY) || browserLanguage();
+}
+
+export function resetBrowserLanguage(reload = () => window.location.reload()) {
+  localStorage.removeItem(LANGUAGE_STORAGE_KEY);
+  setCookie(browserLanguage());
+  reload();
 }
 
 export function LanguageSwitcher() {
@@ -34,7 +41,6 @@ export function LanguageSwitcher() {
   const [open, setOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-  const memberArea = pathname === "/app" || pathname.startsWith("/app/");
 
   useEffect(() => {
     const sync = () => setDialogOpen(Boolean(document.querySelector('[role="dialog"][data-state="open"]')));
@@ -130,7 +136,7 @@ export function LanguageSwitcher() {
   }, [pathname]);
 
   const choose = (l: Lang) => {
-    localStorage.setItem(KEY, l);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, l);
     setCookie(l);
     window.location.reload();
   };
@@ -139,7 +145,7 @@ export function LanguageSwitcher() {
   return (
     <>
       <div id="google_translate_element" className="fixed -left-[10000px] top-0 h-px w-px overflow-hidden" aria-hidden="true" />
-    <div hidden={dialogOpen} className={`notranslate fixed right-4 z-[60] ${memberArea ? "top-20 lg:top-16" : "top-20"}`} translate="no">
+    <div hidden={dialogOpen} className="language-switcher notranslate fixed right-4 top-[calc(4.25rem+env(safe-area-inset-top))] z-[60]" translate="no">
       {open && (
         <div className="absolute right-0 top-full mt-2 min-w-36 overflow-hidden rounded-lg border border-border bg-background shadow-lg">
           {LANGS.map((l) => (
@@ -148,6 +154,10 @@ export function LanguageSwitcher() {
               <span>{l.flag}</span>{l.label}
             </Button>
           ))}
+          <Button variant="ghost" type="button" onClick={() => resetBrowserLanguage()}
+            className="flex h-11 w-full justify-start gap-2 rounded-none border-t border-border px-3 py-2 text-left text-sm text-foreground hover:bg-muted">
+            <span>🌐</span>Auto (browser)
+          </Button>
         </div>
       )}
       <Button variant="outline" type="button" aria-label="Change language" aria-expanded={open} onClick={() => setOpen((o) => !o)}

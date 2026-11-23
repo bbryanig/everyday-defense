@@ -1,5 +1,6 @@
 # Final Kids Kickboxing content review
 ## Member translation and language control
+- [x] Apply exact safe-area top-right positioning, browser Auto reset and global modal-hiding CSS; five tests pass and 390px/1366px browser checks confirm 68px top offset, downward menu, reset/reload to Portuguese cookie and modal hide/restore. External translation availability limitation remains unchanged.
 - [x] Hide the language control while the expansion plan popup is open and restore it on close; verified on mobile/desktop and covered by a test.
 - [x] Explicitly apply the detected language after delayed widget/member content and navigation; preserve four manual choices. Four tests pass; Portuguese member home/library observed on mobile and desktop, but external Google widget availability remains intermittent across fresh browser runs.
 - [x] Place the language control at the top right on desktop and below the hamburger at the top right on mobile; verify no Home/sidebar overlap in 390px and 1366px screenshots. Preview build OK.
