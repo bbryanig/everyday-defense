@@ -6,7 +6,7 @@ const LANGS = [
   { code: "fr", flag: "🇫🇷", label: "Français" },
   { code: "de", flag: "🇩🇪", label: "Deutsch" },
 ] as const;
-type Lang = (typeof LANGS)[number]["code"];
+type Lang = string;
 const KEY = "tm-lang";
 
 function setCookie(lang: Lang) {
@@ -21,8 +21,10 @@ function setCookie(lang: Lang) {
 function detect(): Lang {
   const saved = localStorage.getItem(KEY) as Lang | null;
   if (saved && LANGS.some((l) => l.code === saved)) return saved;
-  const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-  return (LANGS.find((l) => l.code === nav)?.code ?? "en") as Lang;
+  if (saved) return saved;
+  const raw = (navigator.language || "en").toLowerCase();
+  if (raw.startsWith("zh")) return raw.includes("tw") || raw.includes("hk") ? "zh-TW" : "zh-CN";
+  return raw.split("-")[0] || "en";
 }
 
 export function LanguageSwitcher() {
@@ -36,7 +38,7 @@ export function LanguageSwitcher() {
     const w = window as unknown as Record<string, unknown>;
     w["googleTranslateElementInit"] = () => {
       const g = (w["google"] as any)?.translate;
-      if (g) new g.TranslateElement({ pageLanguage: "en", includedLanguages: "en,es,fr,de", autoDisplay: false }, "google_translate_element");
+      if (g) new g.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
     };
     if (!document.getElementById("gt-script")) {
       const s = document.createElement("script");
@@ -52,7 +54,7 @@ export function LanguageSwitcher() {
     setCookie(l);
     window.location.reload();
   };
-  const current = LANGS.find((l) => l.code === lang) ?? LANGS[0];
+  const current = LANGS.find((l) => l.code === lang) ?? { code: lang, flag: "🌐", label: lang };
 
   return (
     <div className="notranslate fixed bottom-4 left-4 z-[60]" translate="no">
