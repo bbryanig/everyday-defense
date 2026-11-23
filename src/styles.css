@@ -84,11 +84,18 @@
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body {
+    min-width: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
   h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; }
+  /* Long translated words must wrap instead of widening the viewport. */
+  h1, h2, h3, p, a, button, li { overflow-wrap: anywhere; }
+  img, video { max-width: 100%; }
+  @media (max-width: 639px) {
+    input, select, textarea { font-size: 1rem; }
+  }
 }
 
 @keyframes offer-seal-pulse {
@@ -98,6 +105,7 @@
 
 .offer-seal { animation: offer-seal-pulse 3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .offer-seal { animation: none; transform: rotate(-8deg); }
 }
 

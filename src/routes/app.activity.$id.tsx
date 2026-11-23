@@ -21,6 +21,7 @@ export const Route = createFileRoute("/app/activity/$id")({
     const activity = getActivity(params.id);
     const title = `${activity?.name ?? "Kickboxing Activity"} — Kids Kickboxing`;
     const description = activity?.objective ?? "Kids Kickboxing activity instructions and safety notes.";
+    const image = activity ? techniqueImage(activity).src : "";
     return { meta: [
       { title },
       { name: "description", content: description },
@@ -28,6 +29,10 @@ export const Route = createFileRoute("/app/activity/$id")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(image.startsWith("https://") ? [
+        { property: "og:image", content: image },
+        { name: "twitter:image", content: image },
+      ] : []),
     ] };
   },
   component: ActivityPage,
@@ -94,7 +99,7 @@ function ActivityPage() {
       </Link>
       {(() => { const img = techniqueImage(a); return (
         <figure className="overflow-hidden rounded-2xl border bg-card">
-          <img src={img.src} alt={img.alt} width={1024} height={640} className="aspect-[16/10] w-full object-cover sm:aspect-[16/7]" />
+          <img src={img.src} alt={img.alt} width={1024} height={640} fetchPriority="high" decoding="async" className="aspect-[16/10] w-full object-cover sm:aspect-[16/7]" />
           <figcaption className="px-4 py-2 text-xs text-muted-foreground">Exercise example: {img.alt}</figcaption>
         </figure>
       ); })()}

@@ -58,27 +58,17 @@ export function FunnelOffer({ o }: { o: Offer }) {
             {o.tag}
           </span>
         </div>
-        <div className="mt-4 grid items-start gap-6 lg:mt-6 lg:grid-cols-2 lg:gap-12">
-          <div className="min-w-0 text-center lg:text-left">
-            <h1 className="text-[1.6rem] font-black uppercase leading-tight break-words sm:text-4xl lg:text-5xl">
+        <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:mt-6 lg:grid-cols-2 lg:gap-12">
+          <div className="contents lg:block lg:min-w-0 lg:text-left">
+            <h1 className="order-1 text-center text-[1.6rem] font-black uppercase leading-tight break-words sm:text-4xl lg:text-left lg:text-5xl">
               {o.title}
             </h1>
-            <img
-              src={o.image}
-              alt={o.title}
-              width={600}
-              height={600}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className="mx-auto mt-5 aspect-square w-full max-w-[340px] rounded-lg object-cover sm:max-w-sm lg:hidden"
-            />
-            <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-funnel-foreground/75 sm:text-lg lg:mx-0">
+            <p className="order-3 mx-auto mt-5 max-w-xl text-center text-[15px] leading-relaxed text-funnel-foreground/75 sm:text-lg lg:mx-0 lg:text-left">
               {o.subtitle}
             </p>
-            {o.intro && <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-funnel-foreground/75 lg:mx-0">{o.intro}</p>}
+            {o.intro && <p className="order-3 mx-auto mt-5 max-w-xl text-center text-[15px] leading-relaxed text-funnel-foreground/75 lg:mx-0 lg:text-left">{o.intro}</p>}
             {o.seal ? (
-              <div className="mx-auto mt-6 max-w-xl text-left lg:mx-0">
+              <div className="order-4 mx-auto mt-6 max-w-xl text-left lg:mx-0">
                 <p className="mb-3 text-base font-bold sm:text-lg">Your complete package includes:</p>
                 <ul className="grid gap-2.5">
                   {o.bullets.map((b) => (
@@ -90,7 +80,7 @@ export function FunnelOffer({ o }: { o: Offer }) {
                 </ul>
               </div>
             ) : (
-            <ul className="mx-auto mt-6 grid max-w-xl gap-2 text-left sm:grid-cols-2 sm:gap-3 lg:mx-0">
+            <ul className="order-4 mx-auto mt-6 grid max-w-xl gap-2 text-left sm:grid-cols-2 sm:gap-3 lg:mx-0">
               {o.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2.5 rounded-lg bg-funnel-foreground/5 p-3 text-sm sm:text-[15px]">
                   <span className="shrink-0 font-black text-funnel-accent">✓</span>
@@ -100,18 +90,18 @@ export function FunnelOffer({ o }: { o: Offer }) {
             </ul>
             )}
           </div>
-          <div className="min-w-0 lg:sticky lg:top-6">
+          <div className="contents lg:sticky lg:top-6 lg:block lg:min-w-0">
             <img
               src={o.image}
-              alt=""
-              aria-hidden
+              alt={o.title}
               width={600}
               height={600}
-              loading="lazy"
+              loading="eager"
               decoding="async"
-              className="hidden aspect-square w-full rounded-lg object-cover lg:block"
+              fetchPriority="high"
+              className="order-2 mx-auto mt-5 aspect-square w-full max-w-[340px] rounded-lg object-cover sm:max-w-sm lg:mt-0 lg:max-w-none"
             />
-            <div className="mt-6 text-center">
+            <div className="order-5 mt-6 text-center">
               {o.discount && (o.seal ? (
                 <p className="mx-auto mb-4 inline-block -rotate-2 rounded-xl bg-funnel-price px-6 py-3 text-xl font-black uppercase text-funnel-background shadow-[0_0_30px_var(--funnel-price)] sm:text-2xl">{o.discount}</p>
               ) : <p className="mb-3 font-bold text-funnel-accent">{o.discount}</p>)}
@@ -124,10 +114,10 @@ export function FunnelOffer({ o }: { o: Offer }) {
               </div>
               <p className="mt-2 text-xs text-funnel-foreground/60 sm:text-sm">One-time payment · added to your order in 1 click</p>
             </div>
-            <div className="mx-auto mt-5 w-full max-w-md rounded-lg bg-funnel-foreground p-3 text-funnel-background sm:p-4">
+            <div className="order-6 mx-auto mt-5 w-full max-w-md rounded-lg bg-funnel-foreground p-3 text-funnel-background sm:p-4">
               <HotmartWidget />
             </div>
-            {o.note && <p className="mx-auto mt-5 max-w-xl text-center text-sm text-funnel-foreground/60">{o.note}</p>}
+            {o.note && <p className="order-7 mx-auto mt-5 max-w-xl text-center text-sm text-funnel-foreground/60">{o.note}</p>}
           </div>
         </div>
       </main>

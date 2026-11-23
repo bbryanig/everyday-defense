@@ -10,7 +10,8 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
-- The shared language switcher explicitly applies translation after route changes and delayed content mounting, ignoring translator-generated mutations; use a safe-area-aware top-right position, downward menu, browser Auto reset, and global open-dialog hiding. Why: detected language alone does not confirm translation and controls must not cover member navigation or modals.
+- The shared language switcher keeps one observer/widget lifecycle, skips translator loading for English, applies on readiness and debounced route/content changes while ignoring translator mutations; preserve safe-area top-right placement, downward menu, browser Auto reset and modal hiding. Why: redundant whole-page translation delays interaction and detected language alone does not prove translation.
+- Use bundled optimized image derivatives for public previews and member-home artwork, preloading only the leaf route's primary image. Why: fetch during access verification and smaller downloads reduce late image paint without caching private entitlements.
 - Post-purchase offer pages reuse FunnelOffer with optional final-offer presentation fields; pricing rules live in a tested data module. Why: the Hotmart integration stays shared without changing member access or the public sales funnel.
 - Member area lives under `/app` (client-only, `ssr: false`); change the `/` sales page only on explicit request. Why: it is the live funnel.
 - Access = private per-customer token in `members.access_token`, granted only by the verified Hotmart webhook (`/api/public/hotmart`, `X-HOTMART-HOTTOK`); no passwords or social login. Why: instant access on purchase, user rejected Google login.

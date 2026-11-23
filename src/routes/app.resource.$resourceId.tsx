@@ -108,7 +108,7 @@ function GridPlannerView({ id, days, rows }: { id: string; days: string[]; rows:
         <button onClick={() => setValues({})} className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"><RotateCcw className="h-3.5 w-3.5" /> Clear table</button>
       </div>
       <div className="flex gap-3">
-        <div className="flex-1 overflow-x-auto rounded-xl border bg-card">
+        <div className="min-w-0 flex-1 overflow-x-auto rounded-xl border bg-card">
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <thead><tr className="bg-ink text-ink-foreground"><th className="p-2" />{days.map((d) => <th key={d} className="p-2 text-xs font-bold">{d}</th>)}</tr></thead>
             <tbody>

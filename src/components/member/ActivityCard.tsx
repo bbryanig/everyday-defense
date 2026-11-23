@@ -11,13 +11,13 @@ export function ActivityCard({ a, fav, done, locked }: { a: Activity; fav?: bool
     <Link
       to="/app/activity/$id"
       params={{ id: a.id }}
-      className="group flex flex-col overflow-hidden rounded-xl border bg-card transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg"
+      className="group flex min-w-0 flex-col overflow-hidden rounded-xl border bg-card transition hover:-translate-y-0.5 hover:border-primary hover:shadow-lg"
     >
-      {(() => { const img = techniqueImage(a); return <img src={img.src} alt={img.alt} loading="lazy" width={1024} height={640} className={`aspect-[16/9] w-full object-cover ${locked ? "opacity-50 grayscale" : ""}`} />; })()}
+      {(() => { const img = techniqueImage(a); return <img src={img.src} alt={img.alt} loading="lazy" decoding="async" width={1024} height={640} className={`aspect-[16/9] w-full object-cover ${locked ? "opacity-50 grayscale" : ""}`} />; })()}
       <div className="flex flex-1 flex-col p-4 min-[380px]:p-5">
-      <div className="flex items-start justify-between gap-2">
-        <span className="eyebrow text-accent-text">{a.category}</span>
-        <span className="flex gap-1 text-muted-foreground">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+        <span className="min-w-0 eyebrow text-accent-text">{a.category}</span>
+        <span className="flex shrink-0 gap-1 text-muted-foreground">
           {locked && <span className="flex items-center gap-1 text-xs text-gold"><Lock className="h-4 w-4" /> Premium</span>}
           {done && <CheckCircle2 className="h-4 w-4 text-accent-text" />}
           {fav && <Heart className="h-4 w-4 fill-accent-text text-accent-text" />}

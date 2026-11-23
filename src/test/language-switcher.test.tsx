@@ -37,6 +37,29 @@ describe("language application", () => {
     expect(combo.value).toBe("pt");
     expect(changed).toHaveBeenCalled();
   });
+  it("does not repeatedly translate an unchanged page after readiness", async () => {
+    render(<LanguageSwitcher />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
+    changed.mockClear();
+    await act(async () => { await vi.advanceTimersByTimeAsync(20000); });
+    expect(changed).not.toHaveBeenCalled();
+  });
+  it("does not load the external translator for an English selection", async () => {
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, "en");
+    render(<LanguageSwitcher />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
+    expect(document.getElementById("gt-script")).toBeNull();
+    expect(changed).not.toHaveBeenCalled();
+  });
+  it("applies translation as soon as a delayed widget becomes ready", async () => {
+    combo.remove();
+    render(<LanguageSwitcher />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(300); });
+    document.body.append(combo);
+    await act(async () => { await vi.advanceTimersByTimeAsync(350); });
+    expect(combo.value).toBe("pt");
+    expect(changed).toHaveBeenCalledTimes(1);
+  });
   it("Auto clears the saved choice, sets Portuguese from the browser and reloads", () => {
     vi.spyOn(navigator, "language", "get").mockReturnValue("pt-BR");
     localStorage.setItem(LANGUAGE_STORAGE_KEY, "de");
@@ -78,6 +101,33 @@ describe("language application", () => {
     view.rerender(<LanguageSwitcher />);
     await act(async () => { await vi.advanceTimersByTimeAsync(400); });
     expect(combo.value).toBe("pt");
+    expect(changed).toHaveBeenCalledTimes(2);
+  });
+  it("ignores translator-generated font nodes instead of starting a translation loop", async () => {
+    render(<LanguageSwitcher />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
+    changed.mockClear();
+    await act(async () => {
+      const main = document.createElement("main");
+      const translated = document.createElement("font");
+      translated.textContent = "Translated content";
+      main.append(translated);
+      document.body.append(main);
+      await vi.advanceTimersByTimeAsync(3000);
+    });
+    expect(changed).not.toHaveBeenCalled();
+  });
+  it("translates delayed portalled dialog content", async () => {
+    render(<LanguageSwitcher />);
+    await act(async () => { await vi.advanceTimersByTimeAsync(6000); });
+    changed.mockClear();
+    await act(async () => {
+      const dialog = document.createElement("div");
+      dialog.setAttribute("role", "dialog");
+      dialog.textContent = "New coaching offer";
+      document.body.append(dialog);
+      await vi.advanceTimersByTimeAsync(400);
+    });
     expect(changed).toHaveBeenCalledTimes(2);
   });
 });

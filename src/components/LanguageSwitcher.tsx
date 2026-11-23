@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 
@@ -27,7 +27,8 @@ function browserLanguage(): Lang {
 }
 
 function detect(): Lang {
-  return localStorage.getItem(LANGUAGE_STORAGE_KEY) || browserLanguage();
+  try { return localStorage.getItem(LANGUAGE_STORAGE_KEY) || browserLanguage(); }
+  catch { return browserLanguage(); }
 }
 
 export function resetBrowserLanguage(reload = () => window.location.reload()) {
@@ -40,15 +41,9 @@ export function LanguageSwitcher() {
   const [lang, setLang] = useState<Lang>("en");
   const [open, setOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const scheduleTranslation = useRef<() => void>(() => {});
   const pathname = useRouterState({ select: (state) => state.location.pathname });
-
-  useEffect(() => {
-    const sync = () => setDialogOpen(Boolean(document.querySelector('[role="dialog"][data-state="open"]')));
-    const observer = new MutationObserver(sync);
-    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-state"] });
-    sync();
-    return () => observer.disconnect();
-  }, []);
+  const previousPath = useRef(pathname);
 
   useEffect(() => {
     const l = detect();
@@ -56,12 +51,17 @@ export function LanguageSwitcher() {
     setCookie(l);
     let disposed = false;
     let debounce: ReturnType<typeof setTimeout> | undefined;
-    let lastApply = 0;
-    const timers: ReturnType<typeof setTimeout>[] = [];
+    let lastApply = -Infinity;
+    let applied = false;
+    let pendingContent = false;
+    let readiness: ReturnType<typeof setTimeout> | undefined;
+    let readinessChecks = 0;
+    let widgetCreatedAt = -Infinity;
+    const syncDialog = () => setDialogOpen(Boolean(document.querySelector('[role="dialog"][data-state="open"]')));
     const apply = () => {
-      if (disposed || l === "en") return;
+      if (disposed || l === "en" || Date.now() - widgetCreatedAt < 350) return false;
       const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
-      if (!combo || !Array.from(combo.options).some((option) => option.value === l)) return;
+      if (!combo || !Array.from(combo.options).some((option) => option.value === l)) return false;
       // The cookie alone is not a translation command, especially after SPA navigation.
       lastApply = Date.now();
       // Google ignores a repeated selection. Restore the source first so newly
@@ -72,35 +72,71 @@ export function LanguageSwitcher() {
       }
       combo.value = l;
       combo.dispatchEvent(new Event("change", { bubbles: true }));
+      applied = true;
+      pendingContent = false;
+      return true;
     };
     const schedule = () => {
+      if (l === "en" || disposed) return;
+      pendingContent = true;
       clearTimeout(debounce);
-      debounce = setTimeout(apply, 350);
+      // Batch real content changes; never blindly retranslate three times per route.
+      debounce = setTimeout(apply, Math.max(120, 600 - (Date.now() - lastApply)));
     };
+    scheduleTranslation.current = schedule;
     const observer = new MutationObserver((mutations) => {
+      const dialogsChanged = mutations.some((mutation) => mutation.type === "attributes" || Array.from(mutation.addedNodes).concat(Array.from(mutation.removedNodes)).some((node) => node instanceof Element && (node.matches('[role="dialog"]') || node.querySelector('[role="dialog"]'))));
+      if (dialogsChanged) syncDialog();
+      if (l === "en") return;
+      // Source restoration is asynchronous; ignore the widget's own follow-up edits.
       if (Date.now() - lastApply < 1200) return;
       const contentAdded = mutations.some((mutation) => Array.from(mutation.addedNodes).some((node) => {
         const element = node instanceof Element ? node : node.parentElement;
-        if (!element || !element.closest("main") || element.closest(".notranslate, .skiptranslate, font, #google_translate_element, script, style") || element.querySelector("font")) return false;
+        if (!element || element.closest(".notranslate, .skiptranslate, font, #google_translate_element, script, style") || element.querySelector("font")) return false;
+        // Include delayed public content, member navigation and portalled dialogs.
+        if (!element.closest('main, header, nav, aside, section, footer, [role="dialog"]') && !element.querySelector('main, section, [role="dialog"]')) return false;
+        // Text replacements from the translator are not new application content.
+        if (mutation.target instanceof Element && mutation.target.closest("font, .skiptranslate")) return false;
         return Boolean(node.textContent?.trim());
       }));
       if (contentAdded) schedule();
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-state"] });
+    syncDialog();
     type TranslateWindow = Window & {
       google?: { translate?: { TranslateElement: new (options: { pageLanguage: string; autoDisplay: boolean }, id: string) => unknown } };
       googleTranslateElementInit?: () => void;
     };
     const w = window as TranslateWindow;
+    const waitForWidget = () => {
+      if (disposed || l === "en") return;
+      if ((!applied || pendingContent) && apply()) {
+        clearTimeout(readiness);
+        return;
+      }
+      if (applied || readinessChecks >= 40) return;
+      readinessChecks += 1;
+      readiness = setTimeout(waitForWidget, Math.min(100 * readinessChecks, 1000));
+    };
     const initialize = () => {
-      if (disposed) return;
+      if (disposed || l === "en") return;
       if (!document.querySelector(".goog-te-combo") && w.google?.translate) {
+        widgetCreatedAt = Date.now();
         new w.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
       }
-      schedule();
+      clearTimeout(readiness);
+      readinessChecks = 0;
+      waitForWidget();
     };
     w.googleTranslateElementInit = initialize;
-    if (!document.getElementById("gt-script")) {
+    if (l !== "en" && !document.getElementById("gt-script")) {
+      for (const href of ["https://translate.google.com", "https://translate.googleapis.com"]) {
+        if (document.querySelector(`link[rel="preconnect"][href="${href}"]`)) continue;
+        const link = document.createElement("link");
+        link.rel = "preconnect";
+        link.href = href;
+        document.head.appendChild(link);
+      }
       const s = document.createElement("script");
       s.id = "gt-script";
       s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
@@ -108,31 +144,22 @@ export function LanguageSwitcher() {
       document.body.appendChild(s);
     }
     initialize();
-    let readinessChecks = 0;
-    const readiness = setInterval(() => {
-      readinessChecks += 1;
-      const combo = document.querySelector<HTMLSelectElement>(".goog-te-combo");
-      if (combo && Array.from(combo.options).some((option) => option.value === l)) {
-        apply();
-        clearInterval(readiness);
-      } else if (readinessChecks >= 20) {
-        clearInterval(readiness);
-      } else {
-        initialize();
-      }
-    }, 1000);
-    // Retry after delayed member verification, widget initialization and route mounting.
-    for (const delay of [800, 2200, 4500]) timers.push(setTimeout(apply, delay));
     window.addEventListener("online", initialize);
     return () => {
       disposed = true;
       observer.disconnect();
-      clearInterval(readiness);
+      clearTimeout(readiness);
       clearTimeout(debounce);
-      timers.forEach(clearTimeout);
+      scheduleTranslation.current = () => {};
       window.removeEventListener("online", initialize);
       if (w.googleTranslateElementInit === initialize) delete w.googleTranslateElementInit;
     };
+  }, []);
+
+  useEffect(() => {
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+    scheduleTranslation.current();
   }, [pathname]);
 
   const choose = (l: Lang) => {

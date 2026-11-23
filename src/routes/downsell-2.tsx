@@ -16,9 +16,12 @@ export const Route = createFileRoute("/downsell-2")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: product.url },
+      { name: "twitter:image", content: product.url },
       { name: "robots", content: "noindex" },
     ],
     links: [
+      { rel: "preload", as: "image", href: product.url, fetchPriority: "high" },
       { rel: "preconnect", href: "https://checkout.hotmart.com" },
       { rel: "preconnect", href: "https://pay.hotmart.com" },
     ],

@@ -5,14 +5,14 @@ import { DAYS, dayIndex, defaultPlan, loadPlan } from "@/lib/weekly-plan";
 import { activities } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
-import focusImg from "@/assets/app-focus-kick.webp";
-import drillImg from "@/assets/app-drill-teep.webp";
-import mascot from "@/assets/app-mascot.webp";
+import focusImg from "@/assets/optimized/app-focus-kick.webp";
+import drillImg from "@/assets/optimized/app-drill-teep.webp";
+import mascot from "@/assets/optimized/app-mascot.webp";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
 import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
 
 export const Route = createFileRoute("/app/")({
-  head: () => ({ meta: [
+  head: () => ({ links: [{ rel: "preload", as: "image", href: focusImg, fetchPriority: "high" }], meta: [
     { title: "Coach Home — Kids Kickboxing" },
     { name: "description", content: "Your daily Kids Kickboxing class focus and coaching activities." },
     { property: "og:title", content: "Coach Home — Kids Kickboxing" },
@@ -52,7 +52,7 @@ function Dashboard() {
     <div className="space-y-5">
       <div>
         <h1 className="text-2xl leading-tight min-[380px]:text-3xl sm:text-4xl">
-          <span className="text-black">Welcome back,</span> <span className="text-accent-text font-extrabold">{firstName ?? "Coach"}!</span>
+          <span className="text-foreground">Welcome back,</span> <span className="text-accent-text font-extrabold">{firstName ?? "Coach"}!</span>
         </h1>
         <p className="mt-1 text-muted-foreground">More engaging classes. Stronger kids. A brighter future.</p>
       </div>
@@ -64,7 +64,7 @@ function Dashboard() {
         ].map((c) => {
           const inner = (
             <>
-              <div>
+              <div className="min-w-0">
                 <p className="eyebrow opacity-80">{c.owned ? "Your program" : "Upgrade"}</p>
                 <h2 className="mt-1 text-lg leading-tight">{c.title}</h2>
                 <p className="mt-1 text-sm opacity-80">{c.sub}</p>
@@ -72,7 +72,7 @@ function Dashboard() {
               <ArrowRight className="h-6 w-6 shrink-0" />
             </>
           );
-          const cls = "flex items-center justify-between gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-lg transition hover:opacity-90";
+          const cls = "grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 rounded-xl bg-primary p-5 text-primary-foreground shadow-lg transition hover:opacity-90";
           return c.owned ? (
             <Link key={c.id} to="/app/plan/$planId" params={{ planId: c.id }} className={cls}>{inner}</Link>
           ) : (
@@ -93,7 +93,7 @@ function Dashboard() {
             <Link to="/app/library" search={{ category: focus }} className="btn-cta mt-5 !px-4 !py-2.5 text-xs sm:!px-5 sm:text-sm">View Activities</Link>
           </div>
           <div className="absolute inset-y-0 right-0 w-[46%] bg-secondary/10 sm:w-[52%]" aria-hidden="true" />
-          <img src={focusImg} alt="Kid demonstrating a controlled Kickboxing kick" width={1024} height={1024} className="absolute bottom-0 right-0 h-[72%] w-[46%] object-contain object-bottom sm:-bottom-4 sm:h-[115%] sm:w-auto" />
+          <img src={focusImg} alt="Kid demonstrating a controlled Kickboxing kick" width={640} height={640} fetchPriority="high" decoding="async" className="absolute bottom-0 right-0 h-[72%] w-[46%] object-contain object-bottom sm:-bottom-4 sm:h-[115%] sm:w-auto" />
         </div>
 
         {/* Drill of the day */}
@@ -152,7 +152,7 @@ function Dashboard() {
               const isToday = i === todayIdx;
               const past = i < todayIdx;
               return (
-                <Link to="/app/weekly-plan" key={DAYS[i]} className="flex flex-col items-center">
+                <Link to="/app/weekly-plan" key={DAYS[i]} className="flex min-w-0 flex-col items-center">
                   <p className={`text-[10px] font-semibold min-[380px]:text-xs ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-primary-foreground" : "text-muted-foreground"}`}>{DAYS[i]!.toUpperCase()}</p>
                   {!d.active ? (
                     <span className="mt-2 text-[10px] text-muted-foreground">Rest</span>

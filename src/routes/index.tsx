@@ -6,24 +6,25 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import hero from "@/assets/hero-kickboxing-mockup.webp";
+import hero from "@/assets/optimized/hero-kickboxing-mockup.webp";
 
 const cats = [
   ["Punches", Hand], ["Kicks", Zap], ["Footwork", Footprints], ["Defense", Shield],
   ["Pad Work", Target], ["Bag Work", Dumbbell], ["Games", Trophy], ["Conditioning", HeartPulse],
 ] as const;
-import b1 from "@/assets/mt-bonus-1.jpg";
+import b1 from "@/assets/optimized/mt-bonus-1.webp";
 import b2 from "@/assets/kickboxing-bonus-drill-videos.webp";
-import b3 from "@/assets/mt-bonus-3.jpg";
-import p1 from "@/assets/mt-preview-1.jpg";
-import p2 from "@/assets/mt-preview-2.jpg";
-import p3 from "@/assets/mt-preview-3.jpg";
-import r1 from "@/assets/mt-proof-1.jpg";
-import r2 from "@/assets/mt-proof-2.jpg";
-import r3 from "@/assets/mt-proof-3.jpg";
+import b3 from "@/assets/optimized/mt-bonus-3.webp";
+import p1 from "@/assets/optimized/mt-preview-1.webp";
+import p2 from "@/assets/optimized/mt-preview-2.webp";
+import p3 from "@/assets/optimized/mt-preview-3.webp";
+import r1 from "@/assets/optimized/mt-proof-1.webp";
+import r2 from "@/assets/optimized/mt-proof-2.webp";
+import r3 from "@/assets/optimized/mt-proof-3.webp";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "preload", as: "image", href: hero, fetchPriority: "high" }],
     meta: [
       { title: "150+ Kids Kickboxing Games, Pad Drills & Class Activities" },
       { name: "description", content: "Ready-to-use Kids Kickboxing games, pad drills and class activities for coaches. Instant access, 7-day guarantee." },
@@ -92,7 +93,7 @@ function Head({ eyebrow, title, sub, light }: { eyebrow?: string; title: string;
 function Index() {
   return (
     <div className="bg-background text-foreground">
-      <div className="bg-ink py-3 text-center text-ink-foreground eyebrow">{OFFER}</div>
+      <div className="bg-ink px-4 py-3 text-center leading-relaxed text-ink-foreground eyebrow">{OFFER}</div>
 
       <section className="mx-auto max-w-5xl px-5 py-16 text-center md:py-20">
         <h1 className="leading-[0.95]">
@@ -182,7 +183,7 @@ function Index() {
             <a href="https://pay.hotmart.com/Q108064137U?off=4ilv8pvr&checkoutMode=10" className="mt-8 flex w-full items-center justify-center rounded-lg border-2 border-foreground py-4 font-display uppercase transition-colors hover:bg-foreground hover:text-background">Choose Basic</a>
           </div>
           <div className="relative rounded-2xl border-2 border-gold bg-ink p-8 text-ink-foreground shadow-2xl">
-            <p className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-primary px-5 py-2 eyebrow text-primary-foreground">Best Value — Most Popular</p>
+            <p className="absolute -top-4 left-1/2 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 rounded-full bg-primary px-4 py-2 text-center leading-relaxed eyebrow text-primary-foreground">Best Value — Most Popular</p>
             <p className="eyebrow text-gold">Complete</p>
             <h3 className="mt-2 text-3xl">Premium Plan</h3>
             <p className="mt-3 font-light text-ink-foreground/80">Everything in Basic plus the complete 300+ activity collection and all Premium bonuses.</p>
@@ -204,7 +205,7 @@ function Index() {
         <div className="mx-auto mt-12 grid max-w-6xl gap-8 md:grid-cols-3">
           {previews.map(([img, t, d]) => (
             <div key={t} className="overflow-hidden rounded-xl border bg-cream">
-              <img src={img} alt={t} loading="lazy" decoding="async" className="w-full" />
+              <img src={img} alt={t} width={640} height={800} loading="lazy" decoding="async" className="w-full" />
               <div className="p-6">
                 <h3 className="text-lg">{t}</h3>
                 <p className="mt-3 font-light leading-relaxed text-muted-foreground">{d}</p>

@@ -8,7 +8,7 @@ import { BrandingContext, type Branding } from "@/lib/branding-context";
 import { brandingTheme, brandLuminance } from "@/lib/branding-theme";
 import { AccessContext, useAccess } from "@/lib/access-context";
 import { TOKEN_KEY } from "@/lib/member-store";
-import logoSrc from "@/assets/kb-logo-light.png";
+import logoSrc from "@/assets/optimized/kb-logo-light.webp";
 const logo = { url: logoSrc };
 import { Button } from "@/components/ui/button";
 import { ExpansionOfferProvider, useExpansionOffer } from "@/components/member/ExpansionOffer";
@@ -204,7 +204,7 @@ function AppLayout() {
               {access.name?.split(" ")[0] ? `Coach ${access.name.split(" ")[0]}` : "Coach"}
             </span>
           </div>
-          <main className="mx-auto max-w-6xl px-3 pb-24 pt-4 min-[380px]:px-4 sm:p-8 lg:pb-8">
+          <main className="mx-auto max-w-6xl px-3 pb-24 pt-16 min-[380px]:px-4 sm:px-8 sm:pb-8 lg:pb-8">
             <Outlet />
             <ScrollToTop />
           </main>
