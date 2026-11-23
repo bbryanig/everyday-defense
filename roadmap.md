@@ -1,4 +1,8 @@
 # Final Kids Kickboxing content review
+## Member translation and language control
+- [x] Hide the language control while the expansion plan popup is open and restore it on close; verified on mobile/desktop and covered by a test.
+- [x] Explicitly apply the detected language after delayed widget/member content and navigation; preserve four manual choices. Four tests pass; Portuguese member home/library observed on mobile and desktop, but external Google widget availability remains intermittent across fresh browser runs.
+- [x] Place the language control at the top right on desktop and below the hamburger at the top right on mobile; verify no Home/sidebar overlap in 390px and 1366px screenshots. Preview build OK.
 ## Reuse real videos by technique
 - [x] Persist 338 technique references from the existing 100-source pool (55 selected sources reused); seven low-overlap exercises use explicitly identified foundational references.
 - [x] Replace blind fallback with weighted keyword ranking and deterministic near-equal rotation; preserve tiers and metadata/player order; label shared footage as technique references.

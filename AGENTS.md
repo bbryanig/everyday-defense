@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- The shared language switcher explicitly applies translation after route changes and delayed content mounting, ignoring translator-generated mutations; keep it at the top right, below member headers, with its menu opening downward. Why: detected language alone does not confirm translation and controls must not cover member navigation.
 - Post-purchase offer pages reuse FunnelOffer with optional final-offer presentation fields; pricing rules live in a tested data module. Why: the Hotmart integration stays shared without changing member access or the public sales funnel.
 - Member area lives under `/app` (client-only, `ssr: false`); change the `/` sales page only on explicit request. Why: it is the live funnel.
 - Access = private per-customer token in `members.access_token`, granted only by the verified Hotmart webhook (`/api/public/hotmart`, `X-HOTMART-HOTTOK`); no passwords or social login. Why: instant access on purchase, user rejected Google login.
