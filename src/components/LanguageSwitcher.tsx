@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
+import { initializeTranslation, setTranslationCookie, type TranslateWindow } from "@/lib/translation";
 
 const LANGS = [
   { code: "en", flag: "🇺🇸", label: "English" },
@@ -10,15 +11,6 @@ const LANGS = [
 ] as const;
 type Lang = string;
 export const LANGUAGE_STORAGE_KEY = "tm-lang";
-
-function setCookie(lang: Lang) {
-  const host = window.location.hostname;
-  const expire = "expires=Thu, 01 Jan 1970 00:00:00 GMT";
-  for (const d of ["", `;domain=${host}`, `;domain=.${host}`]) {
-    document.cookie = `googtrans=;path=/;${expire}${d}`;
-  }
-  if (lang !== "en") document.cookie = `googtrans=/en/${lang};path=/`;
-}
 
 function browserLanguage(): Lang {
   const raw = (navigator.language || "en").toLowerCase();
@@ -33,7 +25,7 @@ function detect(): Lang {
 
 export function resetBrowserLanguage(reload = () => window.location.reload()) {
   localStorage.removeItem(LANGUAGE_STORAGE_KEY);
-  setCookie(browserLanguage());
+  setTranslationCookie(browserLanguage());
   reload();
 }
 
@@ -48,7 +40,7 @@ export function LanguageSwitcher() {
   useEffect(() => {
     const l = detect();
     setLang(l);
-    setCookie(l);
+    setTranslationCookie(l);
     let disposed = false;
     let debounce: ReturnType<typeof setTimeout> | undefined;
     let lastApply = -Infinity;
@@ -103,10 +95,6 @@ export function LanguageSwitcher() {
     });
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-state"] });
     syncDialog();
-    type TranslateWindow = Window & {
-      google?: { translate?: { TranslateElement: new (options: { pageLanguage: string; autoDisplay: boolean }, id: string) => unknown } };
-      googleTranslateElementInit?: () => void;
-    };
     const w = window as TranslateWindow;
     const waitForWidget = () => {
       if (disposed || l === "en") return;
@@ -120,30 +108,19 @@ export function LanguageSwitcher() {
     };
     const initialize = () => {
       if (disposed || l === "en") return;
-      if (!document.querySelector(".goog-te-combo") && w.google?.translate) {
-        widgetCreatedAt = Date.now();
-        new w.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
-      }
+      initializeTranslation(l, (created) => {
+        if (disposed) return;
+        if (created) widgetCreatedAt = Date.now();
+        clearTimeout(readiness);
+        readinessChecks = 0;
+        waitForWidget();
+      });
       clearTimeout(readiness);
       readinessChecks = 0;
       waitForWidget();
     };
-    w.googleTranslateElementInit = initialize;
-    if (l !== "en" && !document.getElementById("gt-script")) {
-      for (const href of ["https://translate.google.com", "https://translate.googleapis.com"]) {
-        if (document.querySelector(`link[rel="preconnect"][href="${href}"]`)) continue;
-        const link = document.createElement("link");
-        link.rel = "preconnect";
-        link.href = href;
-        document.head.appendChild(link);
-      }
-      const s = document.createElement("script");
-      s.id = "gt-script";
-      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
-      s.async = true;
-      document.body.appendChild(s);
-    }
     initialize();
+    const callback = w.googleTranslateElementInit;
     window.addEventListener("online", initialize);
     return () => {
       disposed = true;
@@ -152,7 +129,7 @@ export function LanguageSwitcher() {
       clearTimeout(debounce);
       scheduleTranslation.current = () => {};
       window.removeEventListener("online", initialize);
-      if (w.googleTranslateElementInit === initialize) delete w.googleTranslateElementInit;
+      if (w.googleTranslateElementInit === callback) delete w.googleTranslateElementInit;
     };
   }, []);
 
@@ -164,7 +141,7 @@ export function LanguageSwitcher() {
 
   const choose = (l: Lang) => {
     localStorage.setItem(LANGUAGE_STORAGE_KEY, l);
-    setCookie(l);
+    setTranslationCookie(l);
     window.location.reload();
   };
   const current = LANGS.find((l) => l.code === lang) ?? { code: lang, flag: "🌐", label: lang };
@@ -188,7 +165,7 @@ export function LanguageSwitcher() {
         </div>
       )}
       <Button variant="outline" type="button" aria-label="Change language" aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        className="flex h-10 items-center gap-1 rounded-full border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground shadow-lg">
+        className="flex min-h-11 min-w-11 items-center gap-1 rounded-full border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground shadow-lg">
         <span>{current.flag}</span>{current.code.toUpperCase()}
       </Button>
     </div>

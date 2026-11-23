@@ -99,6 +99,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { type: "text/javascript", children: FACEBOOK_PIXEL },
     ],
     links: [
+      { rel: "preconnect", href: "https://translate.google.com" },
+      { rel: "preconnect", href: "https://translate.googleapis.com" },
+      { rel: "dns-prefetch", href: "https://www.gstatic.com" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@300;400;600&display=swap" },

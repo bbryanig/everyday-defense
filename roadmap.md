@@ -1,4 +1,8 @@
 # Final Kids Kickboxing content review
+## Uploaded translation optimization brief
+- [ ] Centralize safe cookies and idempotent script/widget setup, remove failed scripts and retry on reconnection.
+- [ ] Add root connection hints, 44px language touch target and stronger native-banner/modal suppression; preserve four manual languages and Auto.
+- [ ] Run translation tests and verify mobile/desktop selector, reconnect recovery and unchanged content/checkout.
 ## Site speed and responsive translation
 - [x] Reduce redundant translation passes and avoid loading the translator for English visitors; one lifecycle, readiness callback and debounced content/navigation commands.
 - [x] Reduce initial image weight, prioritize the member-home image and improve narrow-screen text/layout; one shared offer image and no horizontal page overflow across 64 checks at 320/390/768/1366px.
