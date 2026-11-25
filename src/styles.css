@@ -129,10 +129,3 @@
   &:hover { transform: translateY(-2px); filter: brightness(1.1); }
 }
 
-/* Google Translate: hide its banner/tooltips, keep page position */
-.goog-te-banner-frame, .skiptranslate:not(.language-switcher *), #goog-gt-tt, .goog-tooltip, .goog-te-balloon-frame { display: none !important; }
-body { top: 0 !important; }
-.goog-text-highlight { background: none !important; box-shadow: none !important; }
-
-/* Oculta o seletor de idiomas enquanto qualquer diálogo modal/pop-up de plano estiver aberto */
-body:has([role="dialog"][data-state="open"]) .language-switcher { display: none !important; }
