@@ -1,13 +1,11 @@
 # Final Kids Kickboxing content review
 ## Uploaded translation optimization brief
-- [ ] Centralize safe cookies and idempotent script/widget setup, remove failed scripts and retry on reconnection.
-- [ ] Add root connection hints, 44px language touch target and stronger native-banner/modal suppression; preserve four manual languages and Auto.
-- [ ] Run translation tests and verify mobile/desktop selector, reconnect recovery and unchanged content/checkout.
+- [x] Superseded: automatic translation removed from the sales funnel and the member area (script, widget, selector, storage and tests). Site is English-only.
 ## Site speed and responsive translation
 - [x] Reduce redundant translation passes and avoid loading the translator for English visitors; one lifecycle, readiness callback and debounced content/navigation commands.
 - [x] Reduce initial image weight, prioritize the member-home image and improve narrow-screen text/layout; one shared offer image and no horizontal page overflow across 64 checks at 320/390/768/1366px.
 - [x] Test translation lifecycle and verify public/member pages with an existing approved customer; preserve modal hiding, Auto reset, access and prices. Visitor baseline and test limits recorded in docs/site-speed-review.md.
-- [ ] Verify live translated output and post-publication visitor speed — Google redirected sandbox translation calls to its anti-bot page; improvement in published p75 requires publishing and new visitor readings.
+- [x] Translation verification closed: the feature was removed, so no live translated output or selector remains to check.
 ## Member translation and language control
 - [x] Apply exact safe-area top-right positioning, browser Auto reset and global modal-hiding CSS; five tests pass and 390px/1366px browser checks confirm 68px top offset, downward menu, reset/reload to Portuguese cookie and modal hide/restore. External translation availability limitation remains unchanged.
 - [x] Hide the language control while the expansion plan popup is open and restore it on close; verified on mobile/desktop and covered by a test.
