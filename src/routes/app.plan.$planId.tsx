@@ -75,7 +75,7 @@ function PlanDetailPage() {
 
       <div className="mt-8 space-y-4">
         {plan.sessions.map((s, i) => (
-          <div key={i} className={`rounded-xl border bg-card p-4 sm:p-5 ${done[i] ? "border-primary/50 opacity-75" : "border-border"}`}>
+          <div key={i} id={`session-${i + 1}`} className={`scroll-mt-24 rounded-xl border bg-card p-4 sm:p-5 ${done[i] ? "border-primary/50 opacity-75" : "border-border"}`}>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 sm:gap-4">
               <div className="min-w-0">
                 <p className="eyebrow text-muted-foreground">Session {i + 1}</p>
@@ -99,6 +99,7 @@ function PlanDetailPage() {
                     key={j}
                     to="/app/activity/$id"
                     params={{ id: a.id }}
+                    search={{ plan: plan.id, session: i, block: j }}
                     className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-lg border border-border bg-secondary px-3 py-2.5 text-sm transition hover:border-primary"
                   >
                     <span className="min-w-0">

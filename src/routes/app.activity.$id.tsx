@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect } from "react";
-import { ArrowLeft, CheckCircle2, Heart, Lock } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, Heart, Lock } from "lucide-react";
 import { getActivity, type Activity } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
@@ -10,8 +10,21 @@ import { ActivityVideo } from "@/components/member/ActivityVideo";
 import { ActivityCard } from "@/components/member/ActivityCard";
 import { relatedActivities } from "@/lib/drill-videos";
 import { Button } from "@/components/ui/button";
+import { getPlan } from "@/lib/plans";
+
+type PlanSearch = { plan?: string; session?: number; block?: number };
 
 export const Route = createFileRoute("/app/activity/$id")({
+  validateSearch: (search: Record<string, unknown>): PlanSearch => {
+    const num = (v: unknown) => {
+      const n = Number(v);
+      return v !== undefined && v !== "" && Number.isInteger(n) && n >= 0 ? n : undefined;
+    };
+    const plan = typeof search["plan"] === "string" ? search["plan"] : undefined;
+    const session = num(search["session"]);
+    const block = num(search["block"]);
+    return plan && session !== undefined && block !== undefined ? { plan, session, block } : {};
+  },
   loader: ({ params }): Activity => {
     const a = getActivity(params.id);
     if (!a) throw notFound();
@@ -59,6 +72,7 @@ function Section({ title, items, ordered }: { title: string; items: string[]; or
 
 function ActivityPage() {
   const a = Route.useLoaderData();
+  const search = Route.useSearch();
   const access = useAccess();
   const fav = useStoredList("favorites");
   const done = useStoredList("completed");
@@ -78,6 +92,7 @@ function ActivityPage() {
         <p className="mt-2 text-sm opacity-80">Upgrade to Premium to unlock 150+ extra drills and games.</p>
         <Button asChild className="mt-6"><a href="https://pay.hotmart.com/I108064159Q?off=wljvxlh2&checkoutMode=10" target="_blank" rel="noreferrer">Upgrade to Premium</a></Button>
         <Link to="/app/library" className="mt-4 block text-sm underline">Back to library</Link>
+        <div className="mt-6 text-left text-foreground"><SessionNav search={search} /></div>
       </div>
     );
   }
@@ -97,6 +112,7 @@ function ActivityPage() {
       <Link to="/app/library" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-accent-text">
         <ArrowLeft className="h-4 w-4" /> Library
       </Link>
+      <SessionNav search={search} />
       {(() => { const img = techniqueImage(a); return (
         <figure className="overflow-hidden rounded-2xl border bg-card">
           <img src={img.src} alt={img.alt} width={1024} height={640} fetchPriority="high" decoding="async" className="aspect-[16/10] w-full object-cover sm:aspect-[16/7]" />
@@ -158,5 +174,58 @@ function ActivityPage() {
       <div className="h-24" aria-hidden />
       <ActivityTimer minutes={a.duration} />
     </div>
+  );
+}
+
+function SessionNav({ search }: { search: PlanSearch }) {
+  const plan = search.plan ? getPlan(search.plan) : undefined;
+  const session = plan && search.session !== undefined ? plan.sessions[search.session] : undefined;
+  if (!plan || !session || search.session === undefined || search.block === undefined) return null;
+  const s = search.session;
+  const b = search.block;
+  const link = (j: number) => {
+    const block = session.blocks[j];
+    const act = block ? getActivity(block.activity) : undefined;
+    return block && act ? { block, a: act } : undefined;
+  };
+  const prev = link(b - 1);
+  const next = link(b + 1);
+  return (
+    <nav aria-label="Session blocks" className="rounded-xl border bg-card p-3 sm:p-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+        <p className="min-w-0 truncate text-xs uppercase tracking-wide text-muted-foreground">
+          Session {s + 1} · Block {b + 1} of {session.blocks.length}
+        </p>
+        <Link to="/app/plan/$planId" params={{ planId: plan.id }} hash={`session-${s + 1}`} className="flex min-h-11 shrink-0 items-center text-sm font-semibold text-accent-text underline">
+          Back to session
+        </Link>
+      </div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-2">
+        {prev ? (
+          <Link to="/app/activity/$id" params={{ id: prev.a.id }} search={{ plan: plan.id, session: s, block: b - 1 }} className="flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-border bg-secondary px-3 py-2 text-sm hover:border-primary">
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span className="min-w-0">
+              <span className="block text-xs text-muted-foreground">Previous: {prev.block.label}</span>
+              <span className="block truncate font-medium">{prev.a.name}</span>
+            </span>
+          </Link>
+        ) : (
+          <span className="hidden sm:block" />
+        )}
+        {next ? (
+          <Link to="/app/activity/$id" params={{ id: next.a.id }} search={{ plan: plan.id, session: s, block: b + 1 }} className="flex min-h-11 min-w-0 items-center justify-end gap-2 rounded-lg bg-primary px-3 py-2 text-right text-sm text-primary-foreground">
+            <span className="min-w-0">
+              <span className="block text-xs opacity-80">Next: {next.block.label}</span>
+              <span className="block truncate font-semibold">{next.a.name}</span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
+          </Link>
+        ) : (
+          <Link to="/app/plan/$planId" params={{ planId: plan.id }} hash={`session-${s + 1}`} className="flex min-h-11 items-center justify-center rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">
+            Session complete · Back to session
+          </Link>
+        )}
+      </div>
+    </nav>
   );
 }
