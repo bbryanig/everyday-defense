@@ -1,4 +1,6 @@
 # Final Kids Kickboxing content review
+## Redistribute existing activity videos
+- [x] Balance the existing Drill Videos pool across all 338 activities by title/technique relevance; regenerated fixed links use all 100 sources, maximum reuse dropped from 154 to 18 activities, and 21 focused regression tests pass.
 ## Uploaded translation optimization brief
 - [x] Superseded: automatic translation removed from the sales funnel and the member area (script, widget, selector, storage and tests). Site is English-only.
 ## Site speed and responsive translation

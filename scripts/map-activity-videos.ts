@@ -1,11 +1,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { activities } from "../src/lib/activities";
-import { closestTechniqueVideo } from "../src/lib/video-matching";
+import { distributeTechniqueVideos } from "../src/lib/video-matching";
 
 const audit = JSON.parse(readFileSync("docs/member-video-audit.json", "utf8"));
 const metadata = new Map<string, { channel?: string }>(audit.folderVideos.map((row: { youtubeId: string; metadata: { channel?: string } }) => [row.youtubeId, row.metadata]));
+const assignments = distributeTechniqueVideos(activities);
 const mappings = activities.map((activity) => {
-  const match = closestTechniqueVideo(activity);
+  const match = assignments.get(activity.id);
   if (!match) throw new Error(`No available source for ${activity.id}`);
   return {
     videoId: match.source.youtubeId, title: match.source.title,

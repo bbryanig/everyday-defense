@@ -22,7 +22,7 @@ export function techniqueTags(text: string) {
 
 const folderTags: Record<string, string[]> = {
   "Front Kicks": ["front"], "Roundhouse Kicks": ["roundhouse"],
-  "Punch-Kick Combos": ["combo"], "Pad Work": ["pads"],
+  "Punch-Kick Combos": ["combo", "jab", "cross", "hook", "uppercut"], "Pad Work": ["pads"],
 };
 
 function activityWeights(activity: Activity) {
@@ -76,4 +76,31 @@ export function closestTechniqueVideo(activity: Activity, pool: readonly Matchin
   }
   const selected = shortlist[stableHash(activity.id) % shortlist.length];
   return selected ? { ...selected, matchKind: "technique" as const } : undefined;
+}
+
+// Balance the complete library, rather than independently choosing the same
+// winning title for every drill. Technique relevance remains the entry gate.
+export function distributeTechniqueVideos(items: readonly Activity[], pool: readonly MatchingSource[] = sources) {
+  const uniquePool = [...new Map(pool.map((source) => [source.youtubeId, source])).values()];
+  const usage = new Map<string, number>();
+  const matches = new Map<string, ReturnType<typeof closestTechniqueVideo>>();
+  const prepared = items.map((activity) => {
+    const ranked = rankTechniqueVideos(activity, uniquePool);
+    const best = ranked[0];
+    const candidates = best && best.score > 0
+      ? ranked.filter((candidate) => candidate.score > 0 && candidate.score >= best.score * 0.5)
+      : ranked;
+    return { activity, candidates, foundation: !best || best.score === 0 };
+  }).sort((a, b) => a.candidates.length - b.candidates.length || a.activity.id.localeCompare(b.activity.id));
+  for (const { activity, candidates, foundation } of prepared) {
+    const selected = [...candidates].sort((a, b) =>
+      (usage.get(a.source.youtubeId) ?? 0) - (usage.get(b.source.youtubeId) ?? 0)
+      || b.score - a.score
+      || stableHash(activity.id + a.source.youtubeId) - stableHash(activity.id + b.source.youtubeId)
+    )[0];
+    if (!selected) continue;
+    usage.set(selected.source.youtubeId, (usage.get(selected.source.youtubeId) ?? 0) + 1);
+    matches.set(activity.id, { ...selected, matchKind: foundation ? "foundation" : "technique" });
+  }
+  return matches;
 }
