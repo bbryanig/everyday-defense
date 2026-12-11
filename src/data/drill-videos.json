@@ -120,16 +120,18 @@
     "matchScore": 15
   },
   {
-    "videoId": "3RjqMz2b3jM",
-    "title": "3 Kickboxing Focus Mitt Drills",
+    "videoId": "A-PVMd1af8I",
+    "title": "Use these Techniques to Improve your Kick Shield Holding! Punch Equipment®",
     "channel": "YouTube",
-    "category": "Challenges",
+    "category": "Pad Work",
     "tier": "basic",
-    "sourceUrl": "https://www.youtube.com/watch?v=3RjqMz2b3jM",
+    "sourceUrl": "https://www.youtube.com/watch?v=A-PVMd1af8I",
     "relatedActivityId": "the-clinch-knee-burner",
     "matchKind": "technique",
     "matchedTechniques": [
-      "pads"
+      "roundhouse",
+      "pad",
+      "shield"
     ],
     "matchScore": 3
   },
