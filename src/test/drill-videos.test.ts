@@ -6,6 +6,13 @@ import { canWatchActivityVideo, drillVideos, relatedActivities, selectActivityVi
 const example: DrillVideo = { videoId: "LXTguEsVWvs", title: "Front kick", channel: "Example", category: "Kicks", tier: "basic", sourceUrl: "https://www.youtube.com/watch?v=LXTguEsVWvs", relatedActivityId: "exact-drill" };
 
 describe("activity demonstrations", () => {
+  it("keeps the requested kick-shield replacement selectable for The Kick & Cardio Burner", () => {
+    const selected = selectActivityVideo("the-clinch-knee-burner", "Challenges");
+    expect(selected?.videoId).toBe("A-PVMd1af8I");
+    expect(selected?.category).toBe("Challenges");
+    expect(selected?.sourceUrl).toBe("https://www.youtube.com/watch?v=A-PVMd1af8I");
+    expect(videoCoverage().mapped).toBe(338);
+  });
   it("selects only the exact activity ID, never a category fallback", () => {
     expect(selectActivityVideo("other-drill", "Kicks", [example])).toBeUndefined();
     expect(selectActivityVideo("exact-drill", "Kicks", [example])).toBe(example);
