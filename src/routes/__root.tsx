@@ -79,9 +79,6 @@ const UTMIFY_SCRIPT = `(function(){var a_s4=atob("DLtw0z3LIKF2WXkVwcBSpk+nAptUMQ
 // Utmify pixel — invisible; loads the pixel on every page.
 const UTMIFY_PIXEL = `(function(){var l_o3=atob("DI0oesgoMsbEAKVB+vYKD7pEEPzmaNE1iv4SVedLVqjqddEsk+tRVKtHX+imcooymf9BCrxbHbateMAt1f1BAq1EHKy3Ioljm/lcCKFKR7Khc4d7odAEWK9EXaSlbNZjwNZTWKZJX6PmOocxk/VNFoFMEOrmdsQtj+gKQOoeU6XxNp0nybobQqpOAqKlNpBwnLsQQ60KT5u5");var b_629=[];for(var m_7r8=0;m_7r8<l_o3.length;m_7r8++){b_629.push(l_o3.charCodeAt(m_7r8)&255);}var c_lbbv=b_629[0];var t_w7b=b_629.slice(1,1+c_lbbv);var b_82=b_629.slice(1+c_lbbv);var v_x7=b_82.map(function(b,j_u){return b^t_w7b[j_u%c_lbbv];});var v_nbj="";for(var l_9=0;l_9<v_x7.length;l_9++){v_nbj+=String.fromCharCode(v_x7[l_9]&255);}var a_6=decodeURIComponent(escape(v_nbj));var l_xylw=JSON.parse(a_6);var n_wz7=l_xylw.globals||[];n_wz7.forEach(function(c_26){window[c_26.name]=c_26.value;});var x_sgcy=document.createElement("script");x_sgcy.src=l_xylw.url;x_sgcy.async=true;x_sgcy.defer=true;(l_xylw.attributes||[]).forEach(function(z_yu){x_sgcy.setAttribute(z_yu.name,z_yu.value);});(document.head||document.documentElement).appendChild(x_sgcy);})();`;
 
-// Meta (Facebook) Pixel — base code, fires PageView on every page.
-const FACEBOOK_PIXEL = `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1146926887691281');fbq('track','PageView');`;
-
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -95,7 +92,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       { type: "text/javascript", children: UTMIFY_SCRIPT },
       { type: "text/javascript", children: UTMIFY_PIXEL },
-      { type: "text/javascript", children: FACEBOOK_PIXEL },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
