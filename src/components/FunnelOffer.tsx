@@ -10,21 +10,29 @@ const SRC = "https://checkout.hotmart.com/lib/hotmart-checkout-elements.js";
 
 function HotmartWidget() {
   useEffect(() => {
+    const el = document.getElementById("hotmart-sales-funnel");
+    if (!el) return;
+    // Reinstall the official widget, without retaining a previous page's script.
+    document.querySelectorAll(`script[src="${SRC}"]`).forEach((script) => script.remove());
+    el.replaceChildren();
+    let disposed = false;
     const mount = () => {
-      const el = document.getElementById("hotmart-sales-funnel");
-      if (el) el.innerHTML = "";
-      window.checkoutElements?.init("salesFunnel").mount("#hotmart-sales-funnel");
+      if (disposed || !el.isConnected) return;
+      if (!window.checkoutElements) return;
+      el.replaceChildren();
+      window.checkoutElements.init("salesFunnel").mount("#hotmart-sales-funnel");
     };
-    if (window.checkoutElements) return mount();
-    let s = document.querySelector<HTMLScriptElement>(`script[src="${SRC}"]`);
-    if (!s) {
-      s = document.createElement("script");
-      s.src = SRC;
-      s.async = true;
-      document.body.appendChild(s);
-    }
+    const s = document.createElement("script");
+    s.src = SRC;
+    s.async = true;
     s.addEventListener("load", mount);
-    return () => s?.removeEventListener("load", mount);
+    document.body.appendChild(s);
+    return () => {
+      disposed = true;
+      s.removeEventListener("load", mount);
+      s.remove();
+      el.replaceChildren();
+    };
   }, []);
   return <div id="hotmart-sales-funnel" className="min-h-[120px]" />;
 }
