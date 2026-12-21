@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, ShieldCheck, Eye, Footprints, Zap, Hand, Users } from "lucide-react";
+import { Check, ShieldCheck, Eye, Footprints, Zap, Hand, Users, ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { offer, checkoutReady } from "@/lib/offer";
 import { salesImages as img } from "@/lib/sales-images";
