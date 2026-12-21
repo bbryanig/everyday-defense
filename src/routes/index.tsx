@@ -1,39 +1,65 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, ShieldCheck, Users, BookOpen, Smartphone, ClipboardCheck, ArrowRight, Eye, MessageCircle, Footprints, Home, Lock, MapPin, Star } from "lucide-react";
+import { Check, ShieldCheck, Eye, MessageCircle, Footprints, Home, Lock, ArrowRight } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { activities, programs } from "@/lib/content";
 import { offer, checkoutReady } from "@/lib/offer";
 import { salesImages as img } from "@/lib/sales-images";
 
+// Structure and visual pattern follow Bryan's reference page
+// (selfdefensewomanofficial.lovable.app), adapted for ALL audiences:
+// adults, women, kids with parents, and families. Transparent hero mockup,
+// red accent on cool off-white / deep petrol, condensed uppercase display type.
+
+const display = "font-['Archivo',sans-serif] uppercase";
+const RED = "#C1272D";
+const DARK = "#0D1B23";
+const DARK_CARD = "#15262F";
+const LIGHT = "#EDF2F4";
+const CARD_LIGHT = "#E7EEF1";
+const INK = "#10222E";
+const MUTED = "#52646F";
 
 const faqs = [
-  ["What is PRACTICAL SELF-DEFENSE?", "It is a digital personal-safety education product with structured learning programs, practical activities, worksheets and fictional decision-making scenarios."],
-  ["Who is it designed for?", "The product includes separate learning paths for adults, women and children ages 6–12, plus shared safety libraries for home, travel, digital and emergency planning."],
+  ["What is PRACTICAL SELF-DEFENSE?", "It is a digital personal-safety education product with structured learning programs, practical activities, worksheets and fictional decision-making scenarios for adults, women, kids and families."],
+  ["Who is it designed for?", "Everyone: separate learning paths for adults, women and children ages 6–12, plus shared safety libraries for families, home, travel, digital and emergency planning."],
   ["Is there a dedicated program for women?", "Yes. Women's Personal Safety is a separate four-week learning path with its own lessons and activities."],
   ["Is there a program for children?", "Yes. Kids' Personal Safety is a six-week educational program for ages 6–12. A parent or guardian must participate. It is not a fighting course."],
-  ["What is the difference between Basic and Premium?", "Basic includes 240 activities, balanced as 80 for each audience. Premium includes all 360 activities, balanced as 120 for each audience, plus three digital resources."],
+  ["What is the difference between Basic and Premium?", "Basic includes 240 activities, balanced as 80 for each audience. Premium includes all 360 activities, balanced as 120 for each audience, plus three bonus resources."],
   ["Are physical techniques taught?", "The curriculum emphasizes awareness, prevention, boundaries, safe disengagement and help-seeking. Any future physical demonstration must be reviewed by a qualified instructor before publication."],
   ["Are videos included?", "Only verified videos that have actually been produced and added will be shown. Lessons without a supplied recording are clearly identified; no placeholder video is presented as real."],
-  ["Can I use it on a computer or phone?", "The desktop web experience is designed for modern browsers and the member area is mobile responsive."],
-  ["Is this a physical product?", "No. PRACTICAL SELF-DEFENSE is a digital product."],
+  ["Can I use it on a computer or phone?", "The web experience is designed for modern browsers and the member area is mobile responsive on phone, tablet and computer."],
+  ["Is this a physical product?", "No. PRACTICAL SELF-DEFENSE is a digital product with instant access after purchase."],
   ["Does the program guarantee personal safety?", "No. No educational program can guarantee protection in every situation. The material supports awareness and safer decision-making and does not replace emergency services or qualified instruction."],
 ];
 
 function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
   const config = offer[tier];
+  const label = tier === "premium" ? "Get Complete Access" : "Choose Basic";
+  const styles =
+    tier === "premium"
+      ? "bg-[#C1272D] text-white hover:bg-[#A51F26]"
+      : "border-2 border-[#10222E]/25 bg-white text-[#10222E] hover:border-[#C1272D] hover:text-[#C1272D]";
   if (checkoutReady(config)) {
-    return <a href={config.checkoutUrl!} className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0A82E] px-6 py-4 font-display text-base font-bold text-black shadow-lg transition hover:bg-[#C9920E]">{tier === "premium" ? "Get Complete Premium Access" : "Get Basic Access"} <ArrowRight className="h-5 w-5" /></a>;
+    return (
+      <a href={config.checkoutUrl!} className={`flex w-full items-center justify-center gap-2 rounded-lg px-6 py-4 text-lg font-semibold tracking-wide transition ${display} ${styles}`}>
+        {label} <ArrowRight className="h-5 w-5" />
+      </a>
+    );
   }
-  return <button type="button" disabled className="w-full cursor-not-allowed rounded-xl bg-[#E0A82E]/70 px-6 py-4 font-display text-base font-bold text-black/70">Access Opening Soon</button>;
+  return (
+    <button type="button" disabled className={`w-full cursor-not-allowed rounded-lg px-6 py-4 text-lg font-semibold tracking-wide opacity-70 ${display} ${styles}`}>
+      Access Opening Soon
+    </button>
+  );
 }
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PRACTICAL SELF-DEFENSE | 300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios" },
-      { name: "description", content: "300+ self-defense drills, safety activities and real-life scenarios, with structured programs for adults, women and kids." },
-      { property: "og:title", content: "PRACTICAL SELF-DEFENSE | 300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios" },
-      { property: "og:description", content: "Structured personal-safety programs and practical activities for adults, women and families." },
+      { title: "300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios for Adults, Women, Kids & Families" },
+      { name: "description", content: "300+ ready-to-use self-defense drills, safety activities and real-life scenarios with structured programs for adults, women, kids and families." },
+      { property: "og:title", content: "300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios" },
+      { property: "og:description", content: "Structured personal-safety programs and practical activities for adults, women, kids and families." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -41,235 +67,251 @@ export const Route = createFileRoute("/")({
   component: SalesPage,
 });
 
+function SectionHead({ eyebrow, title, text, dark = false }: { eyebrow: string; title: string; text?: string; dark?: boolean }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      <p className={`text-sm font-semibold tracking-[0.22em] text-[#C1272D] ${display}`}>{eyebrow}</p>
+      <h2 className={`mt-3 text-4xl font-semibold leading-[1.05] md:text-5xl ${display} ${dark ? "text-white" : "text-[#10222E]"}`}>{title}</h2>
+      {text ? <p className={`mt-5 text-lg leading-relaxed ${dark ? "text-white/70" : "text-[#52646F]"}`}>{text}</p> : null}
+    </div>
+  );
+}
+
 function SalesPage() {
   const categories = [
-    { icon: Eye, title: "Awareness & Prevention", text: "Notice your surroundings, recognize warning signs and make informed everyday decisions.", src: img.awareness },
-    { icon: MessageCircle, title: "Boundaries & Communication", text: "Practise clear communication, personal boundaries and non-confrontational responses.", src: img.boundaries },
-    { icon: Footprints, title: "Movement & Safe Disengagement", text: "Understand personal space, exits, distance and ways to leave uncomfortable settings.", src: img.movement },
-    { icon: Home, title: "Home, Travel & Public Safety", text: "Apply practical safety habits to familiar environments, journeys and public places.", src: img.homeTravel },
-    { icon: Lock, title: "Digital & Emergency Preparedness", text: "Review privacy, trusted contacts, emergency information and family planning.", src: img.digitalEmergency },
-    { icon: MapPin, title: "Real-Life Safety Scenarios", text: "Work through fictional situations and compare safer ways to seek support or leave.", src: img.scenarios },
+    { icon: ShieldCheck, title: "300+ Drills, Activities & Scenarios", text: "A ready-to-use library of self-defense drills and safety activities for adults, women, kids and families, organized so you always know what to practice next." },
+    { icon: Eye, title: "Awareness & Prevention", text: "Notice your surroundings, recognize warning signs and make informed everyday decisions before a situation escalates." },
+    { icon: MessageCircle, title: "Boundaries & Communication", text: "Practice clear communication, personal boundaries and calm, non-confrontational responses for every age group." },
+    { icon: Footprints, title: "Movement & Safe Disengagement", text: "Understand personal space, exits, distance and practical ways to leave uncomfortable settings safely." },
+    { icon: Home, title: "Home, Travel & Public Safety", text: "Apply practical safety habits at home, on journeys and in public places, with routines the whole family can follow." },
+    { icon: Lock, title: "Digital, Emergency & Real Scenarios", text: "Review privacy, trusted contacts and emergency planning, then work through real-life scenarios and safer choices." },
   ];
   const audienceCards = [
-    { title: "Adults", text: "An eight-week program for adult personal safety, awareness, boundaries and emergency preparation.", src: img.adults, alt: "Adults practising personal safety drills with an instructor" },
-    { title: "Women", text: "A dedicated four-week path focused on women's personal safety, boundaries and everyday situations.", src: img.women, alt: "Women practising boundary and safe-exit drills with an instructor" },
-    { title: "Kids Ages 6–12", text: "A six-week, age-appropriate educational program completed with a parent or guardian.", src: img.kids, alt: "Kids practising voice and posture in a safety class with parents present" },
-    { title: "Parents & Families", text: "Shared safety resources that help families discuss trusted adults, routines and emergency plans.", src: img.families, alt: "Parents and kids learning family safety together in class" },
+    { title: "Adults", text: "An eight-week program for adult personal safety: awareness, boundaries, safe disengagement and emergency preparation, step by step." },
+    { title: "Women", text: "A dedicated four-week path focused on women's personal safety, boundaries, confidence and everyday situations." },
+    { title: "Kids Ages 6–12 With Parents", text: "A six-week, age-appropriate educational program completed together with a parent or guardian. Voice, posture, trusted adults and safe choices." },
+    { title: "Parents & Families", text: "Shared safety resources that help families discuss trusted adults, routines, meeting points and emergency plans together." },
   ];
   const bonuses = [
-    { title: "Personal Safety Planner", text: "A practical planner for everyday routines, trusted contacts, safety habits and weekly reviews.", src: img.bonusPlanner },
-    { title: "Family Safety Workbook", text: "Parent-guided worksheets for trusted adults, child-friendly boundaries and family communication.", src: img.bonusWorkbook },
-    { title: "30-Day Awareness Challenge", text: "Thirty short, low-risk activities to build observation, communication and planning habits.", src: img.bonusChallenge },
+    { n: 1, title: "Personal Safety Planner", text: "A practical planner for everyday routines, trusted contacts, safety habits and weekly reviews for adults and families.", src: img.bonusPlanner, alt: "Adult man and woman filling in the Personal Safety Planner together" },
+    { n: 2, title: "Family Safety Workbook", text: "Parent-guided worksheets for trusted adults, child-friendly boundaries and family communication, done together at home.", src: img.bonusWorkbook, alt: "Parents helping their child complete the Family Safety Workbook" },
+    { n: 3, title: "30-Day Awareness Challenge", text: "Thirty short, low-risk daily activities to build observation, communication and planning habits for everyone.", src: img.bonusChallenge, alt: "Woman and adult man practicing an awareness and safe-exit drill in class" },
   ];
-  const steps = [
-    ["1", "Choose your path", "Start with the program built for adults, women or kids ages 6–12."],
-    ["2", "Follow the weeks", "Short lessons, guided activities and knowledge checks, week by week."],
-    ["3", "Build the habit", "Track progress and revisit the library whenever you need a refresher."],
-  ];
-  return (
-    <div className="bg-[#F6EFE3] text-[#14110D]">
-      <div className="whitespace-nowrap bg-[#14110D] px-2 py-2 text-center text-[9px] font-bold uppercase tracking-[0.1em] text-[#F6EFE3] sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.18em]"><span className="sm:hidden">Practical Safety Education · Adults · Women · Kids</span><span className="hidden sm:inline">Practical Personal Safety Education · Digital Access · Adults · Women · Kids</span></div>
+  const seeInside = [
+    { program: programs.find((p) => p.id === "adult"), src: img.adults, alt: "Adults practicing personal safety drills with an instructor" },
+    { program: programs.find((p) => p.id === "women"), src: img.women, alt: "Women practicing boundary and safe-exit drills with an instructor" },
+    { program: programs.find((p) => p.id === "kids"), src: img.kids, alt: "Kids practicing voice and posture in a safety class with parents present" },
+  ].filter((s): s is { program: (typeof programs)[number]; src: string; alt: string } => Boolean(s.program));
 
-      <section className="mx-auto max-w-6xl px-5 pb-10 pt-6 text-center md:pb-14 md:pt-8">
-        <p className="eyebrow text-[#9E2B1E]">Practical Self-Defense</p>
-        <h1 className="mx-auto mt-3 max-w-4xl text-[29px] leading-[1.08] sm:text-5xl md:text-[52px] md:leading-[1.05]">
-          <span className="text-[#C9920E]">300+</span> Self-Defense Drills, Safety Activities &amp; Real-Life Scenarios
+  return (
+    <div style={{ background: LIGHT, color: INK }}>
+      {/* Top bar */}
+      <div className={`px-4 py-2.5 text-center text-xs font-semibold tracking-[0.18em] text-white sm:text-sm ${display}`} style={{ background: DARK }}>
+        Special Offer • Instant Access After Purchase
+      </div>
+
+      {/* Hero */}
+      <section className="mx-auto max-w-5xl px-5 pb-16 pt-10 text-center md:pt-14">
+        <h1 className={`font-extrabold leading-[1.02] ${display}`}>
+          <span className="block text-7xl font-black leading-none text-[#C1272D] md:text-8xl">300+</span>
+          <span className="mx-auto mt-3 block max-w-4xl text-4xl md:text-[52px] md:leading-[1.05]">
+            Ready-to-Use Self-Defense Drills, Safety Activities &amp; Real-Life Scenarios
+          </span>
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#6B6257] md:text-lg">
-          Structured personal-safety programs, guided exercises and real-life scenarios — calm, practical and built for everyday life.
+        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>For Adults, Women, Kids &amp; Families</p>
+        <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
+          Get instant access to organized drills, scenarios and class activities designed to help everyone build awareness, confidence and safer everyday habits, with structured programs for each audience.
         </p>
-        <div className="relative mx-auto mt-6 max-w-[620px]">
-          <img src={img.hero} alt="Practical Self-Defense app on tablet and phone with printed workbooks" width="2048" height="1152" fetchPriority="high" decoding="async" className="mx-auto max-h-[240px] w-full rounded-3xl object-contain shadow-2xl sm:max-h-[340px] md:max-h-[360px]" />
-          <span className="absolute -right-2 top-4 rotate-6 rounded-full bg-[#9E2B1E] px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-white shadow-lg sm:right-6">Bonuses Included</span>
-        </div>
-        <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2.5">
-          {["300+ activities", "3 structured programs", "54 guided lessons", "Kids with a parent", "Phone, tablet & computer"].map((chip) => (
-            <span key={chip} className="inline-flex items-center gap-1.5 rounded-full border border-[#14110D]/15 bg-white px-3.5 py-1.5 text-sm font-semibold"><Check className="h-4 w-4 text-[#C9920E]" />{chip}</span>
-          ))}
-        </div>
-        <a href="#pricing" className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0A82E] px-8 py-4 font-display text-lg font-bold text-black shadow-lg transition hover:bg-[#C9920E] sm:mx-auto sm:w-auto sm:min-w-[420px]">Get Instant Access <ArrowRight className="h-5 w-5" /></a>
-        <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#6B6257]">
-          <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-[#9E2B1E]" /> Prevention-first education</span>
-          <span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-[#9E2B1E]" /> Three separate learning paths</span>
-          <span className="inline-flex items-center gap-2"><BookOpen className="h-4 w-4 text-[#9E2B1E]" /> Structured lessons and activities</span>
-        </div>
+        <img
+          src={img.hero}
+          alt="300+ Self-Defense Drills library for adults, women, kids and families on book, laptop, tablet and phone"
+          width="1400"
+          height="630"
+          fetchPriority="high"
+          decoding="async"
+          className="mx-auto mt-8 w-full max-w-[820px]"
+        />
+        <a href="#pricing" className={`mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white shadow-lg transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
+          Get My Self-Defense Drills Now
+        </a>
+        <p className="mt-4 text-sm" style={{ color: MUTED }}>
+          Basic includes 240 activities · Premium includes the complete 360 collection and all bonuses
+        </p>
       </section>
 
-      <section id="inside" className="bg-[#14110D] px-5 py-16 text-[#F6EFE3] md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#E0A82E]">What's Inside</p>
-          <h2 className="mt-3 text-3xl md:text-5xl">A Practical Safety Library, Organized for Real Life</h2>
-          <p className="mt-5 text-lg leading-relaxed text-[#F6EFE3]/70">Organized by audience, goal and everyday environment — not a random collection of disconnected tips.</p>
-        </div>
+      {/* What's Inside */}
+      <section id="inside" className="px-5 py-16 md:py-20">
+        <SectionHead eyebrow="What's Inside" title="What Will You Receive?" text="Everything you need to bring more structure, variety and confidence to personal safety practice for the whole family." />
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
-            <article key={c.title} className="overflow-hidden rounded-2xl bg-white text-[#14110D] shadow-xl">
-              <img src={c.src} alt={c.title} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
-              <div className="p-6">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-[#F6EFE3] text-[#9E2B1E]"><c.icon className="h-5 w-5" /></span>
-                <h3 className="mt-4 text-lg">{c.title}</h3>
-                <p className="mt-2 leading-relaxed text-[#6B6257]">{c.text}</p>
-              </div>
+            <article key={c.title} className="rounded-xl border border-[#10222E]/10 bg-white p-7">
+              <span className="grid h-12 w-12 place-items-center rounded-full" style={{ background: CARD_LIGHT }}>
+                <c.icon className="h-6 w-6 text-[#C1272D]" />
+              </span>
+              <h3 className={`mt-5 text-xl font-semibold leading-tight ${display}`}>{c.title}</h3>
+              <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>{c.text}</p>
             </article>
           ))}
         </div>
       </section>
 
+      {/* Who Is This For */}
       <section className="px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#9E2B1E]">Who Is It For?</p>
-          <h2 className="mt-3 text-3xl md:text-5xl">Separate Learning Paths for Different Needs</h2>
-          <p className="mt-5 text-lg text-[#6B6257]">Adults, women and children do not learn personal safety in exactly the same way. Each program has its own curriculum.</p>
-        </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 sm:grid-cols-2">
+        <SectionHead eyebrow="Who Is This For?" title="Built for Everyone Who Wants to Feel Safer" text="Adults, women and children do not learn personal safety in exactly the same way. Each audience has its own structured program." />
+        <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
           {audienceCards.map((card) => (
-            <article key={card.title} className="overflow-hidden rounded-3xl bg-white shadow-xl">
-              <img src={card.src} alt={card.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
-              <div className="p-7"><h3 className="text-xl">{card.title}</h3><p className="mt-3 leading-relaxed text-[#6B6257]">{card.text}</p></div>
+            <article key={card.title} className="rounded-xl p-8" style={{ background: CARD_LIGHT }}>
+              <h3 className={`text-2xl font-semibold text-[#C1272D] ${display}`}>{card.title}</h3>
+              <p className="mt-3 text-lg leading-relaxed" style={{ color: MUTED }}>{card.text}</p>
             </article>
           ))}
         </div>
+        <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed" style={{ color: MUTED }}>
+          This material is an independent personal-safety education resource. It does not replace qualified instruction, training safety rules or appropriate supervision.
+        </p>
       </section>
 
-      <section className="bg-white px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#9E2B1E]">How It Works</p>
-          <h2 className="mt-3 text-3xl md:text-5xl">Simple to Start, Easy to Follow</h2>
-        </div>
-        <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-3">
-          {steps.map(([n, title, text]) => (
-            <article key={n} className="rounded-2xl bg-[#F6EFE3] p-7 text-center">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#14110D] font-display text-xl font-bold text-[#E0A82E]">{n}</span>
-              <h3 className="mt-5 text-lg">{title}</h3>
-              <p className="mt-2 leading-relaxed text-[#6B6257]">{text}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mx-auto mt-12 grid max-w-6xl gap-5 md:grid-cols-3">
-          {programs.map((p) => (
-            <article key={p.id} className="rounded-2xl bg-[#14110D] p-7 text-[#F6EFE3]">
-              <p className="eyebrow text-[#E0A82E]">{p.weeks.length} Weeks · {p.weeks.length * 3} Lessons</p>
-              <h3 className="mt-3 text-xl">{p.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#F6EFE3]/70">{p.description}</p>
-              <ul className="mt-5 space-y-2 text-sm">{p.objectives.slice(0, 3).map((o) => <li key={o} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#E0A82E]" />{o}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#9E2B1E]">Premium Bonuses</p>
-          <h2 className="mt-3 text-3xl md:text-5xl">Three Extra Resources for Practical Planning</h2>
-          <p className="mt-5 text-lg text-[#6B6257]">Premium includes three real digital resources that extend the learning experience.</p>
-        </div>
+      {/* Bonuses */}
+      <section className="px-5 py-16 text-white md:py-20" style={{ background: DARK }}>
+        <SectionHead dark eyebrow="Exclusive Bonuses" title="Get 3 Premium Bonuses Free" text="Included with the Premium Plan, for adults, women, kids and families." />
         <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
           {bonuses.map((b) => (
-            <article key={b.title} className="overflow-hidden rounded-3xl bg-white shadow-xl">
-              <div className="relative">
-                <img src={b.src} alt={`${b.title} cover`} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
-                <span className="absolute right-4 top-4 rounded-full bg-[#E0A82E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-black shadow-lg">Bonus</span>
+            <article key={b.title} className="overflow-hidden rounded-xl border border-white/10" style={{ background: DARK_CARD }}>
+              <img src={b.src} alt={b.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+              <div className="p-7">
+                <p className={`text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>Free Bonus #{b.n}</p>
+                <h3 className={`mt-2 text-2xl font-semibold leading-tight ${display}`}>{b.title}</h3>
+                <p className="mt-3 leading-relaxed text-white/70">{b.text}</p>
               </div>
-              <div className="p-6"><p className="leading-relaxed text-[#6B6257]">{b.text}</p></div>
             </article>
           ))}
         </div>
-        <img src={img.planner} alt="Personal safety planner and checklist" loading="lazy" decoding="async" className="mx-auto mt-10 aspect-[16/9] w-full max-w-4xl rounded-3xl object-cover shadow-xl" />
       </section>
 
-      <section id="pricing" className="bg-[#14110D] px-5 py-16 text-[#F6EFE3] md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#E0A82E]">Choose Your Library</p>
-          <h2 className="mt-3 text-3xl md:text-5xl">Choose the Level of Access That Fits You</h2>
-          <p className="mt-5 text-lg text-[#F6EFE3]/70">Both plans include all three audience paths. Premium unlocks the complete balanced collection and bonuses.</p>
-        </div>
-        <div className="mx-auto mt-12 grid max-w-5xl items-start gap-7 md:grid-cols-2">
-          <article className="rounded-3xl bg-white p-8 text-[#14110D] shadow-xl">
-            <p className="eyebrow text-[#6B6257]">Starter Library</p>
-            <h3 className="mt-2 text-3xl">Basic Plan</h3>
-            <p className="mt-3 text-[#6B6257]">A broad starting collection with balanced content for every audience.</p>
-            <p className="mt-6 rounded-lg bg-[#F6EFE3] px-4 py-3 font-display text-sm font-bold uppercase">240 Practical Activities</p>
-            <p className="mt-5 text-sm text-[#6B6257]">80 activities for adults / men · 80 for women · 80 for kids</p>
-            <ul className="mt-6 space-y-3 text-sm">
-              {["All three structured learning programs", "Adult Personal Safety — 8 weeks", "Women's Personal Safety — 4 weeks", "Kids' Personal Safety — 6 weeks", "240 activities across all eight collections", "Searchable activity library and learning progress"].map((v) => <li key={v} className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-[#C9920E]" />{v}</li>)}
+      {/* Pricing */}
+      <section id="pricing" className="px-5 py-16 md:py-20">
+        <SectionHead eyebrow="Choose Your Self-Defense Library" title="Choose the Library That Fits Your Family" text="Both plans include all three audience programs. Premium unlocks the complete balanced collection and every bonus." />
+        <div className="mx-auto mt-14 grid max-w-5xl items-start gap-8 md:grid-cols-2">
+          <article className="rounded-xl border border-[#10222E]/15 bg-white p-8">
+            <p className={`text-sm font-semibold tracking-[0.2em] ${display}`} style={{ color: MUTED }}>Starter</p>
+            <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Basic Plan</h3>
+            <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>A ready-to-use collection for everyone who wants more structure and variety in personal safety practice.</p>
+            <p className={`mt-6 rounded-lg px-4 py-3 text-center text-lg font-semibold ${display}`} style={{ background: CARD_LIGHT }}>240 Drills &amp; Activities</p>
+            <p className="mt-4 text-center text-sm" style={{ color: MUTED }}>80 for adults · 80 for women · 80 for kids</p>
+            <ul className="mt-7 space-y-3">
+              {["240 self-defense drills & activities", "Adult Personal Safety — 8 weeks", "Women's Personal Safety — 4 weeks", "Kids' Personal Safety — 6 weeks, with parents", "Organized by audience, level and goal", "Searchable digital library, phone & computer", "Learning progress tracking"].map((v) => (
+                <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
+              ))}
             </ul>
             <div className="mt-8"><PurchaseAction tier="basic" /></div>
           </article>
-          <article className="relative rounded-3xl border-2 border-[#E0A82E] bg-[#1E1A14] p-8 shadow-2xl">
-            <p className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#9E2B1E] px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-white">Complete Collection</p>
-            <p className="eyebrow text-[#E0A82E]">Premium</p>
-            <h3 className="mt-2 text-3xl">Premium Plan</h3>
-            <p className="mt-3 text-[#F6EFE3]/70">The complete activity library, with equal depth across all three audiences.</p>
-            <p className="mt-6 rounded-lg bg-[#E0A82E] px-4 py-3 font-display text-sm font-bold uppercase text-black">360 Complete Activities</p>
-            <p className="mt-5 text-sm text-[#F6EFE3]/70">120 activities for adults / men · 120 for women · 120 for kids</p>
-            <ul className="mt-6 space-y-3 text-sm">
-              {["Everything in Basic", "All 360 unique activities across eight collections", "Complete scenario and safety libraries", "Personal Safety Planner bonus", "Family Safety Workbook bonus", "30-Day Awareness Challenge bonus", "Full learning progress and activity completion"].map((v) => <li key={v} className="flex gap-3"><Check className="h-5 w-5 shrink-0 text-[#E0A82E]" />{v}</li>)}
+
+          <article className="relative rounded-xl border-2 border-[#C1272D] p-8 text-white shadow-2xl" style={{ background: DARK }}>
+            <p className={`absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#C1272D] px-5 py-2 text-sm font-semibold tracking-wide text-white ${display}`}>Best Value — Most Popular</p>
+            <p className={`mt-2 text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>Complete</p>
+            <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Premium Plan</h3>
+            <p className="mt-3 leading-relaxed text-white/70">Everything in Basic plus the complete 360 collection and all Premium bonuses, for the whole family.</p>
+            <p className={`mt-6 rounded-lg bg-[#C1272D] px-4 py-3 text-center text-lg font-semibold text-white ${display}`}>Complete 360 Collection + All Bonuses</p>
+            <div className="mt-6 rounded-lg bg-white p-3">
+              <img src={img.hero} alt="Complete self-defense drill library for adults, women, kids and families" loading="lazy" decoding="async" className="w-full" />
+            </div>
+            <p className="mt-4 text-center text-sm text-white/70">120 activities for adults · 120 for women · 120 for kids</p>
+            <ul className="mt-7 space-y-3">
+              {["Everything in Basic", "All 360 drills, activities & scenarios", "Complete home, travel, digital & emergency libraries", "Bonus: Personal Safety Planner", "Bonus: Family Safety Workbook", "Bonus: 30-Day Awareness Challenge", "Full learning progress for every audience"].map((v) => (
+                <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
+              ))}
             </ul>
             <div className="mt-8"><PurchaseAction tier="premium" /></div>
           </article>
         </div>
       </section>
 
-      <section className="px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="eyebrow text-[#9E2B1E]">See Inside</p>
-          <h2 className="mt-3 text-3xl md:text-5xl">Preview the Actual Learning Structure</h2>
-          <p className="mt-5 text-lg text-[#6B6257]">Real examples from the curriculum and activity library included in the product.</p>
-        </div>
-        <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-3">
-          {programs.map((p) => (
-            <article key={p.id} className="overflow-hidden rounded-2xl bg-white shadow-xl">
-              <img src={p.id === "adult" ? img.adults : p.id === "women" ? img.women : img.kids} alt={p.name} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover object-top" />
-              <div className="p-6">
-                <p className="eyebrow text-[#9E2B1E]">{p.weeks.length}-Week Program</p>
-                <h3 className="mt-2 text-lg">{p.name}</h3>
-                <ul className="mt-4 space-y-2 text-sm text-[#6B6257]">{p.weeks.slice(0, 3).map((w) => <li key={w.week}><strong className="text-[#14110D]">Week {w.week}:</strong> {w.title}</li>)}</ul>
-                <p className="mt-5 text-xs text-[#6B6257]">{activities.filter((a) => a.collection === p.id).length} activities in this program collection.</p>
+      {/* See Inside */}
+      <section className="px-5 py-16 text-white md:py-20" style={{ background: DARK }}>
+        <SectionHead dark eyebrow="See Inside" title="Explore the Material Before You Buy" text="Real programs for adults, women and kids with parents: 54 guided lessons across 18 weeks, plus the full activity library." />
+        <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
+          {seeInside.map(({ program: p, src, alt }) => (
+            <article key={p.id} className="overflow-hidden rounded-xl border border-white/10" style={{ background: DARK_CARD }}>
+              <img src={src} alt={alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
+              <div className="p-7">
+                <p className={`text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>{p.weeks.length}-Week Program</p>
+                <h3 className={`mt-2 text-2xl font-semibold leading-tight ${display}`}>{p.name}</h3>
+                <ul className="mt-4 space-y-2 text-white/70">
+                  {p.weeks.slice(0, 3).map((w) => (
+                    <li key={w.week}><strong className="text-white">Week {w.week}:</strong> {w.title}</li>
+                  ))}
+                </ul>
+                <p className="mt-5 text-sm text-white/50">{activities.filter((a) => a.collection === p.id).length} activities in this program collection.</p>
               </div>
             </article>
           ))}
         </div>
-        <div className="mx-auto mt-8 grid max-w-6xl gap-4 sm:grid-cols-2">
-          {activities.filter((a) => a.tier === "basic").slice(0, 4).map((a) => (
-            <article key={a.id} className="rounded-2xl bg-white p-5 shadow">
-              <p className="eyebrow text-[#9E2B1E]">{a.audience} · {a.type}</p>
-              <h3 className="mt-2 text-lg">{a.title}</h3>
-              <p className="mt-2 text-sm text-[#6B6257]">{a.summary}</p>
-            </article>
-          ))}
-        </div>
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 text-center sm:grid-cols-3">
-          <div className="rounded-2xl bg-white p-6 shadow"><BookOpen className="mx-auto h-7 w-7 text-[#9E2B1E]" /><h3 className="mt-3">54 Lessons</h3><p className="mt-2 text-sm text-[#6B6257]">18 weeks across three distinct programs.</p></div>
-          <div className="rounded-2xl bg-white p-6 shadow"><ClipboardCheck className="mx-auto h-7 w-7 text-[#9E2B1E]" /><h3 className="mt-3">360 Activities</h3><p className="mt-2 text-sm text-[#6B6257]">Balanced equally across adults, women and kids.</p></div>
-          <div className="rounded-2xl bg-white p-6 shadow"><Smartphone className="mx-auto h-7 w-7 text-[#9E2B1E]" /><h3 className="mt-3">Digital Learning</h3><p className="mt-2 text-sm text-[#6B6257]">Responsive on phone, tablet and computer.</p></div>
-        </div>
       </section>
 
+      {/* Intermediate CTA */}
+      <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
+        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Bring More Confidence to Everyday Life</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">Get instant access to 300+ self-defense drills, safety activities and real-life scenarios for adults, women, kids and families.</p>
+        <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
+          Get My Self-Defense Drills Now
+        </a>
+        <p className="mt-4 text-sm text-white/60">Basic includes 240 activities · Premium includes the complete 360 collection and all bonuses</p>
+      </section>
+
+      {/* Guarantee (only when actually configured) */}
       {offer.guaranteeDays && offer.refundPolicyUrl ? (
-        <section className="px-5 pb-16"><div className="mx-auto max-w-4xl rounded-3xl bg-white p-8 text-center shadow-xl"><ShieldCheck className="mx-auto h-9 w-9 text-[#9E2B1E]" /><h2 className="mt-4 text-2xl">{offer.guaranteeDays}-Day Refund Guarantee</h2><p className="mt-3 text-[#6B6257]">Review the official refund terms before purchasing.</p><a className="mt-4 inline-block font-semibold text-[#9E2B1E] underline" href={offer.refundPolicyUrl}>Read Refund Policy</a></div></section>
+        <section className="px-5 py-16 text-center md:py-20">
+          <div className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-[#C1272D] text-white">
+            <div>
+              <ShieldCheck className="mx-auto h-8 w-8" />
+              <p className={`mt-1 text-sm font-bold tracking-wide ${display}`}>{offer.guaranteeDays} Days</p>
+            </div>
+          </div>
+          <h2 className={`mt-7 text-4xl font-semibold md:text-5xl ${display}`}>Try the Material Risk-Free</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
+            Explore the material and see how it fits your family. If it is not right for you, request a refund within {offer.guaranteeDays} days according to the applicable refund policy.
+          </p>
+          <a href={offer.refundPolicyUrl} className={`mt-5 inline-block font-semibold tracking-wide text-[#C1272D] underline ${display}`}>Read the Refund Policy</a>
+        </section>
       ) : null}
 
-      <section className="bg-white px-5 py-16 md:py-20">
-        <div className="mx-auto max-w-3xl text-center"><p className="eyebrow text-[#9E2B1E]">Frequently Asked Questions</p><h2 className="mt-3 text-3xl md:text-5xl">Questions Before You Choose?</h2></div>
-        <Accordion type="single" collapsible className="mx-auto mt-10 max-w-3xl rounded-2xl bg-[#F6EFE3] px-6">
-          {faqs.map(([q, a], i) => <AccordionItem key={q} value={String(i)}><AccordionTrigger className="text-left">{q}</AccordionTrigger><AccordionContent className="leading-relaxed text-[#6B6257]">{a}</AccordionContent></AccordionItem>)}
+      {/* FAQ */}
+      <section className="px-5 py-16 md:py-20">
+        <SectionHead eyebrow="Frequently Asked Questions" title="Questions Before You Choose?" />
+        <Accordion type="single" collapsible className="mx-auto mt-12 max-w-3xl">
+          {faqs.map(([q, a], i) => (
+            <AccordionItem key={q} value={String(i)} className="mb-3 rounded-lg border-none px-6" style={{ background: CARD_LIGHT }}>
+              <AccordionTrigger className="py-5 text-left text-base font-semibold">{q}</AccordionTrigger>
+              <AccordionContent className="leading-relaxed" >
+                <span style={{ color: MUTED }}>{a}</span>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
         </Accordion>
       </section>
 
-      <section className="bg-[#14110D] px-5 py-16 text-center text-[#F6EFE3] md:py-20">
-        <Star className="mx-auto h-8 w-8 text-[#E0A82E]" />
-        <p className="eyebrow mt-4 text-[#E0A82E]">Practical Self-Defense</p>
-        <h2 className="mx-auto mt-4 max-w-4xl text-3xl md:text-5xl">Build Better Personal Safety Habits, One Practical Lesson at a Time</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-[#F6EFE3]/70">Separate programs for adults, women and kids, with 300+ practical activities for everyday awareness and preparedness.</p>
-        <a href="#pricing" className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0A82E] px-8 py-4 font-display text-lg font-bold text-black shadow-lg transition hover:bg-[#C9920E] sm:mx-auto sm:w-auto sm:min-w-[420px]">Compare Basic and Premium <ArrowRight className="h-5 w-5" /></a>
+      {/* Final CTA */}
+      <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
+        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Transform Your Family's Personal Safety</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">More awareness. Better organization. Less guesswork, for adults, women, kids and families.</p>
+        <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
+          Get Instant Access Now
+        </a>
+        <p className="mt-4 text-sm text-white/60">Special Offer • Instant Access After Purchase</p>
       </section>
 
-      <footer className="bg-[#F6EFE3] px-5 py-10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-5 text-sm text-[#6B6257] sm:flex-row sm:items-center sm:justify-between">
-          <div><p className="font-display font-bold tracking-wide text-[#14110D]">PRACTICAL SELF-DEFENSE</p><p className="mt-1">Digital personal-safety education.</p></div>
-          <div className="flex flex-wrap gap-4"><a href="/terms" className="hover:text-[#14110D]">Terms</a><a href="/privacy" className="hover:text-[#14110D]">Privacy</a>{offer.refundPolicyUrl && <a href={offer.refundPolicyUrl} className="hover:text-[#14110D]">Refund Policy</a>}</div>
+      {/* Footer */}
+      <footer className="px-5 py-12 text-center text-white" style={{ background: DARK }}>
+        <p className={`text-xl font-semibold tracking-wide ${display}`}>Practical Self-Defense</p>
+        <p className="mt-2 text-sm text-white/60">Digital personal-safety education for adults, women, kids and families.</p>
+        <div className="mt-6 flex flex-wrap justify-center gap-6 text-sm text-white/70">
+          <a href="/terms" className="hover:text-white">Terms</a>
+          <a href="/privacy" className="hover:text-white">Privacy</a>
+          {offer.refundPolicyUrl ? <a href={offer.refundPolicyUrl} className="hover:text-white">Refund Policy</a> : null}
         </div>
-        <p className="mx-auto mt-6 max-w-6xl text-xs leading-relaxed text-[#6B6257]">Educational information only. This product does not guarantee protection, replace emergency services or replace qualified instruction. Children's content is designed for parent or guardian participation. Any physical self-defense demonstration requires qualified review before publication.</p>
+        <p className="mx-auto mt-8 max-w-4xl text-xs leading-relaxed text-white/45">
+          Educational information only. This product does not guarantee protection, replace emergency services or replace qualified instruction. Children's content is designed for parent or guardian participation. Any physical self-defense demonstration requires qualified review before publication.
+        </p>
       </footer>
     </div>
   );
