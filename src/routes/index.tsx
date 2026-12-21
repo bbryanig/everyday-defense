@@ -42,13 +42,13 @@ function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
   if (checkoutReady(config)) {
     return (
       <a href={config.checkoutUrl!} className={`flex w-full flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-4 text-base font-semibold tracking-wide transition md:text-lg ${display} ${styles}`}>
-        {label} <ArrowRight className="h-5 w-5" />
+        {label}
       </a>
     );
   }
   return (
     <button type="button" disabled className={`flex w-full flex-nowrap cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-4 text-base font-semibold tracking-wide opacity-90 md:text-lg ${display} ${styles}`}>
-      {label} <ArrowRight className="h-5 w-5" />
+      {label}
     </button>
   );
 }
