@@ -8,7 +8,7 @@ import { memberHead } from "@/lib/member-head";
 import { copyPlanDay, emptyDay, emptyWeek, movePlanItem, useWeeklyPlan, weeklyPlanActivities, WEEK_DAYS, type DayPlan, type WeekDay } from "@/lib/weekly-plan";
 
 export const Route = createFileRoute("/app/weekly-plan")({
-  head: () => memberHead("Coach Weekly Plan", "Your seven-day self-defense class schedule, drill selections and class notes."),
+  head: () => memberHead("Instructor Weekly Plan", "Your seven-day self-defense class schedule, drill selections and class notes."),
   component: WeeklyPlanPage,
 });
 
@@ -34,7 +34,7 @@ function WeeklyPlanPage() {
   return (
     <div className="weekly-planner space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="text-xs font-semibold uppercase text-accent-text">Coach tools</p><h1 className="mt-1 text-2xl sm:text-3xl">My Weekly Class Plan</h1></div>
+        <div><p className="text-xs font-semibold uppercase text-accent-text">Instructor tools</p><h1 className="mt-1 text-2xl sm:text-3xl">My Weekly Class Plan</h1></div>
         <div className="flex flex-wrap gap-2 print:hidden">
           <Button variant="outline" onClick={() => window.print()}><Printer />Print / Save as PDF</Button>
           <Button variant="ghost" onClick={() => setConfirm("week")}><Trash2 />Reset week</Button>
@@ -55,7 +55,7 @@ function WeeklyPlanPage() {
             <label className="space-y-1 text-sm font-semibold"><span>Start time</span><input type="time" className={field} value={current.time} onChange={(event) => update({ time: event.target.value })} /></label>
             <label className="space-y-1 text-sm font-semibold"><span>Duration (minutes)</span><input type="number" min={1} max={240} className={field} value={current.duration} onChange={(event) => update({ duration: Number(event.target.value) || 1 })} /></label>
           </div>
-          <label className="block space-y-1 text-sm font-semibold"><span>Coach notes & student assignments</span><textarea rows={3} className={field} value={current.notes} onChange={(event) => update({ notes: event.target.value })} maxLength={6000} placeholder="Notes on lineup, equipment needed, or specific student development goals..." /></label>
+          <label className="block space-y-1 text-sm font-semibold"><span>Instructor notes & student assignments</span><textarea rows={3} className={field} value={current.notes} onChange={(event) => update({ notes: event.target.value })} maxLength={6000} placeholder="Notes on lineup, equipment needed, or specific student development goals..." /></label>
           <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-base">Class activities ({current.items.length})</h3><Button onClick={() => setPicker(true)}><Search />Add from drill library</Button></div>
           <ol className="space-y-2">
             {current.items.map((item, index) => <li key={item.id} className="flex items-center gap-2 rounded-md border bg-card p-3">

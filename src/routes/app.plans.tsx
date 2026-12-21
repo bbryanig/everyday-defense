@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { CalendarRange, Lock } from "lucide-react";
 import { plans, planVisible } from "@/lib/plans";
 import { AccessContext } from "@/lib/access-context";
+import { appImages } from "@/lib/technique-image";
 
 export const Route = createFileRoute("/app/plans")({ component: PlansPage });
 
@@ -14,6 +15,7 @@ function PlansPage() {
       <p className="mt-1 text-muted-foreground">
         Ready-made multi-week class plans built from your self-defense drill library. Open a plan and track your progress as you lead your class through each session.
       </p>
+      <img src={appImages.planner} alt="Instructor planning self-defense classes with students in the gym" className="mt-5 aspect-[21/9] w-full rounded-2xl object-cover object-[center_30%]" />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[...plans].filter((p) => planVisible(p, access)).sort((a, b) => Number(b.tier.length > 7) - Number(a.tier.length > 7)).map((p) => {
           const locked = p.tier === "premium" && !access?.premium;

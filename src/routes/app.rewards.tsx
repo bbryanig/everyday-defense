@@ -44,7 +44,7 @@ function RewardsPage() {
       </div>
 
       <h2 className="mt-8 flex items-center gap-2 text-lg min-[380px]:text-xl sm:mt-10"><TrophyIcon /> Reward Systems</h2>
-      <p className="mt-1 text-sm text-muted-foreground">Pick one system for your class's age group and run it consistently — consistency beats complexity on the field.</p>
+      <p className="mt-1 text-sm text-muted-foreground">Pick one system for your class's age group and run it consistently — consistency beats complexity in class.</p>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         {rewardSystems.map((s) => (
           <div key={s.id} className="rounded-xl border border-border bg-card p-5">

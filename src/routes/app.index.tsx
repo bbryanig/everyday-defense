@@ -4,7 +4,7 @@ import { activities, categories } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
 import { basicVideos, drillVideos } from "@/lib/drill-videos";
-import { techniqueImage } from "@/lib/technique-image";
+import { appImages, techniqueImage } from "@/lib/technique-image";
 import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
 import { Button } from "@/components/ui/button";
@@ -39,6 +39,7 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-2xl bg-ink text-ink-foreground">
+        <img src={appImages.hero} alt="Instructor leading a self-defense class for adults, women, teens and kids" className="absolute inset-0 h-full w-full object-cover object-right opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/10" aria-hidden="true" />
         <div className="relative max-w-xl p-6 sm:p-8 lg:p-10">
           <p className="eyebrow text-ink-foreground opacity-80">Welcome back, {firstName ?? "Instructor"}</p>
@@ -55,7 +56,7 @@ function Dashboard() {
         {[
           { icon: Library, n: available.length, label: "Drills unlocked" },
           { icon: Video, n: videoCount, label: "Video demos" },
-          { icon: CalendarRange, n: 10, label: "Training categories" },
+          { icon: CalendarRange, n: categories.length, label: "Training categories" },
           { icon: Sparkles, n: `${pct}%`, label: "Drills completed" },
         ].map((s) => (
           <div key={s.label} className="rounded-xl border bg-card p-4">

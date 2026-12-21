@@ -4,7 +4,7 @@ import { CalendarPlus, Clock, Crown, Printer, Shuffle, Wand2 } from "lucide-reac
 import { AGE_LABELS, ageGroups, categories } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
 import { buildPractice, GAMES, PRACTICE_LENGTHS, WARM_UP } from "@/lib/practice-builder";
-import { techniqueImage } from "@/lib/technique-image";
+import { appImages, techniqueImage } from "@/lib/technique-image";
 import { readWeeklyPlan, saveWeeklyPlan, WEEK_DAYS, type WeekDay } from "@/lib/weekly-plan";
 import { memberHead } from "@/lib/member-head";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,7 @@ function ClassBuilder() {
   const access = useAccess();
   const [minutes, setMinutes] = useState(45);
   const [age, setAge] = useState("6-12");
-  const [focus, setFocus] = useState<string[]>(["Strikes", "Kicks & Knees", "Anti-Bullying for Kids & Teens"]);
+  const [focus, setFocus] = useState<string[]>(["Boundaries & Personal Space", "Safe Disengagement & Exits", "Anti-Bullying for Kids & Teens"]);
   const [seed, setSeed] = useState(1);
   const [day, setDay] = useState<WeekDay>("Monday");
   const [saved, setSaved] = useState("");
@@ -47,6 +47,7 @@ function ClassBuilder() {
         <p className="eyebrow text-red">Planning tool</p>
         <h1 className="mt-1 text-3xl">Quick Class Builder</h1>
         <p className="mt-1 text-muted-foreground">Pick class length, level, focus and equipment — get a ready-to-run class for adults, women, teens and kids, anti-bullying included.</p>
+      <img src={appImages.challenge} alt="Instructor building a class with adult and teen students, pads and gloves ready" className="mt-4 aspect-[21/9] w-full rounded-2xl object-cover object-[center_30%]" />
       </header>
 
       <div className="grid gap-4 rounded-xl border bg-card p-5 md:grid-cols-4">

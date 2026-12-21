@@ -10,7 +10,7 @@ export const badges: Badge[]=[
  ["anti-bullying-hero","Anti-Bullying Hero","heart","Stand tall and speak up.","Kids and teens complete an anti-bullying drill."],
  ["scenario-ready","Scenario Ready","target","Handle a real-life scenario.","Choose the safest response in a scenario drill."],
  ["ground-safe","Ground Safe","flame","Fall safely and get up.","Safe fall, guard and stand-up with control."],
- ["team-player","Team Player","users","Help a partner learn.","Coach a partner through a full drill."],
+ ["team-player","Team Player","users","Help a partner learn.","Guide a partner through a full drill."],
  ["consistent","Consistent","calendar","Show up every week.","Attend four classes in a row."],
  ["respect","Respect","handshake","Respect partners and instructor.","Follow safety rules all class."],
  ["awareness","Awareness","sparkles","Spot risk early.","Complete an awareness drill."],
@@ -25,7 +25,7 @@ export const rewardSystems: RewardSystem[]=[
 export const rewardIdeas: RewardIdea[]=[
  {title:"Anti-bullying hero of the week",text:"Kids and teens who use their voice and help a classmate get named in the closing circle."},
  {title:"Scenario star",text:"Praise the safest choice, not the hardest hit."},
- {title:"Partner coach",text:"Let advanced students teach one drill under supervision."},
+ {title:"Partner guide",text:"Let advanced students teach one drill under supervision."},
  {title:"Boundary voice award",text:"Reward the clearest verbal boundary in kids and teens classes."},
  {title:"Attendance streak shout-out",text:"Name every student on a four-class streak."},
  {title:"Safe partner award",text:"Praise controlled contact and looking after partners."},

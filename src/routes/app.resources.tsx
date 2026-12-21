@@ -3,6 +3,7 @@ import { useContext } from "react";
 import { ClipboardCheck, FileText, Lock } from "lucide-react";
 import { resources } from "@/lib/resources";
 import { AccessContext } from "@/lib/access-context";
+import { appImages } from "@/lib/technique-image";
 
 export const Route = createFileRoute("/app/resources")({ component: ResourcesPage });
 
@@ -14,6 +15,7 @@ function ResourcesPage() {
       <p className="mt-1 text-muted-foreground">
         Professional checklists and class planning sheets for leading your self-defense class. Everything saves automatically on this device — nothing to download.
       </p>
+      <img src={appImages.workbook} alt="Instructor and family reviewing technique cards and class planners" className="mt-5 aspect-[21/9] w-full rounded-2xl object-cover object-[center_30%]" />
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {resources.map((r) => {
           const locked = r.tier === "premium" && !access?.premium;

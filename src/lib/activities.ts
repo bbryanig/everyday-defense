@@ -1,24 +1,21 @@
 
 import { activities as metas, basicActivityDetails, collectionLabel } from "@/lib/content";
 export type Activity = { id:string; category:string; tier:"basic"|"premium"; name:string; ageGroup:string; playersMin:number; playersMax:number; easier:string; harder:string; organization:string; image:string; level:string; goal:string; duration:number; equipment:string[]; objective:string; setup:string; steps:string[]; tips:string[]; variations:string[]; safety:string[]; audience:string; collection:string; summary:string; type:string };
-export const CATEGORY_ORDER = ["Warm-Ups & Movement","Stance & Footwork","Strikes","Kicks & Knees","Class Defense","Partner Drills","Anti-Bullying for Kids & Teens","Ground Defense & Real Scenarios","Awareness & Safety Games","Home & Family Safety","Emergency Preparedness"];
+export const CATEGORY_ORDER = ["Awareness & Prevention","Boundaries & Personal Space","Anti-Bullying for Kids & Teens","Safe Disengagement & Exits","Movement & Positioning","Real-Life Scenarios","Public Spaces & Travel Safety","Home & Family Safety","Digital & Social Safety","Emergency Preparedness","Finding Help & Support"];
 function mapCategory(a:(typeof metas)[number]):string{
-  const t=`${a.title} ${a.category} ${a.type}`.toLowerCase();
-  if(a.collection==="kids" && /bully|boundary|peer|school/.test(t)) return "Anti-Bullying for Kids & Teens";
-  if(/stance|footwork|guard|fence/.test(t)) return CATEGORY_ORDER[1]!;
-  if(/warm|movement|balance|agility/.test(t)) return CATEGORY_ORDER[0]!;
-  if(/kick|knee/.test(t)) return CATEGORY_ORDER[3]!;
-  if(/strike|palm|elbow|hammer|pad/.test(t)) return CATEGORY_ORDER[2]!;
-  if(/partner|pad round|flow/.test(t)) return CATEGORY_ORDER[5]!;
-  if(/grab|choke|bear hug|escape|release|headlock|hair/.test(t)) return CATEGORY_ORDER[4]!;
-  if(/ground|fall|mount|stand-up|get up/.test(t)) return CATEGORY_ORDER[7]!;
-  if(a.collection==="home") return CATEGORY_ORDER[9]!;
-  if(a.collection==="public") return CATEGORY_ORDER[8]!;
-  if(a.collection==="digital") return CATEGORY_ORDER[8]!;
-  if(a.collection==="emergency") return CATEGORY_ORDER[10]!;
-  if(a.collection==="scenarios") return CATEGORY_ORDER[7]!;
-  if(a.collection==="kids") return CATEGORY_ORDER[6]!;
-  return CATEGORY_ORDER[8]!;
+  // Honest mapping to the real 360 activities (awareness/safety content, no invented
+  // technique drills). Word-boundary regexes on the title only, so "assistance"
+  // can never be captured by a stance rule. Collections map 1:1 to their category.
+  const t=a.title.toLowerCase();
+  const byCollection: Record<string,string> = { home:"Home & Family Safety", public:"Public Spaces & Travel Safety", digital:"Digital & Social Safety", emergency:"Emergency Preparedness", scenarios:"Real-Life Scenarios" };
+  if(byCollection[a.collection]) return byCollection[a.collection]!;
+  if(a.collection==="kids" && /\b(boundar\w*|trusted|help|school|playground|comfort|tell|feelings|separated|lost|uncomfortable)\b|personal space|no words|safe choice/.test(t)) return "Anti-Bullying for Kids & Teens";
+  if(/finding help|help-seeking|\bsupport\b|\bassistance\b|asking for help|staff support|trusted (contact|help|support)/.test(t)) return "Finding Help & Support";
+  if(/disengag\w*|\bescape\b|exit-first|\bleaving\b|unwanted (attention|interaction|conversation)|\bpersistent\b|boundary (crossing|violation)/.test(t)) return "Safe Disengagement & Exits";
+  if(/\b(movement|mobility|positioning|balance|distance|obstacle)\b|personal space/.test(t)) return "Movement & Positioning";
+  if(/boundar\w*|clear no|firm no|assertive|voice rehearsal|de-escalation|\bcommunication\b/.test(t)) return "Boundaries & Personal Space";
+  if(/\bscenario\b/.test(t)) return "Real-Life Scenarios";
+  return "Awareness & Prevention";
 }
 export const activities: Activity[] = metas.map((a)=>{
   const d=basicActivityDetails[a.id];

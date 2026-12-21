@@ -1,7 +1,7 @@
 import { activities, type Activity } from "@/lib/activities";
 
-export const WARM_UP = "Warm-Ups & Movement";
-export const GAMES = "Awareness & Safety Games";
+export const WARM_UP = "Movement & Positioning";
+export const GAMES = "Awareness & Prevention";
 export const PRACTICE_LENGTHS = [30, 45, 60] as const;
 
 export type PracticeBlock = { label: string; activity: Activity };
@@ -29,8 +29,8 @@ export function buildPractice({ minutes, age, focus, premium, seed }: PracticeOp
   const used = new Set<string>();
   const blocks: PracticeBlock[] = [];
   const warm = pick(inCat(WARM_UP), used, seed);
-  if (warm) blocks.push({ label: "Warm-Up", activity: warm });
-  const skills = focus.length ? focus : ["Strikes", "Kicks & Knees", "Class Defense", "Anti-Bullying for Kids & Teens"];
+  if (warm) blocks.push({ label: "Movement Opener", activity: warm });
+  const skills = focus.length ? focus : ["Boundaries & Personal Space", "Safe Disengagement & Exits", "Real-Life Scenarios", "Anti-Bullying for Kids & Teens"];
   let total = blocks.reduce((t, b) => t + b.activity.duration, 0);
   if (total > minutes) { blocks.length = 0; total = 0; }
   let i = 0;
@@ -46,6 +46,6 @@ export function buildPractice({ minutes, age, focus, premium, seed }: PracticeOp
   }
   const gamePool = inCat(GAMES).filter((a) => !used.has(a.id) && total + a.duration <= minutes);
   const game = pick(gamePool, used, seed + 11);
-  if (game) blocks.push({ label: "Scenario Finisher", activity: game });
+  if (game) blocks.push({ label: "Awareness Finisher", activity: game });
   return blocks;
 }

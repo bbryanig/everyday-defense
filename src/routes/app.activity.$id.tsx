@@ -74,7 +74,7 @@ function ActivityPage() {
     ["Age Group", AGE_LABELS[a.ageGroup] ?? a.ageGroup],
     ["Skill Level", a.level],
     ["Class Goal", a.goal],
-    ["Players", `${a.studentsMin}–${a.studentsMax}`],
+    ["Students", `${a.studentsMin}–${a.studentsMax}`],
     ["Duration", `${a.duration} min`],
     ["Equipment", a.equipment.join(", ") || "None"],
   ];
@@ -126,7 +126,7 @@ function ActivityPage() {
       </section>
       <Section title="Step-by-Step Instructions" items={a.steps} ordered />
       <div className="grid gap-6 md:grid-cols-2">
-        <Section title="Instructoring Tips" items={a.tips} />
+        <Section title="Instructor Tips" items={a.tips} />
         <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
           <h2 className="text-base">Variations</h2>
           <p className="mt-3 text-sm leading-relaxed text-body"><span className="font-semibold text-field">Easier: </span>{a.easier}</p>

@@ -101,7 +101,7 @@ function ResourceDetailPage() {
     return (
       <div className="py-20 text-center">
         <p className="text-muted-foreground">Resource not found.</p>
-        <Link to="/app/resources" className="mt-3 inline-block text-primary underline">Back to coach library</Link>
+        <Link to="/app/resources" className="mt-3 inline-block text-primary underline">Back to teaching resources</Link>
       </div>
     );
   }
@@ -110,9 +110,9 @@ function ResourceDetailPage() {
     return (
       <div className="mx-auto max-w-lg py-12 text-center sm:py-20">
         <Lock className="mx-auto h-10 w-10 text-gold" />
-        <h1 className="mt-4 text-2xl">{resource.name} is a Premium coach resource</h1>
+        <h1 className="mt-4 text-2xl">{resource.name} is a Premium instructor resource</h1>
         <p className="mt-2 text-muted-foreground">
-          Upgrade to the Premium Coach Hub to unlock this resource plus every pro drill, class plan, and coaching tool.
+          Upgrade to Premium to unlock this resource plus the complete 360+ collection, every class plan and all bonuses.
         </p>
         <div className="mt-6 grid gap-3 sm:flex sm:justify-center">
           <a href={PREMIUM_CHECKOUT_URL} target="_blank" rel="noreferrer" className="btn-cta w-full !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
@@ -125,7 +125,7 @@ function ResourceDetailPage() {
   return (
     <div className="mx-auto max-w-2xl">
       <Link to="/app/resources" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="h-4 w-4" /> All coaching resources
+        <ArrowLeft className="h-4 w-4" /> All teaching resources
       </Link>
       <h1 className="mt-4 text-2xl leading-tight min-[380px]:text-3xl">{resource.name}</h1>
       <p className="mt-2 text-muted-foreground">{resource.description}</p>

@@ -13,9 +13,9 @@ export const Route = createFileRoute("/app")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Coach Area — Everyday Defense Instructor Hub" },
+      { title: "Instructor Area — Everyday Defense Instructor Hub" },
       { name: "description", content: "Your self-defense drill library, Watch & Apply guides and class planning tools for adults, women, teens and kids." },
-      { property: "og:title", content: "Coach Area — Everyday Defense Instructor Hub" },
+      { property: "og:title", content: "Instructor Area — Everyday Defense Instructor Hub" },
       { property: "og:description", content: "Your self-defense drill library, Watch & Apply guides and class planning tools for adults, women, teens and kids." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -31,12 +31,12 @@ const nav = [
   { to: "/app/videos", label: "Drill Videos", icon: Video, search: undefined, hash: undefined },
   { to: "/app/practice-builder", label: "Quick Class Builder", icon: Home, search: undefined, hash: undefined },
   { to: "/app/weekly-plan", label: "My Weekly Plan", icon: CalendarDays, search: undefined, hash: undefined },
-  { to: "/app/library", label: "Warm-Ups & Movement", icon: Flame, search: { category: "Warm-Ups & Movement" }, hash: "activities" },
-  { to: "/app/library", label: "Stance & Footwork", icon: Dumbbell, search: { category: "Stance & Footwork" }, hash: "activities" },
-  { to: "/app/library", label: "Strikes", icon: Zap, search: { category: "Strikes" }, hash: "activities" },
-  { to: "/app/library", label: "Kicks & Knees", icon: Zap, search: { category: "Kicks & Knees" }, hash: "activities" },
-  { to: "/app/library", label: "Class Defense", icon: Swords, search: { category: "Class Defense" }, hash: "activities" },
-  { to: "/app/library", label: "Partner Drills", icon: Users, search: { category: "Partner Drills" }, hash: "activities" },
+  { to: "/app/library", label: "Awareness & Prevention", icon: Flame, search: { category: "Awareness & Prevention" }, hash: "activities" },
+  { to: "/app/library", label: "Boundaries & Personal Space", icon: Dumbbell, search: { category: "Boundaries & Personal Space" }, hash: "activities" },
+  { to: "/app/library", label: "Anti-Bullying Kids & Teens", icon: Zap, search: { category: "Anti-Bullying for Kids & Teens" }, hash: "activities" },
+  { to: "/app/library", label: "Safe Disengagement & Exits", icon: Zap, search: { category: "Safe Disengagement & Exits" }, hash: "activities" },
+  { to: "/app/library", label: "Real-Life Scenarios", icon: Swords, search: { category: "Real-Life Scenarios" }, hash: "activities" },
+  { to: "/app/library", label: "Home & Family Safety", icon: Users, search: { category: "Home & Family Safety" }, hash: "activities" },
   { to: "/app/plans", label: "Class Plans", icon: CalendarRange, search: undefined, hash: undefined },
   { to: "/app/resources", label: "Teaching Resources", icon: ClipboardList, search: undefined, hash: undefined },
   { to: "/app/progress", label: "Student Progress", icon: TrendingUp, search: undefined, hash: undefined },
@@ -120,7 +120,7 @@ function AppLayout() {
 
   return (
     <AccessContext.Provider value={access}>
-      <div className="member-shell min-h-screen w-full bg-secondary text-foreground lg:flex">
+      <div className="member-shell min-h-screen w-full overflow-x-clip bg-[#EDF1F5] text-foreground lg:flex">
         <aside
           className={`fixed inset-y-0 left-0 z-50 flex w-[min(19rem,88vw)] transform flex-col bg-ink text-ink-foreground shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:w-[230px] lg:shrink-0 lg:translate-x-0 lg:shadow-none ${open ? "translate-x-0" : "-translate-x-full"}`}
         >
@@ -141,13 +141,13 @@ function AppLayout() {
                 activeOptions={{ exact: true, includeSearch: true }}
                 activeProps={{ className: "bg-red text-white" }}
                 inactiveProps={{ className: "opacity-80 hover:bg-ink-soft hover:opacity-100" }}
-                className="flex min-h-9 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px]"
+                className="flex min-h-10 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-[13px]"
               >
                 <n.icon className="h-4 w-4 shrink-0" /> <span className="min-w-0">{n.label}</span>
               </Link>
             ))}
           </nav>
-          <div className="mx-3 mb-2 rounded-lg border border-ink-soft bg-ink-soft/60 p-3 text-xs"><p className="font-semibold">Verified subscription</p><p className="mt-0.5 opacity-70">{access.premium ? "Premium · 360+ drills, Watch & Apply and all bonuses" : "Basic · 170+ drills"}</p></div>
+          
           <div className="shrink-0 border-t border-ink-soft p-4 text-xs">
             <p className="truncate opacity-70">{access.email}</p>
             <p className="mt-1 inline-flex rounded-full bg-red px-2 py-0.5 font-semibold text-ink-foreground">{access.premium ? "Premium Member" : "Basic Member"}</p>
@@ -164,7 +164,7 @@ function AppLayout() {
             </Link>
             <Button variant="ghost" size="icon" className="h-11 w-11 text-ink-foreground hover:bg-ink-soft hover:text-ink-foreground" onClick={() => setOpen(true)} aria-label="Open menu"><Menu className="h-6 w-6" /></Button>
           </header>
-          <div className="hidden items-center justify-end gap-4 border-b bg-card px-8 py-3 lg:flex">
+          <div className="sticky top-0 z-30 hidden h-14 items-center justify-end gap-4 border-b bg-white px-8 lg:flex">
             <Link to="/app/library" className="flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-semibold hover:border-primary">
               <TrendingUp className="h-4 w-4 text-accent-text" /> Continue Your Progress
             </Link>
@@ -173,7 +173,7 @@ function AppLayout() {
               {access.name?.split(" ")[0] ? `Instructor ${access.name.split(" ")[0]}` : "Instructor"}
             </span>
           </div>
-          <main className="mx-auto max-w-6xl px-3 pb-24 pt-4 min-[380px]:px-4 sm:p-8 lg:pb-8">
+          <main className="mx-auto w-full max-w-[1180px] px-4 pb-24 pt-5 sm:px-6 lg:px-10 lg:pb-10 lg:pt-8">
             <Outlet />
           </main>
         </div>
