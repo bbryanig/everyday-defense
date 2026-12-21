@@ -203,7 +203,7 @@ function SalesPage() {
             <p className="mt-2 text-center text-sm" style={{ color: MUTED }}>One-time payment · Lifetime access</p>
             <p className="mt-3 text-center text-sm" style={{ color: MUTED }}>Drills for adults, women, teens and kids</p>
             <ul className="mt-7 space-y-3">
-              {["170+ self-defense drills & activities", "Adult Personal Safety — 8 weeks", "Women's Personal Safety — 4 weeks", "Kids' Personal Safety — 6 weeks, with parents", "Drills by level & audience", "Printable digital material", "Lifetime access", "7-day money-back guarantee"].map((v) => (
+              {["170+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "10 Training Categories", "Drills by Level & Audience", "Anti-Bullying Drills for Kids & Teens", "Printable Digital Material", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
@@ -219,12 +219,13 @@ function SalesPage() {
             <div className="mt-6 rounded-lg bg-white p-3">
               <img src={img.hero} alt="Complete self-defense drill library for adults, women, kids and families" loading="lazy" decoding="async" className="w-full" />
             </div>
-            <p className="mt-5 text-center text-white/80">190 more activities and every bonus for US$10 more.</p>
+            <p className={`mt-5 text-center font-semibold text-[#C1272D] ${display}`}>Twice the activities for US$10 more.</p>
+            <p className="mt-4 text-white/60 line-through">Was $67</p>
             <p className={`mt-3 text-center text-5xl font-extrabold ${display}`}>$19.90</p>
             <p className="mt-2 text-center text-sm text-white/70">One-time payment · Lifetime access</p>
             <p className="mt-3 text-center text-sm text-white/70">120 activities for adults · 120 for women · 120 for kids</p>
             <ul className="mt-7 space-y-3">
-              {["Everything in Basic", "All 360+ drills, activities & scenarios", "Complete digital drill library", "Organized member area", "Strikes, escapes & ground defense", "Anti-bullying for kids & teens, awareness & scenarios", "Bonus: Ready-to-use class plans", "Bonus: Watch & Apply technique guides", "Bonus: Technique cards & planners", "Lifetime access", "7-day money-back guarantee"].map((v) => (
+              {["360+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "Complete Digital Drill Library", "Organized Member Area", "Quick Class Builder", "Strikes, Escapes & Ground Defense", "Anti-Bullying for Kids & Teens", "Awareness & Real-Life Scenarios", "Bonus: Ready-to-Use Class Plans", "Bonus: Watch & Apply Technique Videos", "Bonus: Technique Cards & Class Planners", "Student Progress Tracking", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
