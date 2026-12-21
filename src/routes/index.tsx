@@ -225,7 +225,7 @@ function SalesPage() {
             <p className="mt-2 text-center text-sm text-white/70">One-time payment · Lifetime access</p>
             <p className="mt-3 text-center text-sm text-white/70">120 activities for adults · 120 for women · 120 for kids</p>
             <ul className="mt-7 space-y-3">
-              {["360+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "Complete Digital Drill Library", "Organized Member Area", "Quick Class Builder", "Strikes, Escapes & Ground Defense", "Anti-Bullying for Kids & Teens", "Awareness & Real-Life Scenarios", "Bonus: Ready-to-Use Class Plans", "Bonus: Watch & Apply Technique Videos", "Bonus: Technique Cards & Class Planners", "Student Progress Tracking", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
+              {["360+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "Complete Digital Drill Library", "Organized Member Area", "Quick Class Builder", "Strikes, Escapes & Ground Defense", "Anti-Bullying for Kids & Teens, Awareness & Real Scenarios", "Bonus: Ready-to-Use Class Plans", "Bonus: Watch & Apply Technique Videos", "Bonus: Technique Cards & Class Planners", "Student Progress Tracking", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
