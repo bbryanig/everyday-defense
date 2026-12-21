@@ -6,7 +6,6 @@ import { useStoredList } from "@/lib/member-store";
 import { basicVideos, drillVideos } from "@/lib/drill-videos";
 import { techniqueImage } from "@/lib/technique-image";
 import { categoryImage } from "@/lib/technique-image";
-const hero = categoryImage("Self-Defense Drills for Instructors",1).src;
 import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
 import { Button } from "@/components/ui/button";
@@ -41,7 +40,6 @@ function Dashboard() {
   return (
     <div className="space-y-6">
       <section className="relative overflow-hidden rounded-2xl bg-ink text-ink-foreground">
-        <img src={hero} alt="Self-defense coach with a class plan on a tablet" width={1536} height={1024} className="absolute inset-0 h-full w-full object-cover object-right opacity-40 sm:opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/10" aria-hidden="true" />
         <div className="relative max-w-xl p-6 sm:p-8 lg:p-10">
           <p className="eyebrow text-ink-foreground opacity-80">Welcome back, {firstName ?? "Instructor"}</p>

@@ -30,19 +30,22 @@ export function buildPractice({ minutes, age, focus, premium, seed }: PracticeOp
   const blocks: PracticeBlock[] = [];
   const warm = pick(inCat(WARM_UP), used, seed);
   if (warm) blocks.push({ label: "Warm-Up", activity: warm });
-  const skills = focus.length ? focus : ["Strikes, Kicks & Knees", "Class Defense", "Anti-Bullying for Kids & Teens"];
-  const finisherMinutes = 10;
+  const skills = focus.length ? focus : ["Strikes", "Kicks & Knees", "Class Defense", "Anti-Bullying for Kids & Teens"];
   let total = blocks.reduce((t, b) => t + b.activity.duration, 0);
+  if (total > minutes) { blocks.length = 0; total = 0; }
   let i = 0;
-  while (total < minutes - finisherMinutes && i < 12) {
+  while (total < minutes && i < 40) {
     const cat = skills[i % skills.length]!;
-    const a = pick(inCat(cat), used, seed + i * 7 + 3);
+    const pool = inCat(cat).filter((a) => !used.has(a.id) && total + a.duration <= minutes);
     i++;
+    if (!pool.length) continue;
+    const a = pick(pool, used, seed + i * 7 + 3);
     if (!a) continue;
     blocks.push({ label: `Skill Block ${blocks.length}`, activity: a });
     total += a.duration;
   }
-  const game = pick(inCat(GAMES), used, seed + 11);
+  const gamePool = inCat(GAMES).filter((a) => !used.has(a.id) && total + a.duration <= minutes);
+  const game = pick(gamePool, used, seed + 11);
   if (game) blocks.push({ label: "Scenario Finisher", activity: game });
   return blocks;
 }
