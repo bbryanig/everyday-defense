@@ -116,7 +116,7 @@ function AppLayout() {
     navigate({ to: "/access", replace: true });
   };
 
-  const brandLogo = (_cls: string) => (<span className="flex min-w-0 items-center gap-2"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-red font-display text-sm font-bold text-white">ED</span><span className="min-w-0"><span className="block truncate font-display text-sm font-bold uppercase leading-tight">Everyday Defense</span><span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-red">Instructor Hub</span></span></span>);
+  const brandLogo = (_cls: string) => (<span className="flex min-w-0 items-center gap-2"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-red text-white"><svg viewBox="0 0 48 48" className="h-8 w-8" aria-hidden="true"><path d="M24 4l14 4.5V20c0 9.5-5.8 16.4-14 19.5C15.8 36.4 10 29.5 10 20V8.5z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" /><text x="24" y="27" textAnchor="middle" fontSize="11" fontWeight="800" fill="currentColor" fontFamily="inherit">ED</text></svg></span><span className="min-w-0"><span className="block truncate font-display text-sm font-bold uppercase leading-tight">Everyday Defense</span><span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-red">Instructor Hub</span></span></span>);
 
   return (
     <AccessContext.Provider value={access}>
