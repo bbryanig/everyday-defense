@@ -135,7 +135,7 @@ function SalesPage() {
           Get My Self-Defense Drills Now
         </a>
         <p className="mt-4 text-sm" style={{ color: MUTED }}>
-          Basic includes 240 activities · Premium includes the complete 360 collection and all bonuses
+          Basic includes 150+ activities · Premium includes the complete 300+ collection and all bonuses
         </p>
       </section>
       <div className={`px-4 py-2.5 text-center text-xs font-semibold tracking-[0.18em] text-white sm:text-sm ${display}`} style={{ background: DARK }}>
@@ -198,12 +198,12 @@ function SalesPage() {
             <p className={`text-sm font-semibold tracking-[0.2em] ${display}`} style={{ color: MUTED }}>Starter</p>
             <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Basic Plan</h3>
             <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>A ready-to-use collection for instructors who want more variety in their self-defense classes.</p>
-            <p className={`mt-6 rounded-lg px-4 py-3 text-center text-lg font-semibold ${display}`} style={{ background: CARD_LIGHT }}>240 Drills &amp; Activities</p>
+            <p className={`mt-6 rounded-lg px-4 py-3 text-center text-lg font-semibold ${display}`} style={{ background: CARD_LIGHT }}>150+ Drills &amp; Activities</p>
             <p className={`mt-6 text-center text-5xl font-extrabold ${display}`}>$9.90</p>
             <p className="mt-2 text-center text-sm" style={{ color: MUTED }}>One-time payment · Lifetime access</p>
-            <p className="mt-3 text-center text-sm" style={{ color: MUTED }}>80 for adults · 80 for women · 80 for kids</p>
+            <p className="mt-3 text-center text-sm" style={{ color: MUTED }}>50 for adults · 50 for women · 50 for kids</p>
             <ul className="mt-7 space-y-3">
-              {["240 self-defense drills & activities", "Adult Personal Safety — 8 weeks", "Women's Personal Safety — 4 weeks", "Kids' Personal Safety — 6 weeks, with parents", "Drills by level & audience", "Printable digital material", "Lifetime access", "7-day money-back guarantee"].map((v) => (
+              {["150+ self-defense drills & activities", "Adult Personal Safety — 8 weeks", "Women's Personal Safety — 4 weeks", "Kids' Personal Safety — 6 weeks, with parents", "Drills by level & audience", "Printable digital material", "Lifetime access", "7-day money-back guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
@@ -215,16 +215,16 @@ function SalesPage() {
             <p className={`mt-2 text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>Complete</p>
             <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Premium Plan</h3>
             <p className="mt-3 leading-relaxed text-white/70">Everything in Basic plus the complete 360 collection and all Premium bonuses.</p>
-            <p className={`mt-6 rounded-lg bg-[#C1272D] px-4 py-3 text-center text-lg font-semibold text-white ${display}`}>Complete 360 Collection + All Bonuses</p>
+            <p className={`mt-6 rounded-lg bg-[#C1272D] px-4 py-3 text-center text-lg font-semibold text-white ${display}`}>Complete 300+ Collection + All Bonuses</p>
             <div className="mt-6 rounded-lg bg-white p-3">
               <img src={img.hero} alt="Complete self-defense drill library for adults, women, kids and families" loading="lazy" decoding="async" className="w-full" />
             </div>
-            <p className="mt-5 text-center text-white/80">120 more activities and every bonus for US$10 more.</p>
+            <p className="mt-5 text-center text-white/80">150 more activities and every bonus for US$10 more.</p>
             <p className={`mt-3 text-center text-5xl font-extrabold ${display}`}>$19.90</p>
             <p className="mt-2 text-center text-sm text-white/70">One-time payment · Lifetime access</p>
-            <p className="mt-3 text-center text-sm text-white/70">120 activities for adults · 120 for women · 120 for kids</p>
+            <p className="mt-3 text-center text-sm text-white/70">100 activities for adults · 100 for women · 100 for kids</p>
             <ul className="mt-7 space-y-3">
-              {["Everything in Basic", "All 360 drills, activities & scenarios", "Complete digital drill library", "Organized member area", "Strikes, escapes & ground defense", "Awareness & real-life scenarios", "Bonus: Ready-to-use class plans", "Bonus: Watch & Apply technique guides", "Bonus: Technique cards & planners", "Lifetime access", "7-day money-back guarantee"].map((v) => (
+              {["Everything in Basic", "All 300+ drills, activities & scenarios", "Complete digital drill library", "Organized member area", "Strikes, escapes & ground defense", "Awareness & real-life scenarios", "Bonus: Ready-to-use class plans", "Bonus: Watch & Apply technique guides", "Bonus: Technique cards & planners", "Lifetime access", "7-day money-back guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
