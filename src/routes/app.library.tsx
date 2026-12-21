@@ -55,7 +55,7 @@ function LibraryPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Practical Safety Library" title="Activity Library">Search {activities.length} practical activities across the three programs and five safety collections.</PageHeader>
+      <PageHeader eyebrow="Practical Safety Library" title="Activity Library">Search {activities.length} practical activities: 120 for each audience across three programs and five safety collections.</PageHeader>
 
       <form role="search" className="relative mt-6" onSubmit={(e) => e.preventDefault()}>
         <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
@@ -80,7 +80,7 @@ function LibraryPage() {
         ))}
       </div>
 
-      {!access.premium && <div className="mt-6"><PremiumNotice title="Unlock the complete 320-activity library" text="Your Basic plan opens 160 activities. Premium adds the other 160 and the three bonuses." /></div>}
+      {!access.premium && <div className="mt-6"><PremiumNotice title="Unlock the complete 360-activity library" text="Your Basic plan opens 160 activities. Premium adds the other 160 and the three bonuses." /></div>}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
         <p id="activities">{list.length} {list.length === 1 ? "activity" : "activities"}</p>
