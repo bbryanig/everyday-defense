@@ -25,7 +25,7 @@ export function entitlementFor(productName: string, productId: string, rawPayloa
   }
   const n = productName.toLowerCase();
   if (!/self[\s-]?defen[sc]e|personal safety/.test(n)) return null;
-  return /premium|complete|\b320\b|\b300\b/.test(n) ? "premium" : "basic";
+  return /premium|complete|\b360\b/.test(n) ? "premium" : "basic";
 }
 
 export async function getAdmin() {
