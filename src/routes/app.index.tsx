@@ -34,7 +34,7 @@ function Dashboard() {
   const today = new Date().getDay();
   const recentActs = recent.list.map((id) => activities.find((a) => a.id === id)).filter(Boolean).slice(0, 4);
   const videoCount = access.premium ? drillVideos.length : basicVideos.length;
-  const programs = [{id:"adult",title:"Adult + Women Instructor Program",detail:"Adults and women, week by week"},{id:"kids",title:"Kids & Teens Anti-Bullying Program",detail:"Kids and teens, anti-bullying first"}];
+  const programs = [{id:"curriculum-12-week",title:"12-Week Self-Defense Curriculum",detail:"12 weeks, one full week per category"},{id:"curriculum-4-week",title:"4-Week Fast-Track Curriculum",detail:"Core skills in 4 weeks"},{id:"adult",title:"Adult + Women Instructor Program",detail:"Adults and women, week by week"},{id:"kids",title:"Kids & Teens Anti-Bullying Program",detail:"Kids and teens, anti-bullying first"}];
 
   return (
     <div className="space-y-6">
@@ -87,7 +87,7 @@ function Dashboard() {
         <div className="grid gap-3 sm:grid-cols-2">
           {programs.map((program) => (
             <Button key={program.id} variant="outline" asChild className="h-auto min-h-24 justify-between whitespace-normal rounded-xl bg-card p-5 text-left shadow-sm">
-              <Link to="/app/plans" params={{ planId: program.id }}>
+              <Link to="/app/plan/$planId" params={{ planId: program.id }}>
                 <span className="min-w-0"><span className="block text-[10px] font-bold uppercase text-red">YOUR PROGRAM</span><span className="mt-1 block font-display text-lg font-extrabold uppercase leading-tight text-ink">{program.title}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{program.detail}</span></span>
                 <ArrowRight className="shrink-0" />
               </Link>
