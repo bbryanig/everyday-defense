@@ -59,7 +59,7 @@ function LessonPage() {
         <div><h2 className="text-base">Learning Objective</h2><p className="mt-1 text-sm">{lesson.objective}</p></div>
       </section>
 
-      <section className="space-y-4 leading-relaxed">
+      <section className="panel p-5">\n        <p className="eyebrow text-accent-text">Video lesson</p>\n        <h2 className="mt-2 text-lg">Instructional video not yet produced</h2>\n        <p className="mt-2 text-sm text-muted-foreground">{lesson.videoNote ?? "No verified video has been supplied for this lesson."}</p>\n      </section>\n\n      <section className="space-y-4 leading-relaxed">
         {lesson.explanation.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
       </section>
 
