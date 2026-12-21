@@ -80,7 +80,7 @@ function LibraryPage() {
         ))}
       </div>
 
-      {!access.premium && <div className="mt-6"><PremiumNotice title="Unlock the complete 360-activity library" text="Your Basic plan opens 160 activities. Premium adds the other 160 and the three bonuses." /></div>}
+      {!access.premium && <div className="mt-6"><PremiumNotice title="Unlock the complete 360-activity library" text="Basic includes 240 activities (80 per audience). Premium unlocks all 360 (120 per audience) and the three bonuses." /></div>}
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
         <p id="activities">{list.length} {list.length === 1 ? "activity" : "activities"}</p>
