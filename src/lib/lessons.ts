@@ -16,6 +16,8 @@ export type Lesson = {
   safety: string;
   takeaways: string[];
   quiz: QuizQuestion[];
+  videoStatus?: "not-produced" | "ready" | "pending-review";
+  videoNote?: string;
 };
 
 export const lessons = data as Lesson[];

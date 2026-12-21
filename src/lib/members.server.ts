@@ -25,7 +25,7 @@ export function entitlementFor(productName: string, productId: string, rawPayloa
   }
   const n = productName.toLowerCase();
   if (!/self[\s-]?defen[sc]e|personal safety/.test(n)) return null;
-  return /premium|complete|\b320\b|\b300\b/.test(n) ? "premium" : "basic";
+  return /premium|complete|\b360\b/.test(n) ? "premium" : "basic";
 }
 
 export async function getAdmin() {
@@ -33,7 +33,7 @@ export async function getAdmin() {
   return supabaseAdmin;
 }
 
-// Basic unlocks the 160 Basic activities; Premium unlocks all 320 and the three bonuses.
+// Basic unlocks 240 activities (80 per audience); Premium unlocks all 360 (120 per audience) and the three bonuses.
 export function flagsFor(entitlements: Iterable<string>) {
   const ents = new Set(entitlements);
   const premium = ents.has("premium");

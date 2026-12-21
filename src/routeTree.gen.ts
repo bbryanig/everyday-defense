@@ -18,6 +18,8 @@ import { Route as AppLibraryRouteImport } from './routes/app.library'
 import { Route as AppProgressRouteImport } from './routes/app.progress'
 import { Route as AppResourcesRouteImport } from './routes/app.resources'
 import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmart'
+import { Route as ApiPublicMobileAccessRouteImport } from './routes/api/public/mobile-access'
+import { Route as ApiPublicMobileProgressRouteImport } from './routes/api/public/mobile-progress'
 import { Route as AppActivityIdRouteImport } from './routes/app.activity.$id'
 import { Route as AppLessonLessonIdRouteImport } from './routes/app.lesson.$lessonId'
 import { Route as AppResourceResourceIdRouteImport } from './routes/app.resource.$resourceId'
@@ -69,6 +71,16 @@ const ApiPublicHotmartRoute = ApiPublicHotmartRouteImport.update({
   path: '/api/public/hotmart',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicMobileAccessRoute = ApiPublicMobileAccessRouteImport.update({
+  id: '/api/public/mobile-access',
+  path: '/api/public/mobile-access',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMobileProgressRoute = ApiPublicMobileProgressRouteImport.update({
+  id: '/api/public/mobile-progress',
+  path: '/api/public/mobile-progress',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppActivityIdRoute = AppActivityIdRouteImport.update({
   id: '/activity/$id',
   path: '/activity/$id',
@@ -107,6 +119,8 @@ export interface FileRoutesByFullPath {
   '/app/resources': typeof AppResourcesRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
+  '/api/public/mobile-access': typeof ApiPublicMobileAccessRoute
+  '/api/public/mobile-progress': typeof ApiPublicMobileProgressRoute
   '/app/activity/$id': typeof AppActivityIdRoute
   '/app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
@@ -122,6 +136,8 @@ export interface FileRoutesByTo {
   '/app/resources': typeof AppResourcesRoute
   '/app': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
+  '/api/public/mobile-access': typeof ApiPublicMobileAccessRoute
+  '/api/public/mobile-progress': typeof ApiPublicMobileProgressRoute
   '/app/activity/$id': typeof AppActivityIdRoute
   '/app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
@@ -139,6 +155,8 @@ export interface FileRoutesById {
   '/app/resources': typeof AppResourcesRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
+  '/api/public/mobile-access': typeof ApiPublicMobileAccessRoute
+  '/api/public/mobile-progress': typeof ApiPublicMobileProgressRoute
   '/app/activity/$id': typeof AppActivityIdRoute
   '/app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
@@ -157,6 +175,8 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/'
     | '/api/public/hotmart'
+    | '/api/public/mobile-access'
+    | '/api/public/mobile-progress'
     | '/app/activity/$id'
     | '/app/lesson/$lessonId'
     | '/app/resource/$resourceId'
@@ -172,6 +192,8 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app'
     | '/api/public/hotmart'
+    | '/api/public/mobile-access'
+    | '/api/public/mobile-progress'
     | '/app/activity/$id'
     | '/app/lesson/$lessonId'
     | '/app/resource/$resourceId'
@@ -188,6 +210,8 @@ export interface FileRouteTypes {
     | '/app/resources'
     | '/app/'
     | '/api/public/hotmart'
+    | '/api/public/mobile-access'
+    | '/api/public/mobile-progress'
     | '/app/activity/$id'
     | '/app/lesson/$lessonId'
     | '/app/resource/$resourceId'
@@ -200,6 +224,8 @@ export interface RootRouteChildren {
   AccessRoute: typeof AccessRoute
   AppRoute: typeof AppRouteWithChildren
   ApiPublicHotmartRoute: typeof ApiPublicHotmartRoute
+  ApiPublicMobileAccessRoute: typeof ApiPublicMobileAccessRoute
+  ApiPublicMobileProgressRoute: typeof ApiPublicMobileProgressRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -265,6 +291,20 @@ declare module '@tanstack/react-router' {
       path: '/api/public/hotmart'
       fullPath: '/api/public/hotmart'
       preLoaderRoute: typeof ApiPublicHotmartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mobile-access': {
+      id: '/api/public/mobile-access'
+      path: '/api/public/mobile-access'
+      fullPath: '/api/public/mobile-access'
+      preLoaderRoute: typeof ApiPublicMobileAccessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/mobile-progress': {
+      id: '/api/public/mobile-progress'
+      path: '/api/public/mobile-progress'
+      fullPath: '/api/public/mobile-progress'
+      preLoaderRoute: typeof ApiPublicMobileProgressRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/activity/$id': {
@@ -338,6 +378,8 @@ const rootRouteChildren: RootRouteChildren = {
   AccessRoute: AccessRoute,
   AppRoute: AppRouteWithChildren,
   ApiPublicHotmartRoute: ApiPublicHotmartRoute,
+  ApiPublicMobileAccessRoute: ApiPublicMobileAccessRoute,
+  ApiPublicMobileProgressRoute: ApiPublicMobileProgressRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

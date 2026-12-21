@@ -4,9 +4,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Access } from "@/lib/access.functions";
 import { TOKEN_KEY } from "@/lib/member-store";
 
-const mocks = vi.hoisted(() => ({ fetchAccess: vi.fn(), loadBrand: vi.fn(), navigate: vi.fn() }));
+const mocks = vi.hoisted(() => ({ fetchAccess: vi.fn(), loadProgress: vi.fn(), saveProgress: vi.fn(), navigate: vi.fn() }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock("@/lib/access.functions", () => ({ getAccess: mocks.fetchAccess, getCustomApp: mocks.loadBrand }));
+vi.mock("@/lib/access.functions", () => ({ getAccess: mocks.fetchAccess, getMemberProgress: mocks.loadProgress, saveMemberProgress: mocks.saveProgress }));
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (options: unknown) => ({ options }),
   useNavigate: () => mocks.navigate,
@@ -24,18 +24,22 @@ vi.mock("@/components/member/ExpansionOffer", () => ({
 import { Route } from "@/routes/app";
 
 const approved: Access = {
-  name: "Coach", email: "coach@example.com", basic: true, premium: false,
-  progress: true, rewards: true, curriculum12: true, fasttrack4: true,
-  customApp: false, monthlyUpdates: false,
+  memberId: "member-1", name: "Member", email: "member@example.com", basic: true, premium: false,
 };
 const Layout = Route.options.component as () => ReactNode;
 const settle = async () => { await act(async () => {}); };
 
-describe("coach access verification", () => {
+describe("member access verification", () => {
   beforeEach(() => {
     vi.useFakeTimers(); vi.clearAllMocks(); localStorage.clear();
     localStorage.setItem(TOKEN_KEY, "a".repeat(48));
     mocks.fetchAccess.mockReset(); mocks.fetchAccess.mockResolvedValue(approved);
+    mocks.loadProgress.mockReset();
+    mocks.loadProgress.mockResolvedValue({
+      favorites: [], completed: [], lessons: [], recent: [], challenges: [],
+      days: [], quiz: {}, checks: [], notes: {},
+    });
+    mocks.saveProgress.mockReset(); mocks.saveProgress.mockResolvedValue({ ok: true });
   });
   afterEach(() => { cleanup(); vi.useRealTimers(); });
 

@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Clock, Heart, ShieldAlert, Target } from "lucide-react";
-import { canOpen, collectionLabel, getActivityMeta, getLessonRef } from "@/lib/content";
+import { activityImages, canOpen, collectionLabel, getActivityMeta, getLessonRef } from "@/lib/content";
 import { useAccess } from "@/lib/access-context";
 import { memberActions, useMemberState } from "@/lib/member-store";
 import { useActivityDetail } from "@/lib/premium";
@@ -25,6 +25,7 @@ function ActivityPage() {
   if (!a) return <p className="py-16 text-center text-muted-foreground">Activity not found. <Link to="/app/library" search={{}} className="text-accent-text underline">Back to the library</Link></p>;
 
   const Icon = activityIcon(a.type);
+  const imageUrl = activityImages[a.id]?.url;
   const lesson = getLessonRef(a.lessonId);
   const meta: [string, string][] = [
     ["Audience", a.audience],
@@ -49,7 +50,7 @@ function ActivityPage() {
 
   // The tier is enforced before any activity record is requested or shown.
   if (!canOpen(a, access)) {
-    return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<PremiumNotice title="This activity is part of the Premium plan" text="Premium unlocks all 320 activities, the complete scenario collection and the three bonuses." /></div>;
+    return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<PremiumNotice title="This activity is part of the Premium plan" text="Premium unlocks all 360 activities (120 per audience), the complete scenario collection and the three bonuses." /></div>;
   }
   if (!detail) return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<p role="status" className="text-muted-foreground">{loading ? "Loading activity…" : "This activity could not be loaded. Check your connection and reload the page."}</p></div>;
 

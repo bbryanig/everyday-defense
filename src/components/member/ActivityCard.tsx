@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, ClipboardCheck, Clock, Eye, FileText, Footprints, Heart, Lock, MapPinned, MessageSquare, Route as RouteIcon, Sparkles, Users, type LucideIcon } from "lucide-react";
-import { canOpen, collectionLabel, type ActivityMeta } from "@/lib/content";
+import { activityImages, canOpen, collectionLabel, type ActivityMeta } from "@/lib/content";
 import { useAccess } from "@/lib/access-context";
 import { useMemberState } from "@/lib/member-store";
 
@@ -23,6 +23,7 @@ export function ActivityCard({ a }: { a: ActivityMeta }) {
   const state = useMemberState();
   const locked = !canOpen(a, access);
   const Icon = activityIcon(a.type);
+  const imageUrl = activityImages[a.id]?.url;
   return (
     <Link
       to="/app/activity/$id"
@@ -38,6 +39,7 @@ export function ActivityCard({ a }: { a: ActivityMeta }) {
           {state.favorites.includes(a.id) && <Heart className="h-4 w-4 fill-accent-text text-accent-text" aria-label="Favorite" />}
         </span>
       </div>
+      {imageUrl && <img src={imageUrl} alt={a.title} loading="lazy" decoding="async" className="mt-4 aspect-[4/3] w-full rounded-lg object-cover" />}
       <h3 className="mt-4 line-clamp-2 text-base leading-snug group-hover:text-accent-text">{a.title}</h3>
       <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{a.summary}</p>
       <div className="mt-auto flex flex-wrap gap-1.5 pt-4 text-xs">

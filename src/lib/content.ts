@@ -1,6 +1,7 @@
 import indexData from "@/data/activities-index.json";
 import basicDetails from "@/data/activity-details-basic.json";
 import programsData from "@/data/programs.json";
+import activityImagesData from "@/data/activity-images.json";
 
 export type Tier = "basic" | "premium";
 export type CollectionId = "adult" | "women" | "kids" | "home" | "public" | "digital" | "emergency" | "scenarios";
@@ -64,6 +65,7 @@ export type Bonus = { id: string; name: string; description: string; sections?: 
 export const activities = indexData as ActivityMeta[];
 export const basicActivityDetails = basicDetails as DetailMap;
 export const programs = programsData as Program[];
+export const activityImages = activityImagesData as Record<string, { fileName: string; url: string | null; status: string }>;
 
 export const collections: { id: CollectionId; label: string; kind: "program" | "library"; description: string }[] = [
   { id: "adult", label: "Adult Personal Safety", kind: "program", description: "Eight weeks of awareness, boundaries, positioning and emergency preparation." },

@@ -1,0 +1,695 @@
+[
+  {
+    "id": "adult",
+    "name": "Adult Personal Safety",
+    "audience": "Adults / Men",
+    "tagline": "An eight-week foundation in awareness, boundaries, prevention and practical safety planning.",
+    "description": "An eight-week program covering situational awareness, prevention, communication, safe movement, defensive awareness, everyday environments and emergency planning.",
+    "objectives": [
+      "Recognize observable warning signs.",
+      "Communicate boundaries and seek help.",
+      "Prioritize distance and disengagement.",
+      "Build a realistic personal safety plan."
+    ],
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Personal Safety Foundations",
+        "objectives": [
+          "Explain prevention and realistic safety expectations.",
+          "Observe surroundings and identify safer places.",
+          "Recognize discomfort and when leaving is appropriate."
+        ],
+        "challenge": {
+          "title": "Daily Awareness Challenge",
+          "description": "Complete a short, low-risk practice related to personal safety foundations. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w1-l1",
+            "number": 1,
+            "title": "Understanding Personal Safety"
+          },
+          {
+            "id": "adult-w1-l2",
+            "number": 2,
+            "title": "Situational Awareness"
+          },
+          {
+            "id": "adult-w1-l3",
+            "number": 3,
+            "title": "Recognizing Warning Signs"
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Boundaries & Communication",
+        "objectives": [
+          "Identify and communicate personal boundaries.",
+          "Use clear, assertive language.",
+          "Choose de-escalation and disengagement over arguments."
+        ],
+        "challenge": {
+          "title": "Boundary-Setting Scenarios",
+          "description": "Complete a short, low-risk practice related to boundaries & communication. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w2-l1",
+            "number": 1,
+            "title": "Setting Personal Boundaries"
+          },
+          {
+            "id": "adult-w2-l2",
+            "number": 2,
+            "title": "Assertive Communication"
+          },
+          {
+            "id": "adult-w2-l3",
+            "number": 3,
+            "title": "De-escalation & Conflict Avoidance"
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Movement, Distance & Positioning",
+        "objectives": [
+          "Understand personal space and unwanted proximity.",
+          "Notice obstacles and maintain mobility.",
+          "Identify exits and alternative routes."
+        ],
+        "challenge": {
+          "title": "Environment Awareness Exercise",
+          "description": "Complete a short, low-risk practice related to movement, distance & positioning. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w3-l1",
+            "number": 1,
+            "title": "Understanding Personal Space"
+          },
+          {
+            "id": "adult-w3-l2",
+            "number": 2,
+            "title": "Safe Movement & Positioning"
+          },
+          {
+            "id": "adult-w3-l3",
+            "number": 3,
+            "title": "Exits & Escape Routes"
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Self-Defense Fundamentals",
+        "objectives": [
+          "Understand protective awareness and personal limitations.",
+          "Recognize opportunities to create distance and disengage.",
+          "Prioritize reaching a safer place and seeking help."
+        ],
+        "challenge": {
+          "title": "Supervised Fundamentals Review",
+          "description": "Complete a short, low-risk practice related to self-defense fundamentals. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w4-l1",
+            "number": 1,
+            "title": "Protective Posture & Defensive Awareness"
+          },
+          {
+            "id": "adult-w4-l2",
+            "number": 2,
+            "title": "Creating Distance & Disengaging"
+          },
+          {
+            "id": "adult-w4-l3",
+            "number": 3,
+            "title": "Safe Escape Principles"
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Everyday Safety Situations",
+        "objectives": [
+          "Apply awareness to public spaces.",
+          "Review home and workplace routines.",
+          "Plan safer transportation and travel habits."
+        ],
+        "challenge": {
+          "title": "Personal Environment Safety Checklist",
+          "description": "Complete a short, low-risk practice related to everyday safety situations. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w5-l1",
+            "number": 1,
+            "title": "Public Place Safety"
+          },
+          {
+            "id": "adult-w5-l2",
+            "number": 2,
+            "title": "Home & Workplace Safety"
+          },
+          {
+            "id": "adult-w5-l3",
+            "number": 3,
+            "title": "Transportation & Travel Safety"
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Digital & Social Safety",
+        "objectives": [
+          "Review privacy and personal information.",
+          "Recognize pressure and manipulation.",
+          "Maintain boundaries in social situations."
+        ],
+        "challenge": {
+          "title": "Personal Digital Safety Checklist",
+          "description": "Complete a short, low-risk practice related to digital & social safety. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w6-l1",
+            "number": 1,
+            "title": "Digital Privacy"
+          },
+          {
+            "id": "adult-w6-l2",
+            "number": 2,
+            "title": "Recognizing Manipulation"
+          },
+          {
+            "id": "adult-w6-l3",
+            "number": 3,
+            "title": "Safer Social Situations"
+          }
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Emergency Awareness & Response",
+        "objectives": [
+          "Recognize when emergency assistance is appropriate.",
+          "Communicate clearly when requesting help.",
+          "Prepare contacts and meeting points."
+        ],
+        "challenge": {
+          "title": "Personal Emergency Plan",
+          "description": "Complete a short, low-risk practice related to emergency awareness & response. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w7-l1",
+            "number": 1,
+            "title": "Recognizing an Emergency"
+          },
+          {
+            "id": "adult-w7-l2",
+            "number": 2,
+            "title": "Getting Help"
+          },
+          {
+            "id": "adult-w7-l3",
+            "number": 3,
+            "title": "Emergency Safety Planning"
+          }
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Practical Review & Personal Safety Plan",
+        "objectives": [
+          "Review core personal-safety principles.",
+          "Apply safer decisions to fictional scenarios.",
+          "Build sustainable safety habits."
+        ],
+        "challenge": {
+          "title": "Personal Safety Action Plan",
+          "description": "Complete a short, low-risk practice related to practical review & personal safety plan. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "adult-w8-l1",
+            "number": 1,
+            "title": "Reviewing Essential Safety Skills"
+          },
+          {
+            "id": "adult-w8-l2",
+            "number": 2,
+            "title": "Scenario-Based Learning"
+          },
+          {
+            "id": "adult-w8-l3",
+            "number": 3,
+            "title": "Building Long-Term Safety Habits"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "women",
+    "name": "Women's Personal Safety",
+    "audience": "Women",
+    "tagline": "A focused four-week program for confidence, boundaries and safer everyday decisions.",
+    "description": "A four-week learning path for adult women covering awareness, boundaries, unwanted interactions, commuting, social environments, safe disengagement and personal safety planning.",
+    "objectives": [
+      "Recognize discomfort and trust boundaries.",
+      "Communicate limits without taking responsibility for others' behavior.",
+      "Plan safer everyday routines.",
+      "Identify support and appropriate help."
+    ],
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Awareness & Prevention",
+        "objectives": [
+          "Observe everyday surroundings and available assistance.",
+          "Recognize uncomfortable interactions and repeated boundary violations.",
+          "Identify warning signs without relying on stereotypes."
+        ],
+        "challenge": {
+          "title": "Personal Awareness Challenge",
+          "description": "Complete a short, low-risk practice related to awareness & prevention. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "women-w1-l1",
+            "number": 1,
+            "title": "Everyday Situational Awareness"
+          },
+          {
+            "id": "women-w1-l2",
+            "number": 2,
+            "title": "Recognizing Uncomfortable Situations"
+          },
+          {
+            "id": "women-w1-l3",
+            "number": 3,
+            "title": "Identifying Warning Signs"
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Boundaries & Personal Space",
+        "objectives": [
+          "Set and communicate personal boundaries.",
+          "Practise assertive communication.",
+          "Choose safe responses to unwanted interactions."
+        ],
+        "challenge": {
+          "title": "Boundary-Setting Practice",
+          "description": "Complete a short, low-risk practice related to boundaries & personal space. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "women-w2-l1",
+            "number": 1,
+            "title": "Setting Personal Boundaries"
+          },
+          {
+            "id": "women-w2-l2",
+            "number": 2,
+            "title": "Assertive Communication"
+          },
+          {
+            "id": "women-w2-l3",
+            "number": 3,
+            "title": "Responding to Unwanted Interactions"
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Everyday Situational Safety",
+        "objectives": [
+          "Plan walking and commuting routines.",
+          "Prepare for social events and unfamiliar environments.",
+          "Identify transport and trusted-contact options."
+        ],
+        "challenge": {
+          "title": "Everyday Safety Plan",
+          "description": "Complete a short, low-risk practice related to everyday situational safety. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "women-w3-l1",
+            "number": 1,
+            "title": "Walking & Commuting Safety"
+          },
+          {
+            "id": "women-w3-l2",
+            "number": 2,
+            "title": "Social Events & Unfamiliar Environments"
+          },
+          {
+            "id": "women-w3-l3",
+            "number": 3,
+            "title": "Transportation & Travel Awareness"
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Escape, Support & Confidence",
+        "objectives": [
+          "Understand safe disengagement.",
+          "Identify exits and appropriate assistance.",
+          "Create a realistic personal safety plan."
+        ],
+        "challenge": {
+          "title": "Personal Safety Action Plan",
+          "description": "Complete a short, low-risk practice related to escape, support & confidence. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "women-w4-l1",
+            "number": 1,
+            "title": "Understanding Safe Disengagement"
+          },
+          {
+            "id": "women-w4-l2",
+            "number": 2,
+            "title": "Finding Exits & Seeking Assistance"
+          },
+          {
+            "id": "women-w4-l3",
+            "number": 3,
+            "title": "Creating a Personal Safety Plan"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kids",
+    "name": "Kids' Personal Safety",
+    "audience": "Kids ages 6–12",
+    "tagline": "A six-week, age-appropriate safety program completed with a parent or guardian.",
+    "description": "A family-supported six-week program for children ages 6–12, focused on personal boundaries, trusted adults, public safety, getting help, home and digital safety.",
+    "objectives": [
+      "Recognize discomfort and tell a trusted adult.",
+      "Understand personal space and age-appropriate boundaries.",
+      "Know how to ask for help.",
+      "Practise family safety habits with a guardian."
+    ],
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Understanding Personal Safety",
+        "objectives": [
+          "Understand simple everyday safety habits.",
+          "Recognize uncomfortable situations and tell a trusted adult.",
+          "Identify adults who can listen and help."
+        ],
+        "challenge": {
+          "title": "My Trusted Adults",
+          "description": "Complete a short, low-risk practice related to understanding personal safety. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "kids-w1-l1",
+            "number": 1,
+            "title": "What Is Personal Safety?"
+          },
+          {
+            "id": "kids-w1-l2",
+            "number": 2,
+            "title": "Safe & Uncomfortable Situations"
+          },
+          {
+            "id": "kids-w1-l3",
+            "number": 3,
+            "title": "Identifying Trusted Adults"
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Personal Boundaries",
+        "objectives": [
+          "Understand personal space and respect.",
+          "Practise saying no and speaking up.",
+          "Understand age-appropriate body-boundary principles."
+        ],
+        "challenge": {
+          "title": "My Boundaries Practice",
+          "description": "Complete a short, low-risk practice related to personal boundaries. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "kids-w2-l1",
+            "number": 1,
+            "title": "Understanding Personal Space"
+          },
+          {
+            "id": "kids-w2-l2",
+            "number": 2,
+            "title": "Learning to Say No"
+          },
+          {
+            "id": "kids-w2-l3",
+            "number": 3,
+            "title": "Understanding Body Boundaries"
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Public & Unfamiliar-Person Safety",
+        "objectives": [
+          "Stay with trusted adults in public.",
+          "Know what to do when separated from a parent.",
+          "Practise asking an appropriate adult for help."
+        ],
+        "challenge": {
+          "title": "Public Place Safety Scenarios",
+          "description": "Complete a short, low-risk practice related to public & unfamiliar-person safety. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "kids-w3-l1",
+            "number": 1,
+            "title": "Staying Safe in Public Places"
+          },
+          {
+            "id": "kids-w3-l2",
+            "number": 2,
+            "title": "What to Do When Separated from a Parent"
+          },
+          {
+            "id": "kids-w3-l3",
+            "number": 3,
+            "title": "Asking Trusted Adults for Help"
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Getting Away & Finding Help",
+        "objectives": [
+          "Recognize when leaving is the safest choice.",
+          "Identify familiar safe places and trusted adults.",
+          "Know when and how to ask for help."
+        ],
+        "challenge": {
+          "title": "Find Help Practice",
+          "description": "Complete a short, low-risk practice related to getting away & finding help. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "kids-w4-l1",
+            "number": 1,
+            "title": "Recognizing When to Leave"
+          },
+          {
+            "id": "kids-w4-l2",
+            "number": 2,
+            "title": "Moving Toward Safe Places"
+          },
+          {
+            "id": "kids-w4-l3",
+            "number": 3,
+            "title": "Knowing When and How to Ask for Help"
+          }
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Home, School & Digital Safety",
+        "objectives": [
+          "Learn basic household safety rules.",
+          "Know how to ask school adults for help.",
+          "Protect personal information online."
+        ],
+        "challenge": {
+          "title": "My Safety Checklist",
+          "description": "Complete a short, low-risk practice related to home, school & digital safety. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "kids-w5-l1",
+            "number": 1,
+            "title": "Basic Home Safety"
+          },
+          {
+            "id": "kids-w5-l2",
+            "number": 2,
+            "title": "School & Playground Safety"
+          },
+          {
+            "id": "kids-w5-l3",
+            "number": 3,
+            "title": "Online Privacy & Trusted Communication"
+          }
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Safety Scenarios & Family Plan",
+        "objectives": [
+          "Choose safe responses in child-friendly scenarios.",
+          "Know important family contact information.",
+          "Create a family safety plan with a guardian."
+        ],
+        "challenge": {
+          "title": "My Family Safety Plan",
+          "description": "Complete a short, low-risk practice related to safety scenarios & family plan. Do not seek out or create a risky situation.",
+          "steps": [
+            "Choose a familiar, low-risk setting or fictional example.",
+            "Complete the observation, communication or planning task for this week.",
+            "Identify one safer choice or trusted source of help.",
+            "Record a practical takeaway and review it with a trusted person when appropriate."
+          ]
+        },
+        "lessons": [
+          {
+            "id": "kids-w6-l1",
+            "number": 1,
+            "title": "Practicing Age-Appropriate Safety Scenarios"
+          },
+          {
+            "id": "kids-w6-l2",
+            "number": 2,
+            "title": "Important Contact Information"
+          },
+          {
+            "id": "kids-w6-l3",
+            "number": 3,
+            "title": "Creating a Family Safety Plan"
+          }
+        ]
+      }
+    ]
+  }
+]
