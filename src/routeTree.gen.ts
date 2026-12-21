@@ -19,7 +19,10 @@ import { Route as AppProgressRouteImport } from './routes/app.progress'
 import { Route as AppResourcesRouteImport } from './routes/app.resources'
 import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmart'
 import { Route as AppActivityIdRouteImport } from './routes/app.activity.$id'
+import { Route as AppLessonLessonIdRouteImport } from './routes/app.lesson.$lessonId'
 import { Route as AppResourceResourceIdRouteImport } from './routes/app.resource.$resourceId'
+import { Route as AppProgramProgramIdIndexRouteImport } from './routes/app.program.$programId.index'
+import { Route as AppProgramProgramIdWeekWeekRouteImport } from './routes/app.program.$programId.week.$week'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -71,11 +74,28 @@ const AppActivityIdRoute = AppActivityIdRouteImport.update({
   path: '/activity/$id',
   getParentRoute: () => AppRoute,
 } as any)
+const AppLessonLessonIdRoute = AppLessonLessonIdRouteImport.update({
+  id: '/lesson/$lessonId',
+  path: '/lesson/$lessonId',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppResourceResourceIdRoute = AppResourceResourceIdRouteImport.update({
   id: '/resource/$resourceId',
   path: '/resource/$resourceId',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProgramProgramIdIndexRoute =
+  AppProgramProgramIdIndexRouteImport.update({
+    id: '/program/$programId/',
+    path: '/program/$programId/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppProgramProgramIdWeekWeekRoute =
+  AppProgramProgramIdWeekWeekRouteImport.update({
+    id: '/program/$programId/week/$week',
+    path: '/program/$programId/week/$week',
+    getParentRoute: () => AppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -88,7 +108,10 @@ export interface FileRoutesByFullPath {
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
+  '/app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
+  '/app/program/$programId/': typeof AppProgramProgramIdIndexRoute
+  '/app/program/$programId/week/$week': typeof AppProgramProgramIdWeekWeekRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -100,7 +123,10 @@ export interface FileRoutesByTo {
   '/app': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
+  '/app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
+  '/app/program/$programId': typeof AppProgramProgramIdIndexRoute
+  '/app/program/$programId/week/$week': typeof AppProgramProgramIdWeekWeekRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -114,7 +140,10 @@ export interface FileRoutesById {
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/app/activity/$id': typeof AppActivityIdRoute
+  '/app/lesson/$lessonId': typeof AppLessonLessonIdRoute
   '/app/resource/$resourceId': typeof AppResourceResourceIdRoute
+  '/app/program/$programId/': typeof AppProgramProgramIdIndexRoute
+  '/app/program/$programId/week/$week': typeof AppProgramProgramIdWeekWeekRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -129,7 +158,10 @@ export interface FileRouteTypes {
     | '/app/'
     | '/api/public/hotmart'
     | '/app/activity/$id'
+    | '/app/lesson/$lessonId'
     | '/app/resource/$resourceId'
+    | '/app/program/$programId/'
+    | '/app/program/$programId/week/$week'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -141,7 +173,10 @@ export interface FileRouteTypes {
     | '/app'
     | '/api/public/hotmart'
     | '/app/activity/$id'
+    | '/app/lesson/$lessonId'
     | '/app/resource/$resourceId'
+    | '/app/program/$programId'
+    | '/app/program/$programId/week/$week'
   id:
     | '__root__'
     | '/'
@@ -154,7 +189,10 @@ export interface FileRouteTypes {
     | '/app/'
     | '/api/public/hotmart'
     | '/app/activity/$id'
+    | '/app/lesson/$lessonId'
     | '/app/resource/$resourceId'
+    | '/app/program/$programId/'
+    | '/app/program/$programId/week/$week'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -236,11 +274,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppActivityIdRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/lesson/$lessonId': {
+      id: '/app/lesson/$lessonId'
+      path: '/lesson/$lessonId'
+      fullPath: '/app/lesson/$lessonId'
+      preLoaderRoute: typeof AppLessonLessonIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/resource/$resourceId': {
       id: '/app/resource/$resourceId'
       path: '/resource/$resourceId'
       fullPath: '/app/resource/$resourceId'
       preLoaderRoute: typeof AppResourceResourceIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/program/$programId/': {
+      id: '/app/program/$programId/'
+      path: '/program/$programId'
+      fullPath: '/app/program/$programId/'
+      preLoaderRoute: typeof AppProgramProgramIdIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/program/$programId/week/$week': {
+      id: '/app/program/$programId/week/$week'
+      path: '/program/$programId/week/$week'
+      fullPath: '/app/program/$programId/week/$week'
+      preLoaderRoute: typeof AppProgramProgramIdWeekWeekRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -253,7 +312,10 @@ interface AppRouteChildren {
   AppResourcesRoute: typeof AppResourcesRoute
   AppIndexRoute: typeof AppIndexRoute
   AppActivityIdRoute: typeof AppActivityIdRoute
+  AppLessonLessonIdRoute: typeof AppLessonLessonIdRoute
   AppResourceResourceIdRoute: typeof AppResourceResourceIdRoute
+  AppProgramProgramIdIndexRoute: typeof AppProgramProgramIdIndexRoute
+  AppProgramProgramIdWeekWeekRoute: typeof AppProgramProgramIdWeekWeekRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -263,7 +325,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppResourcesRoute: AppResourcesRoute,
   AppIndexRoute: AppIndexRoute,
   AppActivityIdRoute: AppActivityIdRoute,
+  AppLessonLessonIdRoute: AppLessonLessonIdRoute,
   AppResourceResourceIdRoute: AppResourceResourceIdRoute,
+  AppProgramProgramIdIndexRoute: AppProgramProgramIdIndexRoute,
+  AppProgramProgramIdWeekWeekRoute: AppProgramProgramIdWeekWeekRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
