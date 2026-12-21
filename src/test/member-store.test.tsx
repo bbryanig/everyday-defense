@@ -1,29 +1,34 @@
 import { act, renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
-import { useStoredList } from "@/lib/member-store";
+import { memberActions, setMemberStateScope, useMemberState } from "@/lib/member-store";
+
+const ANONYMOUS_STATE_KEY = "psd_state_v1:anonymous";
 
 describe("per-device activity storage", () => {
-  beforeEach(() => localStorage.clear());
-
-  it("adds, retains after remount, and removes a favorite by its existing activity ID", () => {
-    const id = "the-elbow-earmuff-challenge";
-    const first = renderHook(() => useStoredList("favorites"));
-    act(() => first.result.current.toggle(id));
-    expect(first.result.current.has(id)).toBe(true);
-    first.unmount();
-    const restored = renderHook(() => useStoredList("favorites"));
-    expect(restored.result.current.list).toEqual([id]);
-    act(() => restored.result.current.toggle(id));
-    expect(JSON.parse(localStorage.getItem("kmt_favorites") ?? "null")).toEqual([]);
+  beforeEach(() => {
+    localStorage.clear();
+    setMemberStateScope(null);
   });
 
-  it("preserves completion history and legacy IDs after remount", () => {
-    const id = "sensei-says-muay-thai-edition";
-    const first = renderHook(() => useStoredList("completed"));
-    act(() => first.result.current.toggle(id));
+  it("adds, retains after remount, and removes a favorite by its activity ID", () => {
+    const id = "ad-001";
+    const first = renderHook(() => useMemberState());
+    act(() => memberActions.toggle("favorites", id));
+    expect(first.result.current.favorites).toContain(id);
     first.unmount();
-    const restored = renderHook(() => useStoredList("completed"));
-    expect(restored.result.current.has(id)).toBe(true);
-    expect(JSON.parse(localStorage.getItem("kmt_completed") ?? "null")).toEqual([id]);
+    const restored = renderHook(() => useMemberState());
+    expect(restored.result.current.favorites).toEqual([id]);
+    act(() => memberActions.toggle("favorites", id));
+    expect(JSON.parse(localStorage.getItem(ANONYMOUS_STATE_KEY) ?? "null").favorites).toEqual([]);
+  });
+
+  it("preserves completion history and existing IDs after remount", () => {
+    const id = "legacy-activity-id";
+    const first = renderHook(() => useMemberState());
+    act(() => memberActions.toggle("completed", id));
+    first.unmount();
+    const restored = renderHook(() => useMemberState());
+    expect(restored.result.current.completed).toContain(id);
+    expect(JSON.parse(localStorage.getItem(ANONYMOUS_STATE_KEY) ?? "null").completed).toEqual([id]);
   });
 });
