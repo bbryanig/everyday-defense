@@ -290,7 +290,7 @@ function SalesPage() {
 
       {/* Final CTA */}
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
-        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Transform Your <span className="text-[#C1272D]">Personal Safety</span></h2>
+        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Transform Your Everyday <span className="block text-[#C1272D]">Self-Defense</span></h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">More awareness. Better organization. Less guesswork, for adults, women, teens and kids.</p>
         <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get Instant Access Now
