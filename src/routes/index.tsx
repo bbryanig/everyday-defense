@@ -219,10 +219,10 @@ function SalesPage() {
             <div className="mt-6 rounded-lg bg-white p-3">
               <img src={img.hero} alt="Complete self-defense drill library for adults, women, kids and families" loading="lazy" decoding="async" className="w-full" />
             </div>
-            <p className={`mt-5 text-center font-semibold text-[#C1272D] ${display}`}>Twice the activities for US$10 more.</p>
+            <p className="mt-5 text-lg font-bold text-[#C1272D]">Twice the activities for US$10 more.</p>
             <p className="mt-4 text-white/60 line-through">Was $67</p>
-            <p className={`mt-3 text-center text-5xl font-extrabold ${display}`}>$19.90</p>
-            <p className="mt-2 text-center text-sm text-white/70">One-time payment · Lifetime access</p>
+            <p className={`mt-1 text-5xl font-extrabold ${display}`}>$19.90</p>
+            <p className="mt-2 text-sm text-white/70">One-time payment · Lifetime access</p>
             <p className="mt-3 text-center text-sm text-white/70">120 activities for adults · 120 for women · 120 for kids</p>
             <ul className="mt-7 space-y-3">
               {["360+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "Complete Digital Drill Library", "Organized Member Area", "Quick Class Builder", "Strikes, Escapes & Ground Defense", "Anti-Bullying for Kids & Teens, Awareness & Real Scenarios", "Bonus: Ready-to-Use Class Plans", "Bonus: Watch & Apply Technique Videos", "Bonus: Technique Cards & Class Planners", "Student Progress Tracking", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
