@@ -34,7 +34,7 @@ const faqs = [
 
 function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
   const config = offer[tier];
-  const label = tier === "premium" ? "Get Complete Access" : "Choose Basic";
+  const label = tier === "premium" ? "Get Complete Access Now" : "Choose Basic Plan";
   const styles =
     tier === "premium"
       ? "bg-[#C1272D] text-white hover:bg-[#A51F26]"
@@ -48,7 +48,7 @@ function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
   }
   return (
     <button type="button" disabled className={`w-full cursor-not-allowed rounded-lg px-6 py-4 text-lg font-semibold tracking-wide opacity-70 ${display} ${styles}`}>
-      Access Opening Soon
+      {label} <ArrowRight className="h-5 w-5" />
     </button>
   );
 }
