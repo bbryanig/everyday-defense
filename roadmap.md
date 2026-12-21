@@ -21,7 +21,7 @@
 - [ ] Configure new Basic/Premium Hotmart product IDs, webhook mapping, checkout URLs and offer prices.
 - [ ] Confirm refund terms, support contact and access-duration wording.
 - [ ] Confirm the customer-facing license and downloadable/printable rights.
-- [ ] Add server-backed, cross-device member progress (current member store was per-device).
+- [x] Add server-backed member progress functions, account-scoped local cache, migration SQL and token-protected mobile progress endpoints.\n- [ ] Apply the member_progress migration in the connected Supabase project and verify sync with a real approved test account.
 - [ ] Build and test native iOS and Android apps using Lovable's native mobile workflow; no native build is claimed in this branch.
 - [ ] Run install, lint, tests and production build in the connected Lovable environment; not run from this GitHub-only execution.
 - [ ] Validate supplied marketing image files visually in the Lovable preview before release.
