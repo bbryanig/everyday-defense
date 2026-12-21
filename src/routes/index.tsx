@@ -118,7 +118,7 @@ function SalesPage() {
             Ready-to-Use Self-Defense Drills, Safety Activities &amp; Real-Life Scenarios
           </span>
         </h1>
-        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>For Adults, Women, Kids &amp; Families</p>
+        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>For Adults, Women, Teens &amp; Kids</p>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
           Get instant access to organized drills, scenarios and class activities designed to help everyone build awareness, confidence and safer everyday habits, with structured programs for each audience.
         </p>
