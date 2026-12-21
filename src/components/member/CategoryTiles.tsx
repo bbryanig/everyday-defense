@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { activities, categories } from "@/lib/activities";
-import { categoryImage } from "@/lib/technique-image";
+import { categoryImage } from "@/lib/category-covers";
 
 const SHORT: Record<string,string> = {};
 

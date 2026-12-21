@@ -1,5 +1,5 @@
 import { activities, categories } from "@/lib/activities";
-import { categoryImage } from "@/lib/technique-image";
+import { categoryImage } from "@/lib/category-covers";
 import { videoForActivity, youtubeEmbedUrl } from "@/lib/activity-videos";
 const folder=(id:string,title:string,category:string,summary:string,cues:string[])=>({id,title,sourceCategory:category,category,cover:categoryImage(category,1).src,summary,cues});
 export const videoFolders = categories.map((c,i)=>folder(`cat-${i}`,c,c,`Watch & Apply step-by-step technique guides for ${c.toLowerCase()}, for instructors teaching adults, women, teens and kids.`,["Watch the guide, then apply it slowly with a partner.","Keep spacing clear, pads up and contact controlled.","Finish in guard, then exit to safety."]));
