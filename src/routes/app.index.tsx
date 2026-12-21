@@ -1,143 +1,170 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CheckCircle2, FolderOpen, Library, PlayCircle } from "lucide-react";
-import { activities, allLessonRefs, collections, programs } from "@/lib/content";
+import { ArrowRight, CalendarRange, Clock, Crown, Library, Quote, Sparkles, Video, Wand2 } from "lucide-react";
+import { activities, categories } from "@/lib/activities";
 import { useAccess } from "@/lib/access-context";
-import { useMemberState } from "@/lib/member-store";
-import { libraryProgress, nextLesson, programProgress } from "@/lib/progress";
-import { seo } from "@/lib/seo";
-import { ProgressBar } from "@/components/member/Bits";
+import { useStoredList } from "@/lib/member-store";
+import { basicVideos, drillVideos } from "@/lib/drill-videos";
+import { techniqueImage } from "@/lib/technique-image";
+import { categoryImage } from "@/lib/technique-image";
+const hero = categoryImage("Self-Defense Drills for Instructors",1).src;
+import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
+import { CategoryTiles } from "@/components/member/CategoryTiles";
+import { Button } from "@/components/ui/button";
+import { memberHead } from "@/lib/member-head";
+import { useWeeklyPlan, WEEK_DAYS } from "@/lib/weekly-plan";
+import { PREMIUM_CHECKOUT_URL } from "@/lib/checkout";
 
 export const Route = createFileRoute("/app/")({
-  head: () => ({ meta: seo("Dashboard — PRACTICAL SELF-DEFENSE", "Continue your personal safety programs and practical activities.") }),
+  head: () => memberHead("Instructor Dashboard", "Your self-defense drills, videos, class plans and weekly schedule in one place."),
   component: Dashboard,
 });
 
+const quotes=["Keep every student moving — nobody learns standing in line.","Praise effort out loud, correct technique quietly.","Short drills, lots of reps, strong boundaries.","Confidence is built one safe rep at a time.","Teach the why, not just the what."];
+
 function Dashboard() {
   const access = useAccess();
-  const state = useMemberState();
-  const next = nextLesson(state);
-  const first = access.name?.trim().split(" ")[0];
-  const lib = libraryProgress(state, access.premium);
-  const recent = state.recent.map((id) => allLessonRefs.find((l) => l.id === id)).filter((l) => !!l).slice(0, 4);
-  const completed = state.lessons.map((id) => allLessonRefs.find((l) => l.id === id)).filter((l) => !!l).slice(-4).reverse();
-  const started = state.lessons.length > 0 || state.recent.length > 0;
+  const done = useStoredList("completed");
+  const recent = useStoredList("recent");
+  const day = Math.floor(Date.now() / 86400000);
+  const available = activities.filter((a) => access.premium || a.tier === "basic");
+  const focus = categories[day % categories.length]!;
+  const drill = available[day % available.length];
+  const quote = quotes[day % quotes.length];
+  const { plan: weeklyPlan } = useWeeklyPlan(access.email);
+  const firstName = access.name?.split(" ")[0];
+  const pct = Math.round((done.list.length / available.length) * 100);
+  const today = new Date().getDay();
+  const recentActs = recent.list.map((id) => activities.find((a) => a.id === id)).filter(Boolean).slice(0, 4);
+  const videoCount = access.premium ? drillVideos.length : basicVideos.length;
+  const programs = [{id:"adult",title:"Adult Personal Safety",detail:"8 weeks for adult classes"},{id:"women",title:"Women's Personal Safety",detail:"4 weeks for women's classes"},{id:"kids",title:"Kids' Personal Safety",detail:"6 weeks, anti-bullying for kids and teens"}];
 
   return (
-    <div className="space-y-10">
-      <header>
-        <p className="eyebrow text-accent-text">PRACTICAL SELF-DEFENSE</p>
-        <h1 className="mt-1 text-2xl leading-tight sm:text-4xl">Welcome{started ? " back" : ""}{first ? `, ${first}` : ""}</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">Ready-to-use self-defense classes for instructors teaching adults, women, teens and kids, including anti-bullying for kids and teens.</p>
-      </header>
-
-      <section aria-labelledby="continue" className="rounded-2xl bg-ink p-6 text-ink-foreground sm:p-8">
-        <p id="continue" className="eyebrow text-primary">Continue Learning</p>
-        {next ? (
-          <div className="mt-3 grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-            <div>
-              <p className="text-sm text-ink-muted">{next.programName} · Week {next.week}: {next.weekTitle}</p>
-              <h2 className="mt-1 text-xl sm:text-2xl">Lesson {next.number}: {next.title}</h2>
-              <p className="mt-2 text-sm text-ink-muted">{started ? "Recommended next lesson, based on the lessons you have completed." : "Start with the first lesson of the Adult Personal Safety program."}</p>
-            </div>
-            <Link to="/app/lesson/$lessonId" params={{ lessonId: next.id }} className="btn-cta !px-6 !py-3 text-sm"><PlayCircle className="h-4 w-4" /> {started ? "Continue" : "Start"} lesson</Link>
+    <div className="space-y-6">
+      <section className="relative overflow-hidden rounded-2xl bg-ink text-ink-foreground">
+        <img src={hero} alt="Self-defense coach with a class plan on a tablet" width={1536} height={1024} className="absolute inset-0 h-full w-full object-cover object-right opacity-40 sm:opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/10" aria-hidden="true" />
+        <div className="relative max-w-xl p-6 sm:p-8 lg:p-10">
+          <p className="eyebrow text-ink-foreground opacity-80">Welcome back, {firstName ?? "Instructor"}</p>
+          <h1 className="mt-2 text-3xl leading-[0.95] sm:text-5xl">Plan better classes.<br /><span className="text-primary-foreground/80">Keep every student moving.</span></h1>
+          <p className="mt-3 text-sm opacity-85 sm:text-base">Find drills, scenarios and ready-to-use class activities for adults, women, teens and kids.</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <Button asChild size="lg"><Link to="/app/practice-builder"><Wand2 />Quick Class Builder</Link></Button>
+            <Button asChild size="lg" variant="outline" className="border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-soft hover:text-ink-foreground"><Link to="/app/library" search={{}}><Library />Browse Library</Link></Button>
           </div>
-        ) : (
-          <p className="mt-3 text-lg">You have completed all 54 lessons. Keep practising with the activity library.</p>
-        )}
-      </section>
-
-      <section aria-labelledby="tools">
-        <h2 id="tools" className="text-xl">Instructor Tools</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { to: "/app/videos", title: "Drill Videos — Watch & Apply", text: "Step-by-step technique guides to watch, then apply in class." },
-            { to: "/app/practice-builder", title: "Quick Class Builder", text: "Build a 45, 60 or 90-minute class in minutes." },
-            { to: "/app/weekly-plan", title: "My Weekly Plan", text: "Adult, women and kids programs week by week." },
-            { to: "/app/plans", title: "Class Plans", text: "Ready-to-use lesson plans for every audience." },
-            { to: "/app/rewards", title: "Motivation & Rewards", text: "Badges and milestones to celebrate with students." },
-            { to: "/app/custom-app", title: "My Custom App", text: "Put your gym name and color on your app." },
-          ].map((c) => (
-            <Link key={c.to} to={c.to} className="group panel p-6 transition hover:-translate-y-0.5 hover:border-primary">
-              <h3 className="font-semibold group-hover:text-accent-text">{c.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{c.text}</p>
-            </Link>
-          ))}
         </div>
       </section>
 
-      <section aria-labelledby="programs">
-        <h2 id="programs" className="text-xl">My Programs</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          {programs.map((p) => {
-            const pr = programProgress(p, state);
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {[
+          { icon: Library, n: available.length, label: "Drills unlocked" },
+          { icon: Video, n: videoCount, label: "Video demos" },
+          { icon: CalendarRange, n: 10, label: "Training categories" },
+          { icon: Sparkles, n: `${pct}%`, label: "Drills completed" },
+        ].map((s) => (
+          <div key={s.label} className="rounded-xl border bg-card p-4">
+            <s.icon className="h-5 w-5 text-accent-text" />
+            <p className="mt-2 font-display text-3xl font-extrabold text-ink">{s.n}</p>
+            <p className="text-xs text-muted-foreground">{s.label}</p>
+          </div>
+        ))}
+      </div>
+
+      {!access.premium && (
+        <div className="flex flex-col items-start justify-between gap-3 rounded-xl border-2 border-red/30 bg-card p-5 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <Crown className="mt-0.5 h-6 w-6 shrink-0 text-red" />
+            <div>
+              <p className="font-display text-lg font-extrabold uppercase text-ink">Upgrade to Premium</p>
+              <p className="text-sm text-muted-foreground">360+ drills, Watch & Apply guides, every class plan and the full planning toolkit.</p>
+            </div>
+          </div>
+          <a href={PREMIUM_CHECKOUT_URL} target="_blank" rel="noreferrer" className="btn-cta !bg-red !px-5 !py-3 text-sm">Unlock Premium</a>
+        </div>
+      )}
+
+      <ExpansionHomeOffer />
+
+      {programs.length > 0 && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {programs.map((program) => (
+            <Button key={program.id} variant="outline" asChild className="h-auto min-h-24 justify-between whitespace-normal rounded-xl bg-card p-5 text-left shadow-sm">
+              <Link to="/app/plans" params={{ planId: program.id }}>
+                <span className="min-w-0"><span className="block text-[10px] font-bold uppercase text-red">Your program</span><span className="mt-1 block font-display text-lg font-extrabold uppercase leading-tight text-ink">{program.title}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{program.detail}</span></span>
+                <ArrowRight className="shrink-0" />
+              </Link>
+            </Button>
+          ))}
+        </div>
+      )}
+
+      <div className="grid gap-4 lg:grid-cols-3">
+        {drill && (() => { const img = techniqueImage(drill); return (
+          <Link to="/app/activity/$id" params={{ id: drill.id }} className="group overflow-hidden rounded-xl border bg-card hover:border-primary lg:col-span-2 sm:grid sm:grid-cols-2">
+            <img src={img.src} alt={img.alt} width={1024} height={768} className="aspect-[4/3] h-full w-full object-cover" />
+            <div className="p-5">
+              <p className="eyebrow text-red">Drill of the Day</p>
+              <h2 className="mt-2 text-2xl leading-tight text-ink">{drill.name}</h2>
+              <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{drill.objective}</p>
+              <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Clock className="h-3.5 w-3.5" />{drill.duration} min · {drill.ageGroup === "All Ages" ? "All ages" : `Ages ${drill.ageGroup}`}</p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-text">Open drill <ArrowRight className="h-4 w-4" /></span>
+            </div>
+          </Link>
+        ); })()}
+        <div className="flex flex-col gap-4">
+          <div className="rounded-xl bg-primary p-5 text-primary-foreground">
+            <p className="text-xs font-semibold uppercase opacity-80">Today's Focus</p>
+            <h2 className="mt-1 text-xl leading-tight">{focus}</h2>
+            <Link to="/app/library" search={{ category: focus }} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline">View drills <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="flex-1 rounded-xl border bg-card p-5">
+            <Quote className="h-5 w-5 text-red" />
+            <p className="mt-2 font-semibold leading-snug text-ink">{quote}</p>
+            <p className="mt-1 text-xs text-muted-foreground">Coach's tip of the day</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="rounded-xl border bg-card p-4 sm:p-5">
+        <div className="flex items-center justify-between">
+          <p className="font-display text-lg font-extrabold uppercase text-ink">This Week's Classs</p>
+          <Button asChild variant="link" className="h-auto p-0 text-xs text-accent-text"><Link to="/app/weekly-plan">Edit My Weekly Plan</Link></Button>
+        </div>
+        <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">
+          {WEEK_DAYS.map((d, i) => {
+            const isToday = (i + 1) % 7 === today;
+            const plannedDay = weeklyPlan[d];
             return (
-              <Link key={p.id} to="/app/program/$programId" params={{ programId: p.id }} className="group panel flex flex-col p-6 transition hover:-translate-y-0.5 hover:border-primary">
-                <span className="eyebrow text-accent-text">{p.weeks.length} Weeks · {pr.total} Lessons</span>
-                <h3 className="mt-2 text-lg leading-snug group-hover:text-accent-text">{p.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{p.tagline}</p>
-                <div className="mt-auto pt-5">
-                  <div className="mb-2 flex justify-between text-xs text-muted-foreground"><span>{pr.done} of {pr.total} lessons</span><span>{pr.percent}%</span></div>
-                  <ProgressBar percent={pr.percent} label={`${p.name} progress`} />
-                </div>
+              <Link to="/app/weekly-plan" key={d} className={`min-w-0 rounded-md border p-2 ${plannedDay.rest ? "bg-secondary" : "bg-card"}`}>
+                <p className={`w-fit text-[10px] font-semibold ${isToday ? "rounded-full bg-primary px-2 py-0.5 text-primary-foreground" : "text-muted-foreground"}`}>{d.slice(0, 3).toUpperCase()}</p>
+                <p className="mt-2 break-words text-xs font-semibold">{plannedDay.rest ? "Off day" : plannedDay.title || "Class"}</p>
+                {!plannedDay.rest && <p className="mt-1 text-[10px] text-muted-foreground">{plannedDay.time && `${plannedDay.time} · `}{plannedDay.duration} min</p>}
               </Link>
             );
           })}
         </div>
-      </section>
+      </div>
 
-      <section aria-labelledby="library">
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3">
-          <h2 id="library" className="text-xl">My Activity Library</h2>
-          <Link to="/app/library" search={{}} className="flex items-center gap-1 text-sm font-semibold text-accent-text">All activities <ArrowRight className="h-4 w-4" /></Link>
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground">Practical Safety Library — five collections that complement the three programs.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {collections.filter((c) => c.kind === "library").map((c) => (
-            <Link key={c.id} to="/app/library" search={{ collection: c.id }} className="panel grid grid-cols-[auto_minmax(0,1fr)] gap-3 p-4 transition hover:border-primary">
-              <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent text-accent-text"><Library className="h-5 w-5" /></span>
-              <span><span className="block font-semibold leading-snug">{c.label}</span><span className="mt-0.5 block text-xs text-muted-foreground">{activities.filter((a) => a.collection === c.id).length} activities</span></span>
-            </Link>
-          ))}
-          <Link to="/app/resources" className="panel grid grid-cols-[auto_minmax(0,1fr)] gap-3 p-4 transition hover:border-primary">
-            <span className="grid h-10 w-10 place-items-center rounded-lg bg-ink text-gold"><FolderOpen className="h-5 w-5" /></span>
-            <span><span className="block font-semibold leading-snug">Resource Center</span><span className="mt-0.5 block text-xs text-muted-foreground">Planner, workbook and 30-day challenge</span></span>
-          </Link>
-        </div>
-      </section>
-
-      <section aria-labelledby="progress" className="grid gap-4 lg:grid-cols-3">
-        <div className="panel p-6">
-          <h2 id="progress" className="text-lg">My Progress</h2>
-          <dl className="mt-4 space-y-3 text-sm">
-            <div className="flex justify-between"><dt className="text-muted-foreground">Lessons completed</dt><dd className="font-semibold">{state.lessons.length} / {allLessonRefs.length}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted-foreground">Activities completed</dt><dd className="font-semibold">{lib.done} / {lib.total}</dd></div>
-            <div className="flex justify-between"><dt className="text-muted-foreground">Weekly challenges</dt><dd className="font-semibold">{state.challenges.length} / 18</dd></div>
-          </dl>
-          <Link to="/app/progress" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-text">View full progress <ArrowRight className="h-4 w-4" /></Link>
-        </div>
-        <LessonList title="Recently Accessed Lessons" empty="Lessons you open will appear here." items={recent} />
-        <LessonList title="Completed Lessons" empty="No lessons completed yet." items={completed} done />
-      </section>
-    </div>
-  );
-}
-
-function LessonList({ title, empty, items, done }: { title: string; empty: string; items: (typeof allLessonRefs)[number][]; done?: boolean }) {
-  return (
-    <div className="panel p-6">
-      <h2 className="text-lg">{title}</h2>
-      {items.length === 0 ? <p className="mt-4 text-sm text-muted-foreground">{empty}</p> : (
-        <ul className="mt-3 divide-y">
-          {items.map((l) => (
-            <li key={l.id}>
-              <Link to="/app/lesson/$lessonId" params={{ lessonId: l.id }} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 py-2.5 text-sm hover:text-accent-text">
-                <span className="min-w-0"><span className="block truncate font-medium">{l.title}</span><span className="block truncate text-xs text-muted-foreground">{l.programName} · Week {l.week}</span></span>
-                {done ? <CheckCircle2 className="h-4 w-4 text-accent-text" /> : <ArrowRight className="h-4 w-4 text-muted-foreground" />}
+      {recentActs.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-lg text-ink">Recently Viewed</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {recentActs.map((a) => a && (
+              <Link key={a.id} to="/app/activity/$id" params={{ id: a.id }} className="rounded-lg border bg-card p-3 text-sm font-semibold hover:border-primary">
+                <span className="block text-[10px] font-bold uppercase text-muted-foreground">{a.category}</span>
+                {a.name}
               </Link>
-            </li>
-          ))}
-        </ul>
+            ))}
+          </div>
+        </section>
       )}
+
+      <section>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-lg text-ink">Training Categories</h2>
+          <Link to="/app/library" search={{}} className="text-sm font-semibold text-accent-text">See all drills</Link>
+        </div>
+        <CategoryTiles />
+      </section>
     </div>
   );
 }

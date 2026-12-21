@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 export const TOKEN_KEY = "psd_access_token";
 const STATE_KEY = "psd_state_v1";
@@ -99,4 +99,17 @@ function subscribe(cb: () => void) {
 /** The server is the cross-device source of truth; this scoped store is the offline cache. */
 export function useMemberState() {
   return useSyncExternalStore(subscribe, readState, () => emptyMemberState);
+}
+
+/** Model-structure list hook (favorites/completed/recent) backed by member state. */
+export function useStoredList(name: "favorites" | "completed" | "recent") {
+  const [, force] = useState(0);
+  useEffect(() => { const on = () => force((n) => n + 1); window.addEventListener(EVENT, on); return () => window.removeEventListener(EVENT, on); }, []);
+  const list = readState()[name];
+  const toggle = useCallback((id: string) => memberActions.toggle(name === "recent" ? "favorites" : name, id), [name]);
+  const pushRecent = useCallback((id: string) => memberActions.pushRecent(id), []);
+  return { list, has: (id: string) => list.includes(id), toggle, pushRecent };
+}
+export function useMemberState() {
+  return useSyncExternalStore((cb) => { window.addEventListener(EVENT, cb); return () => window.removeEventListener(EVENT, cb); }, readState, () => emptyMemberState);
 }

@@ -1,43 +1,43 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarCheck, ClipboardList, Lock, Users, type LucideIcon } from "lucide-react";
-import { useAccess } from "@/lib/access-context";
-import { seo } from "@/lib/seo";
-import { PageHeader, PremiumNotice } from "@/components/member/Bits";
+import { useContext } from "react";
+import { ClipboardCheck, FileText, Lock } from "lucide-react";
+import { resources } from "@/lib/resources";
+import { AccessContext } from "@/lib/access-context";
 
-export const Route = createFileRoute("/app/resources")({
-  head: () => ({ meta: seo("Coaching Resources — PRACTICAL SELF-DEFENSE", "Personal Safety Planner, Family Safety Workbook and the 30-Day Awareness Challenge.") }),
-  component: ResourcesPage,
-});
-
-export const bonusCards: { id: string; name: string; icon: LucideIcon; text: string; includes: string[] }[] = [
-  { id: "personal-safety-planner", name: "Personal Safety Planner", icon: ClipboardList, text: "An interactive, printable planner for your own safety routines.", includes: ["Personal safety assessment", "Emergency contact worksheet", "Daily safety habits", "Important locations", "Personal safety planning", "Weekly review template"] },
-  { id: "family-safety-workbook", name: "Family Safety Workbook", icon: Users, text: "Worksheets and checklists to complete together as a family.", includes: ["Trusted adult worksheet", "Child safety checklist", "Family communication plan", "Emergency contacts", "Family meeting-point planning", "Home safety checklist", "Parent-child discussion activities"] },
-  { id: "awareness-challenge-30", name: "30-Day Awareness Challenge", icon: CalendarCheck, text: "One short practical activity a day for thirty days.", includes: ["30 distinct daily activities", "A learning objective for each day", "Simple instructions", "Completion checkbox", "Reflection question"] },
-];
+export const Route = createFileRoute("/app/resources")({ component: ResourcesPage });
 
 function ResourcesPage() {
-  const access = useAccess();
+  const access = useContext(AccessContext);
   return (
-    <div className="space-y-6">
-      <PageHeader eyebrow="Premium Bonuses" title="Coaching Resources">Planning worksheets, printable checklists and a daily challenge to turn lessons into habits.</PageHeader>
-      {!access.premium && <PremiumNotice title="The three bonuses are part of the Premium plan" text="Premium unlocks the planner, the family workbook and the 30-day challenge." />}
-      <div className="grid gap-4 md:grid-cols-3">
-        {bonusCards.map((b) => {
-          const body = (
-            <>
-              <span className="flex items-center justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-accent text-accent-text"><b.icon className="h-5 w-5" /></span>
-                {!access.premium && <span className="flex items-center gap-1 rounded-full bg-ink px-2 py-1 text-[11px] font-semibold text-gold"><Lock className="h-3 w-3" /> Premium</span>}
-              </span>
-              <h2 className="mt-4 text-lg leading-snug">{b.name}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{b.text}</p>
-              <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">{b.includes.map((i) => <li key={i}>{i}</li>)}</ul>
-              {access.premium && <span className="mt-auto flex items-center gap-1 pt-5 text-sm font-semibold text-accent-text">Open resource <ArrowRight className="h-4 w-4" /></span>}
-            </>
+    <div>
+      <h1 className="text-2xl min-[380px]:text-3xl">Instructor Playbook & Resources</h1>
+      <p className="mt-1 text-muted-foreground">
+        Professional checklists and class planning sheets for leading your self-defense class. Everything saves automatically on this device — nothing to download.
+      </p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {resources.map((r) => {
+          const locked = r.tier === "premium" && !access?.premium;
+          const Icon = r.type === "checklist" ? ClipboardCheck : FileText;
+          return (
+            <Link
+              key={r.id}
+              to="/app/resource/$resourceId"
+              params={{ resourceId: r.id }}
+                className="group relative flex flex-col rounded-xl border border-border bg-card p-4 transition hover:border-primary min-[380px]:p-5"
+            >
+              {locked && (
+                  <span className="mb-2 flex w-fit items-center gap-1 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold min-[380px]:absolute min-[380px]:right-4 min-[380px]:top-4 min-[380px]:mb-0">
+                  <Lock className="h-3 w-3" /> Premium
+                </span>
+              )}
+              <Icon className="h-6 w-6 text-primary" />
+              <h2 className="mt-3 text-lg leading-snug group-hover:text-primary">{r.name}</h2>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.description}</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                {r.type === "checklist" ? `${r.items.length}-point checklist` : "Fillable class sheet"}
+              </p>
+            </Link>
           );
-          return access.premium
-            ? <Link key={b.id} to="/app/resource/$resourceId" params={{ resourceId: b.id }} className="panel flex flex-col p-6 transition hover:border-primary">{body}</Link>
-            : <div key={b.id} className="panel flex flex-col p-6 opacity-90">{body}</div>;
         })}
       </div>
     </div>

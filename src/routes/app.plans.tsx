@@ -1,8 +1,47 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { programs } from "@/lib/content";
-import { seo } from "@/lib/seo";
-import { PageHeader } from "@/components/member/Bits";
-export const Route = createFileRoute("/app/plans")({ head: () => ({ meta: seo("Class Plans — EVERYDAY DEFENSE", "Ready-to-use self-defense lesson plans.") }), component: PlansPage });
-function PlansPage(){ return (<div><PageHeader eyebrow="Class Plans" title="Ready-to-Use Lesson Plans">Complete structured plans for adults, women, teens and kids. Open a program and teach week by week, lesson by lesson.</PageHeader>
-<div className="mt-8 grid gap-4 md:grid-cols-3">{programs.map(p=>(<Link key={p.id} to="/app/program/$programId" params={{programId:p.id}} className="panel p-6 transition hover:border-primary"><p className="eyebrow text-accent-text">{p.weeks.length} weeks · {p.weeks.reduce((n,w)=>n+w.lessons.length,0)} lessons</p><h3 className="mt-2 text-lg font-semibold">{p.name}</h3><p className="mt-2 text-sm text-muted-foreground">{p.description}</p><ul className="mt-4 space-y-1 text-sm text-muted-foreground">{p.objectives.slice(0,4).map(o=><li key={o}>✓ {o}</li>)}</ul></Link>))}</div>
-<div className="panel mt-6 p-6"><h3 className="font-semibold">Need a single class fast?</h3><p className="mt-1 text-sm text-muted-foreground">Use the Quick Class Builder for a 45, 60 or 90-minute session.</p><Link to="/app/practice-builder" className="btn-cta mt-4 inline-flex !px-5 !py-2.5 text-sm">Open Quick Class Builder</Link></div></div>); }
+import { useContext } from "react";
+import { CalendarRange, Lock } from "lucide-react";
+import { plans, planVisible } from "@/lib/plans";
+import { AccessContext } from "@/lib/access-context";
+
+export const Route = createFileRoute("/app/plans")({ component: PlansPage });
+
+function PlansPage() {
+  const access = useContext(AccessContext);
+  return (
+    <div>
+      <h1 className="text-2xl min-[380px]:text-3xl">Class Plans</h1>
+      <p className="mt-1 text-muted-foreground">
+        Ready-made multi-week class plans built from your self-defense drill library. Open a plan and track your progress as you lead your class through each session.
+      </p>
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {[...plans].filter((p) => planVisible(p, access)).sort((a, b) => Number(b.tier.length > 7) - Number(a.tier.length > 7)).map((p) => {
+          const locked = p.tier === "premium" && !access?.premium;
+          return (
+            <Link
+              key={p.id}
+              to="/app/plan/$planId"
+              params={{ planId: p.id }}
+                className="group relative flex flex-col rounded-xl border border-border bg-card p-4 transition hover:border-primary min-[380px]:p-5"
+            >
+              {locked && (
+                  <span className="mb-2 flex w-fit items-center gap-1 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold min-[380px]:absolute min-[380px]:right-4 min-[380px]:top-4 min-[380px]:mb-0">
+                  <Lock className="h-3 w-3" /> Premium
+                </span>
+              )}
+              {p.tier === "premium" && (
+                <span className="mb-2 w-fit rounded-full bg-primary px-2.5 py-1 text-xs font-bold uppercase text-primary-foreground">Premium</span>
+              )}
+              <span className="eyebrow text-primary">{p.level}</span>
+              <h2 className="mt-2 text-lg leading-snug group-hover:text-primary">{p.name}</h2>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.description}</p>
+              <p className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                <CalendarRange className="h-3.5 w-3.5" /> {p.weeks} weeks · {p.sessions.length} classes · ~{p.minutes} min each
+              </p>
+            </Link>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -1,15 +1,43 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { PlayCircle, Search } from "lucide-react";
-import { activities, categories } from "@/lib/content";
-import { seo } from "@/lib/seo";
-import { PageHeader } from "@/components/member/Bits";
-export const Route = createFileRoute("/app/videos")({ head: () => ({ meta: seo("Watch & Apply — EVERYDAY DEFENSE", "Step-by-step technique guides for instructors.") }), component: VideosPage });
+import { ArrowLeft, ArrowRight, Lock, Play, Video } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { getActivity } from "@/lib/activities";
+import { drillVideos, videoFolders, videosInFolder, type DrillVideo, type VideoFolder } from "@/lib/drill-videos";
+import { memberHead } from "@/lib/member-head";
+import { useAccess } from "@/lib/access-context";
+import { PREMIUM_CHECKOUT_URL } from "@/lib/checkout";
+export const Route = createFileRoute("/app/videos")({
+  validateSearch: (search: Record<string, unknown>) => ({ folder: typeof search["folder"] === "string" && videoFolders.some((f) => f.id === search["folder"]) ? search["folder"] : undefined }),
+  head: () => memberHead("Watch & Apply Drill Videos", "Step-by-step self-defense technique guides organized by category, with teaching cues and linked drills for instructors."),
+  component: VideosPage,
+});
 function VideosPage() {
-  const [q, setQ] = useState(""); const [cat, setCat] = useState("");
-  const list = activities.filter((a) => (!cat || a.category === cat) && (!q || `${a.title} ${a.summary}`.toLowerCase().includes(q.toLowerCase()))).slice(0, 60);
-  return (<div><PageHeader eyebrow="Watch & Apply" title="Drill Videos & Technique Guides">Watch the technique, then apply it in class. Step-by-step guides for adults, women, teens and kids, including anti-bullying drills for kids and teens. Video demonstrations are added to each guide as they are produced.</PageHeader>
-  <div className="mt-6 flex flex-col gap-3 sm:flex-row"><label className="relative flex-1"><Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" /><input value={q} onChange={(e)=>setQ(e.target.value)} placeholder="Search technique guides…" className="w-full rounded-lg border bg-card py-2.5 pl-9 pr-3 text-sm" /></label>
-  <select value={cat} onChange={(e)=>setCat(e.target.value)} className="rounded-lg border bg-card px-3 py-2.5 text-sm"><option value="">All categories</option>{categories.map(c=><option key={c} value={c}>{c}</option>)}</select></div>
-  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map(a=>(<Link key={a.id} to="/app/activity/$id" params={{id:a.id}} className="panel group p-5 transition hover:border-primary"><PlayCircle className="h-8 w-8 text-primary" /><p className="eyebrow mt-3 text-accent-text">{a.category} · {a.audience}</p><h3 className="mt-1 font-semibold group-hover:text-accent-text">{a.title}</h3><p className="mt-2 text-sm text-muted-foreground">{a.summary}</p><p className="mt-3 text-xs font-semibold">Watch & Apply guide · {a.duration} min · {a.level}</p></Link>))}</div></div>);
+  const { folder: folderId } = Route.useSearch();
+  const folder = videoFolders.find((f) => f.id === folderId);
+  const access = useAccess();
+  const unlocked = drillVideos.filter((v) => access.premium || v.tier === "basic").length;
+  return (<div className="space-y-6">
+    <header><p className="text-xs font-semibold uppercase text-accent-text">Watch & Apply · {unlocked} unlocked of {drillVideos.length} guides</p><h1 className="mt-1 text-2xl sm:text-3xl">Drill Videos — Watch & Apply</h1><p className="mt-1 text-sm text-muted-foreground">Basic includes 170+ drills and guides. Premium unlocks the complete 360+ collection, all bonuses and every Watch & Apply guide.</p></header>
+    {folder ? (<>
+      <div className="flex flex-wrap items-center justify-between gap-3"><Button asChild variant="outline"><Link to="/app/videos" search={{ folder: undefined }}><ArrowLeft />All folders</Link></Button><p className="text-sm text-muted-foreground">{videosInFolder(folder).length} guides in this category</p></div>
+      <h2 className="text-xl">{folder.title}</h2>
+      <div className="grid items-start gap-5 md:grid-cols-2">{videosInFolder(folder).map((video) => <VideoCard key={video.videoId} video={video} folder={folder} locked={video.tier === "premium" && !access.premium} />)}</div>
+    </>) : (<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{videoFolders.map((entry) => (
+      <Link key={entry.id} to="/app/videos" search={{ folder: entry.id }} className="group overflow-hidden rounded-lg border bg-card transition hover:border-primary">
+        <div className="relative aspect-[16/9] overflow-hidden bg-secondary"><img src={entry.cover} alt={entry.title} width={1280} height={720} className="h-full w-full object-cover" loading="lazy" /><span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-ink-foreground"><Video className="h-3.5 w-3.5" />{videosInFolder(entry).length} guides</span></div>
+        <div className="flex items-center gap-3 p-4"><div className="min-w-0 flex-1"><h2 className="text-base">{entry.title}</h2><p className="mt-2 text-sm text-muted-foreground">{entry.summary}</p></div><ArrowRight className="h-5 w-5 shrink-0 text-accent-text" /></div>
+      </Link>))}</div>)}
+  </div>);
+}
+function VideoCard({ video, folder, locked }: { video: DrillVideo; folder: VideoFolder; locked: boolean }) {
+  const related = video.relatedActivityId ? getActivity(video.relatedActivityId) : undefined;
+  return (<article className="overflow-hidden rounded-lg border bg-card">
+    <div className="relative aspect-video bg-ink text-ink-foreground"><img src={folder.cover} alt={video.title} className={`h-full w-full object-cover ${locked ? "opacity-30 grayscale" : ""}`} loading="lazy" /><span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold"><span className="grid h-12 w-12 place-items-center rounded-full bg-red">{locked ? <Lock className="h-5 w-5" /> : <Play className="h-5 w-5" />}</span>{locked ? "Premium guide — upgrade to open" : "Watch & Apply guide"}</span></div>
+    <div className="space-y-4 p-4">
+      <div><p className="text-xs font-semibold text-muted-foreground">{video.tier === "premium" && <span className="mr-2 rounded-full bg-red px-2 py-0.5 text-[10px] uppercase text-ink-foreground">Premium</span>}{video.channel} · {video.duration} min · {video.level}</p><h3 className="mt-1 text-base leading-snug">{video.title}</h3></div>
+      <p className="text-sm text-muted-foreground"><span className="font-semibold text-foreground">Class setup: </span>{video.setup ?? folder.summary} Give every student clear space and start at a slow, controlled pace.</p>
+      <div><p className="text-xs font-bold uppercase text-accent-text">Apply in class</p><ol className="mt-2 list-inside list-decimal space-y-2 text-sm">{(video.cues ?? folder.cues).map((cue) => <li key={cue}>{cue}</li>)}</ol></div>
+      {related && !locked && (<div className="border-t pt-3"><p className="mb-2 text-xs font-semibold text-muted-foreground">Related drill</p><Link to="/app/activity/$id" params={{ id: related.id }} className="flex items-center justify-between gap-3 text-sm font-semibold text-accent-text">{related.name}<ArrowRight className="h-4 w-4 shrink-0" /></Link></div>)}
+      {locked && <a href={PREMIUM_CHECKOUT_URL} className="btn-cta inline-flex !px-5 !py-2.5 text-sm">Upgrade to Premium</a>}
+    </div></article>);
 }

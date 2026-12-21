@@ -1,25 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { activities } from "@/lib/content";
-import { useMemberState } from "@/lib/member-store";
-import { seo } from "@/lib/seo";
+import { activities } from "@/lib/activities";
+import { useStoredList } from "@/lib/member-store";
 import { ActivityCard } from "@/components/member/ActivityCard";
-import { PageHeader } from "@/components/member/Bits";
 
-export const Route = createFileRoute("/app/favorites")({
-  head: () => ({ meta: seo("Favorites — PRACTICAL SELF-DEFENSE", "Activities you saved to practise again.") }),
-  component: FavoritesPage,
-});
+export const Route = createFileRoute("/app/favorites")({ component: FavoritesPage });
 
 function FavoritesPage() {
-  const { favorites } = useMemberState();
-  const list = activities.filter((a) => favorites.includes(a.id));
+  const fav = useStoredList("favorites");
+  const done = useStoredList("completed");
+  const list = activities.filter((a) => fav.has(a.id));
   return (
     <div>
-      <PageHeader title="Favorites">Activities you saved on this device.</PageHeader>
+      <h1 className="text-3xl">Favorite Drills</h1>
+      <p className="mt-1 text-muted-foreground">Your go-to self-defense drills and class plans, saved on this device.</p>
       {list.length === 0 ? (
-        <p className="mt-10 text-center text-muted-foreground">No favorites yet. Open any activity and tap "Add to favorites" — <Link to="/app/library" search={{}} className="text-accent-text underline">browse the library</Link>.</p>
+        <p className="mt-10 text-center text-muted-foreground">
+          No favorites yet. Tap the heart on any drill or video — <Link to="/app/library" className="text-primary underline">browse the instructor library</Link>.
+        </p>
       ) : (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{list.map((a) => <ActivityCard key={a.id} a={a} />)}</div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {list.map((a) => <ActivityCard key={a.id} a={a} fav done={done.has(a.id)} />)}
+        </div>
       )}
     </div>
   );

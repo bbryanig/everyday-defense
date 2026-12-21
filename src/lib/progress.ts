@@ -29,3 +29,14 @@ export function libraryProgress(s: Pick<MemberState, "completed">, premium: bool
   const open = activities.filter((a) => premium || a.tier === "basic");
   return { done: open.filter((a) => s.completed.includes(a.id)).length, total: open.length };
 }
+
+export type ProgressLevel={id:string;name:string;color:string;description:string;skills:string[]};
+export const progressLevels: ProgressLevel[]=[
+ {id:"foundation",name:"Foundation",color:"#C1272D",description:"Stance, movement, voice and awareness.",skills:["Athletic stance","Verbal boundary","Safe distance","Awareness scan"]},
+ {id:"striking",name:"Striking",color:"#0D1B23",description:"Palm heels, elbows, knees and kicks on pads.",skills:["Palm heel","Elbow","Knee strike","Groin kick"]},
+ {id:"escapes",name:"Escapes",color:"#52646F",description:"Grab, choke and bear hug escapes.",skills:["Wrist release","Clothing grab escape","Choke defense","Bear hug escape"]},
+ {id:"anti-bullying",name:"Anti-Bullying (Kids & Teens)",color:"#C1272D",description:"Confidence, voice and safe exits for kids and teens.",skills:["Stand tall, speak up","Set a boundary","Get help","Safe exit"]},
+ {id:"scenarios",name:"Real Scenarios",color:"#0D1B23",description:"Robbery, parking lot and ground scenarios.",skills:["Bag grab escape","Parking lot awareness","Ground get-up","Scenario choices"]},
+];
+export type Student={id:string;name:string;ageGroup:string;level:string};
+export type SkillMap=Record<string,Record<string,boolean>>;

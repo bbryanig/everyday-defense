@@ -1,127 +1,179 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { ArrowLeft, CheckCircle2, Clock, Heart, ShieldAlert, Target } from "lucide-react";
-import { activityImages, canOpen, collectionLabel, getActivityMeta, getLessonRef } from "@/lib/content";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { PREMIUM_CHECKOUT_URL } from "@/lib/checkout";
+import { useEffect, useState } from "react";
+import { ArrowLeft, CheckCircle2, Heart, Info, Lock, Play } from "lucide-react";
+import { AGE_LABELS, activities, getActivity } from "@/lib/activities";
+import { drillVideos } from "@/lib/drill-videos";
+import { ActivityCard } from "@/components/member/ActivityCard";
 import { useAccess } from "@/lib/access-context";
-import { memberActions, useMemberState } from "@/lib/member-store";
-import { useActivityDetail } from "@/lib/premium";
-import { seo } from "@/lib/seo";
-import { activityIcon } from "@/components/member/ActivityCard";
-import { PremiumNotice } from "@/components/member/Bits";
-import { Button } from "@/components/ui/button";
+import { useStoredList } from "@/lib/member-store";
+import { techniqueImage } from "@/lib/technique-image";
+import { ActivityTimer } from "@/components/member/ActivityTimer";
 
 export const Route = createFileRoute("/app/activity/$id")({
-  head: () => ({ meta: seo("Activity — PRACTICAL SELF-DEFENSE", "Practical personal safety activity with step-by-step instructions.") }),
+  loader: ({ params }) => {
+    const a = getActivity(params.id);
+    if (!a) throw notFound();
+    return a;
+  },
   component: ActivityPage,
+  notFoundComponent: () => (
+    <div className="py-20 text-center">
+      <p>Activity not found.</p>
+      <Link to="/app/library" className="text-primary underline">Back to library</Link>
+    </div>
+  ),
+  errorComponent: ({ error }) => <p role="alert">{(error as Error).message}</p>,
 });
 
-function ActivityPage() {
-  const { id } = Route.useParams();
-  const a = getActivityMeta(id);
-  const access = useAccess();
-  const state = useMemberState();
-  const { detail, loading } = useActivityDetail(id);
-  const [choice, setChoice] = useState<number | null>(null);
-  if (!a) return <p className="py-16 text-center text-muted-foreground">Activity not found. <Link to="/app/library" search={{}} className="text-accent-text underline">Back to the library</Link></p>;
-
-  const Icon = activityIcon(a.type);
-  const imageUrl = activityImages[a.id]?.url;
-  const lesson = getLessonRef(a.lessonId);
-  const meta: [string, string][] = [
-    ["Audience", a.audience],
-    [a.week ? "Program" : "Library", collectionLabel(a.collection)],
-    ...(a.week ? [["Week", `Week ${a.week}`] as [string, string]] : []),
-    ["Category", a.category],
-    ["Difficulty", a.level],
-    ["Content type", a.type],
-    ["Access", a.tier === "premium" ? "Premium" : "Basic"],
-  ];
-  const back = <Link to="/app/library" search={{ collection: a.collection }} className="inline-flex items-center gap-1 text-sm font-semibold text-accent-text"><ArrowLeft className="h-4 w-4" /> {collectionLabel(a.collection)}</Link>;
-  const header = (
-    <header>
-      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-        <span className="grid h-12 w-12 place-items-center rounded-xl bg-accent text-accent-text"><Icon className="h-6 w-6" /></span>
-        <p className="eyebrow text-accent-text">{a.type} · <span className="inline-flex items-center gap-1 align-middle"><Clock className="h-3 w-3" />{a.duration} min</span></p>
-      </div>
-      <h1 className="mt-4 text-2xl leading-tight sm:text-4xl">{a.title}</h1>
-      <p className="mt-3 text-lg text-muted-foreground">{a.summary}</p>
-    </header>
+function Section({ title, items, ordered }: { title: string; items: string[]; ordered?: boolean }) {
+  const L = ordered ? "ol" : "ul";
+  return (
+    <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+      <h2 className="text-base">{title}</h2>
+      <L className={`mt-3 space-y-2 pl-5 text-sm leading-relaxed text-body ${ordered ? "list-decimal" : "list-disc"}`}>
+        {items.map((s, i) => <li key={i}>{s}</li>)}
+      </L>
+    </section>
   );
+}
 
-  // The tier is enforced before any activity record is requested or shown.
-  if (!canOpen(a, access)) {
-    return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<PremiumNotice title="This activity is part of the Premium plan" text="Premium unlocks all 360 activities (120 per audience), the complete scenario collection and the three bonuses." /></div>;
+function ActivityPage() {
+  const a = Route.useLoaderData();
+  const access = useAccess();
+  const fav = useStoredList("favorites");
+  const done = useStoredList("completed");
+  const recent = useStoredList("recent");
+  const locked = a.tier === "premium" && !access.premium;
+
+  useEffect(() => {
+    if (!locked) recent.pushRecent(a.id);
+  }, [a.id, locked]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (locked) {
+    return (
+      <div className="mx-auto max-w-xl overflow-hidden rounded-2xl bg-ink text-center text-ink-foreground">
+        <img src={techniqueImage(a).src} alt="" width={1024} height={768} className="aspect-[16/7] w-full object-cover opacity-40 grayscale" />
+        <div className="p-6 min-[380px]:p-8 sm:p-10">
+        <span className="mx-auto grid h-14 w-14 -mt-16 place-items-center rounded-full bg-red shadow-lg"><Lock className="h-6 w-6" /></span>
+        <p className="eyebrow mt-4 text-ink-foreground/70">Premium Drill</p>
+        <h1 className="mt-2 text-3xl">Unlock “{a.name}”</h1>
+        <p className="mt-2 text-sm opacity-80">This drill is part of Everyday Defense Premium.</p>
+        <ul className="mx-auto mt-5 max-w-sm space-y-1.5 text-left text-sm opacity-90">
+          {["360+ ready-to-use self-defense drills", "Watch & Apply technique guides", "All training categories, fully unlocked", "Every ready-made class plan", "Complete Weekly Plan and student tracking"].map((t) => <li key={t} className="flex gap-2"><CheckCircle2 className="h-4 w-4 shrink-0 text-ink-foreground" />{t}</li>)}
+        </ul>
+        <a href={PREMIUM_CHECKOUT_URL} target="_blank" rel="noreferrer" className="btn-cta mt-6 w-full !bg-red !px-4 text-sm sm:w-auto">Upgrade to Premium</a>
+        <Link to="/app/library" search={{}} className="mt-4 block text-xs underline opacity-70">Back to the library</Link>
+        </div>
+      </div>
+    );
   }
-  if (!detail) return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<p role="status" className="text-muted-foreground">{loading ? "Loading activity…" : "This activity could not be loaded. Check your connection and reload the page."}</p></div>;
 
-  const done = state.completed.includes(a.id);
-  const fav = state.favorites.includes(a.id);
-  const picked = choice === null ? undefined : detail.scenario?.choices[choice];
+  const meta = [
+    ["Category", a.category],
+    ["Age Group", AGE_LABELS[a.ageGroup] ?? a.ageGroup],
+    ["Skill Level", a.level],
+    ["Class Goal", a.goal],
+    ["Players", `${a.studentsMin}–${a.studentsMax}`],
+    ["Duration", `${a.duration} min`],
+    ["Equipment", a.equipment.join(", ") || "None"],
+  ];
 
   return (
-    <article className="mx-auto max-w-3xl space-y-8">
-      {back}
-      {header}
+    <div className="space-y-6">
+      <Link to="/app/library" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary">
+        <ArrowLeft className="h-4 w-4" /> Library
+      </Link>
+      {(() => { const img = techniqueImage(a); return (
+        <figure className="overflow-hidden rounded-2xl border bg-card">
+          <img src={img.src} alt={img.alt} width={1024} height={640} className="aspect-[16/10] w-full object-cover sm:aspect-[16/7]" />
+          
+        </figure>
+      ); })()}
+      <div className="rounded-xl bg-ink p-5 text-ink-foreground sm:rounded-2xl sm:p-8">
+        <p className="eyebrow flex items-center gap-2 text-ink-foreground/80">{a.category}<span className={`rounded-full px-2 py-0.5 text-[10px] tracking-wide ${a.tier === "premium" ? "bg-red" : "bg-ink-soft"}`}>{a.tier === "premium" ? "Premium" : "Basic"}</span></p>
+        <h1 className="mt-2 text-2xl sm:text-3xl">{a.name}</h1>
+        <p className="mt-3 max-w-2xl text-sm opacity-85">{a.objective}</p>
+        <div className="mt-6 grid gap-3 sm:flex sm:flex-wrap">
+          <button onClick={() => fav.toggle(a.id)} className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-ink-soft px-4 py-2 text-sm sm:w-auto">
+            <Heart className={`h-4 w-4 ${fav.has(a.id) ? "fill-red text-red" : ""}`} />
+            {fav.has(a.id) ? "Saved to Favorites" : "Add to Favorites"}
+          </button>
+          <button onClick={() => done.toggle(a.id)} className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm sm:w-auto ${done.has(a.id) ? "border border-border/40 bg-primary text-primary-foreground" : "bg-ink-soft text-ink-foreground"}`}>
+            <CheckCircle2 className="h-4 w-4" /> {done.has(a.id) ? "Completed" : "Mark as Complete"}
+          </button>
+        </div>
+      </div>
 
-      <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
-        {meta.map(([k, v]) => <div key={k} className="rounded-lg bg-secondary p-3"><dt className="text-xs text-muted-foreground">{k}</dt><dd className="mt-0.5 font-semibold">{v}</dd></div>)}
+
+      <dl className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 sm:grid-cols-3">
+        {meta.map(([k, v]) => (
+          <div key={k} className="rounded-xl border bg-card p-4">
+            <dt className="eyebrow text-muted-foreground !text-[0.65rem]">{k}</dt>
+            <dd className="mt-1 break-words text-sm font-semibold">{v}</dd>
+          </div>
+        ))}
       </dl>
 
-      <section className="panel grid grid-cols-[auto_minmax(0,1fr)] gap-3 p-5">
-        <Target className="mt-0.5 h-5 w-5 text-accent-text" />
-        <div><h2 className="text-base">Learning Objective</h2><p className="mt-1 text-sm">{detail.objective}</p></div>
+      <ActivityVideo id={a.id} category={a.category} premium={access.premium} />
+      <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+        <h2 className="text-base">Objective</h2>
+        <p className="mt-3 text-sm leading-relaxed text-body">{a.objective}</p>
       </section>
-
-      {a.status === "instructor-review-pending" && (
-        <p className="rounded-lg bg-secondary p-4 text-sm text-muted-foreground">Movement practice: go slowly, stay within a comfortable range and, where possible, practise under the guidance of a qualified self-defense instructor.</p>
-      )}
-
-      <section className="grid gap-4 sm:grid-cols-2">
-        <div className="panel p-5"><h2 className="text-base">Materials</h2>{detail.materials.length ? <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{detail.materials.map((m) => <li key={m}>{m}</li>)}</ul> : <p className="mt-2 text-sm text-muted-foreground">No materials needed.</p>}</div>
-        <div className="panel p-5"><h2 className="text-base">Preparation</h2><p className="mt-2 text-sm">{detail.preparation}</p></div>
+      <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+        <h2 className="text-base">Setup</h2>
+        <p className="mt-3 text-sm leading-relaxed text-body">{a.setup}</p>
       </section>
-
-      {detail.scenario && (
-        <section aria-labelledby="scenario" className="rounded-2xl bg-ink p-6 text-ink-foreground">
-          <p className="eyebrow text-primary">Fictional Scenario</p>
-          <p id="scenario" className="mt-3 leading-relaxed">{detail.scenario.situation}</p>
-          <p className="mt-5 text-sm font-semibold">What is the safest response?</p>
-          <div className="mt-3 space-y-2">
-            {detail.scenario.choices.map((c, i) => (
-              <button key={c.text} type="button" aria-pressed={choice === i} onClick={() => setChoice(i)}
-                className={`w-full rounded-lg border p-3 text-left text-sm transition ${choice === null ? "border-ink-soft hover:border-primary" : c.safest ? "border-primary bg-ink-soft" : choice === i ? "border-gold bg-ink-soft" : "border-ink-soft opacity-60"}`}>
-                {c.text}
-              </button>
-            ))}
-          </div>
-          {picked && <p role="status" className="mt-4 rounded-lg bg-ink-soft p-4 text-sm"><strong className={picked.safest ? "text-primary" : "text-gold"}>{picked.safest ? "Safest response." : "Not the safest response."}</strong> {picked.feedback}</p>}
+      <Section title="Step-by-Step Instructions" items={a.steps} ordered />
+      <div className="grid gap-6 md:grid-cols-2">
+        <Section title="Instructoring Tips" items={a.tips} />
+        <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+          <h2 className="text-base">Variations</h2>
+          <p className="mt-3 text-sm leading-relaxed text-body"><span className="font-semibold text-field">Easier: </span>{a.easier}</p>
+          <p className="mt-2 text-sm leading-relaxed text-body"><span className="font-semibold text-red">Harder: </span>{a.harder}</p>
         </section>
-      )}
-
-      <section>
-        <h2 className="text-xl">Step-by-Step Instructions</h2>
-        <ol className="mt-4 space-y-3">
-          {detail.steps.map((s, i) => <li key={s.slice(0, 40)} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3"><span className="grid h-7 w-7 place-items-center rounded-full bg-ink text-xs font-bold text-ink-foreground">{i + 1}</span><span className="pt-0.5">{s}</span></li>)}
-        </ol>
+      </div>
+      <section className="rounded-xl border bg-card p-4 min-[380px]:p-5 sm:p-6">
+        <h2 className="text-base">Class Organization</h2>
+        <p className="mt-3 text-sm leading-relaxed text-body">{a.organization}</p>
       </section>
+      <Section title="Safety Notes" items={a.safety} />
+      <RelatedActivities id={a.id} category={a.category} premium={access.premium} />
+      <div className="h-24" aria-hidden />
+      <ActivityTimer minutes={a.duration} />
+    </div>
+  );
+}
 
-      <section><h2 className="text-xl">Practical Application</h2><p className="mt-3">{detail.application}</p></section>
+function ActivityVideo({ id, category, premium }: { id: string; category: string; premium: boolean }) {
+  const pool = drillVideos.filter((v) => premium || v.tier === "basic");
+  const video = pool.find((v) => v.relatedActivityId === id) ?? pool.find((v) => activities.find((x) => x.id === v.relatedActivityId)?.category === category);
+  if (!video) return null;
+  return (
+    <section className="overflow-hidden rounded-xl border bg-card">
+      <div className="relative aspect-video bg-ink">
+        <img src={techniqueImage({category}).src} alt="" loading="lazy" className="h-full w-full object-cover opacity-90" />
+        <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-red text-ink-foreground shadow-xl"><Play className="h-7 w-7" /></span>
+      </div>
+      <div className="p-4">
+        <p className="eyebrow text-red">Watch & Apply Technique Guide</p>
+        <p className="mt-1 text-sm font-semibold">{video.title}</p>
+        <p className="text-xs text-muted-foreground">{video.channel} · {video.duration} min · {video.level}</p>
+        <p className="mt-3 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs leading-relaxed text-body"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>Follow the step-by-step guide below, then apply it slowly with a partner. Demonstration video is added to this guide when produced.</span></p>
+      </div>
+    </section>
+  );
+}
 
-      <section className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-xl border border-gold bg-card p-5">
-        <ShieldAlert className="mt-0.5 h-5 w-5 text-gold" />
-        <div><h2 className="text-base">Safety Reminder</h2><p className="mt-1 text-sm">{detail.safety}</p></div>
-      </section>
-
-      <section className="panel p-5"><h2 className="text-base">Completion Criteria</h2><p className="mt-2 text-sm">{detail.completion}</p></section>
-
-      {lesson && (
-        <p className="text-sm text-muted-foreground">Related lesson: <Link to="/app/lesson/$lessonId" params={{ lessonId: lesson.id }} className="font-semibold text-accent-text underline">{lesson.title}</Link> — {lesson.programName}, Week {lesson.week}</p>
-      )}
-
-      <footer className="flex flex-wrap gap-3 border-t pt-6">
-        <Button size="lg" variant={done ? "secondary" : "default"} onClick={() => memberActions.toggle("completed", a.id)}><CheckCircle2 className="h-4 w-4" /> {done ? "Completed — tap to undo" : "Mark as completed"}</Button>
-        <Button size="lg" variant="outline" aria-pressed={fav} onClick={() => memberActions.toggle("favorites", a.id)}><Heart className={`h-4 w-4 ${fav ? "fill-accent-text text-accent-text" : ""}`} /> {fav ? "Saved to favorites" : "Add to favorites"}</Button>
-      </footer>
-    </article>
+function RelatedActivities({ id, category, premium }: { id: string; category: string; premium: boolean }) {
+  const list = activities.filter((x) => x.category === category && x.id !== id).slice(0, 3);
+  if (!list.length) return null;
+  return (
+    <section>
+      <h2 className="mb-3 text-lg">Related Activities</h2>
+      <div className="grid gap-4 sm:grid-cols-3">
+        {list.map((x) => <ActivityCard key={x.id} a={x} locked={x.tier === "premium" && !premium} />)}
+      </div>
+    </section>
   );
 }
