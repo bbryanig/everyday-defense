@@ -49,7 +49,7 @@ function ActivityPage() {
 
   // The tier is enforced before any activity record is requested or shown.
   if (!canOpen(a, access)) {
-    return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<PremiumNotice title="This activity is part of the Premium plan" text="Premium unlocks all 320 activities, the complete scenario collection and the three bonuses." /></div>;
+    return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<PremiumNotice title="This activity is part of the Premium plan" text="Premium unlocks all 360 activities (120 per audience), the complete scenario collection and the three bonuses." /></div>;
   }
   if (!detail) return <div className="mx-auto max-w-3xl space-y-6">{back}{header}<p role="status" className="text-muted-foreground">{loading ? "Loading activity…" : "This activity could not be loaded. Check your connection and reload the page."}</p></div>;
 
