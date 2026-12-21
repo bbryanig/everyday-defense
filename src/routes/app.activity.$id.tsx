@@ -24,7 +24,8 @@ function ActivityPage() {
   const [choice, setChoice] = useState<number | null>(null);
   if (!a) return <p className="py-16 text-center text-muted-foreground">Activity not found. <Link to="/app/library" search={{}} className="text-accent-text underline">Back to the library</Link></p>;
 
-  const Icon = activityIcon(a.type);\n  const imageUrl = activityImages[a.id]?.url;
+  const Icon = activityIcon(a.type);
+  const imageUrl = activityImages[a.id]?.url;
   const lesson = getLessonRef(a.lessonId);
   const meta: [string, string][] = [
     ["Audience", a.audience],
