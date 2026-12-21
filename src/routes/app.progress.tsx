@@ -7,7 +7,7 @@ import { seo } from "@/lib/seo";
 import { PageHeader, ProgressBar } from "@/components/member/Bits";
 
 export const Route = createFileRoute("/app/progress")({
-  head: () => ({ meta: seo("My Progress — PRACTICAL SELF-DEFENSE", "Lessons, activities, knowledge checks and challenges you have completed.") }),
+  head: () => ({ meta: seo("Student Progress — PRACTICAL SELF-DEFENSE", "Lessons, activities, knowledge checks and challenges you have completed.") }),
   component: ProgressPage,
 });
 
@@ -24,7 +24,7 @@ function ProgressPage() {
   ];
   return (
     <div className="space-y-8">
-      <PageHeader title="My Progress">Everything here reflects what you have actually marked as completed on this device.</PageHeader>
+      <PageHeader title="Student Progress">Everything here reflects what you have actually marked as completed on this device.</PageHeader>
 
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {stats.map(([k, v]) => <div key={k} className="panel p-5"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="mt-1 font-display text-2xl font-bold">{v}</dd></div>)}

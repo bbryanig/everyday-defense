@@ -14,7 +14,7 @@ const schema = z.object({ q: text, collection: text, audience: text, category: t
 type Key = keyof z.infer<typeof schema>;
 
 export const Route = createFileRoute("/app/library")({
-  head: () => ({ meta: seo("Activity Library — PRACTICAL SELF-DEFENSE", "Search and filter practical personal safety activities by program, audience, category and more.") }),
+  head: () => ({ meta: seo("Drills & Activities — PRACTICAL SELF-DEFENSE", "Search and filter practical personal safety activities by program, audience, category and more.") }),
   validateSearch: (search: Record<string, unknown>) => schema.parse(search),
   component: LibraryPage,
 });
@@ -55,7 +55,7 @@ function LibraryPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Practical Safety Library" title="Activity Library">Search {activities.length} practical activities: 120 for each audience across three programs and five safety collections.</PageHeader>
+      <PageHeader eyebrow="Drills & Activities" title="Drills & Activities">Search {activities.length} drills and activities for adults, women, teens and kids, including anti-bullying for kids and teens. Basic includes 170+, Premium the complete 360+.</PageHeader>
 
       <form role="search" className="relative mt-6" onSubmit={(e) => e.preventDefault()}>
         <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />

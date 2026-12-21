@@ -5,7 +5,7 @@ import { seo } from "@/lib/seo";
 import { PageHeader, PremiumNotice } from "@/components/member/Bits";
 
 export const Route = createFileRoute("/app/resources")({
-  head: () => ({ meta: seo("Resource Center — PRACTICAL SELF-DEFENSE", "Personal Safety Planner, Family Safety Workbook and the 30-Day Awareness Challenge.") }),
+  head: () => ({ meta: seo("Coaching Resources — PRACTICAL SELF-DEFENSE", "Personal Safety Planner, Family Safety Workbook and the 30-Day Awareness Challenge.") }),
   component: ResourcesPage,
 });
 
@@ -19,7 +19,7 @@ function ResourcesPage() {
   const access = useAccess();
   return (
     <div className="space-y-6">
-      <PageHeader eyebrow="Premium Bonuses" title="Resource Center">Planning worksheets, printable checklists and a daily challenge to turn lessons into habits.</PageHeader>
+      <PageHeader eyebrow="Premium Bonuses" title="Coaching Resources">Planning worksheets, printable checklists and a daily challenge to turn lessons into habits.</PageHeader>
       {!access.premium && <PremiumNotice title="The three bonuses are part of the Premium plan" text="Premium unlocks the planner, the family workbook and the 30-day challenge." />}
       <div className="grid gap-4 md:grid-cols-3">
         {bonusCards.map((b) => {

@@ -27,7 +27,7 @@ function Dashboard() {
       <header>
         <p className="eyebrow text-accent-text">PRACTICAL SELF-DEFENSE</p>
         <h1 className="mt-1 text-2xl leading-tight sm:text-4xl">Welcome{started ? " back" : ""}{first ? `, ${first}` : ""}</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">Practical personal safety training for adults, women and families. Pick up where you left off or explore the library.</p>
+        <p className="mt-2 max-w-2xl text-muted-foreground">Ready-to-use self-defense classes for instructors teaching adults, women, teens and kids, including anti-bullying for kids and teens.</p>
       </header>
 
       <section aria-labelledby="continue" className="rounded-2xl bg-ink p-6 text-ink-foreground sm:p-8">
@@ -44,6 +44,25 @@ function Dashboard() {
         ) : (
           <p className="mt-3 text-lg">You have completed all 54 lessons. Keep practising with the activity library.</p>
         )}
+      </section>
+
+      <section aria-labelledby="tools">
+        <h2 id="tools" className="text-xl">Instructor Tools</h2>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { to: "/app/videos", title: "Drill Videos — Watch & Apply", text: "Step-by-step technique guides to watch, then apply in class." },
+            { to: "/app/practice-builder", title: "Quick Class Builder", text: "Build a 45, 60 or 90-minute class in minutes." },
+            { to: "/app/weekly-plan", title: "My Weekly Plan", text: "Adult, women and kids programs week by week." },
+            { to: "/app/plans", title: "Class Plans", text: "Ready-to-use lesson plans for every audience." },
+            { to: "/app/rewards", title: "Motivation & Rewards", text: "Badges and milestones to celebrate with students." },
+            { to: "/app/custom-app", title: "My Custom App", text: "Put your gym name and color on your app." },
+          ].map((c) => (
+            <Link key={c.to} to={c.to} className="group panel p-6 transition hover:-translate-y-0.5 hover:border-primary">
+              <h3 className="font-semibold group-hover:text-accent-text">{c.title}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{c.text}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="programs">

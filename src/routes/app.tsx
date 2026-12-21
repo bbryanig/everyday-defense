@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-rout
 import { ScrollToTop } from "@/components/member/ScrollToTop";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { BookOpen, FolderOpen, GraduationCap, Heart, Home, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Route as RouteIcon, TrendingUp, Users, X } from "lucide-react";
+import { Award, BookOpen, CalendarDays, CalendarRange, ClipboardList, Flame, GraduationCap, Heart, Home, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Route as RouteIcon, Shield, Smartphone, Swords, TrendingUp, Trophy, Users, Video, X, Zap } from "lucide-react";
 import { getAccess, getMemberProgress, saveMemberProgress, type Access } from "@/lib/access.functions";
 import { AccessContext } from "@/lib/access-context";
 import { TOKEN_KEY, MEMBER_STATE_EVENT, setMemberStateScope, readState, writeState, mergeMemberStates } from "@/lib/member-store";
@@ -18,14 +18,25 @@ export const Route = createFileRoute("/app")({
 
 const nav = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, params: undefined, search: undefined },
+  { to: "/app/library", label: "Drills & Activities", icon: Library, params: undefined, search: {} },
+  { to: "/app/videos", label: "Drill Videos — Watch & Apply", icon: Video, params: undefined, search: undefined },
+  { to: "/app/practice-builder", label: "Quick Class Builder", icon: Home, params: undefined, search: undefined },
+  { to: "/app/weekly-plan", label: "My Weekly Plan", icon: CalendarDays, params: undefined, search: undefined },
+  { to: "/app/library", label: "Warm-Ups, Stance & Footwork", icon: Flame, params: undefined, search: { q: "warm-up" } },
+  { to: "/app/library", label: "Strikes, Kicks & Knees", icon: Zap, params: undefined, search: { q: "strike" } },
+  { to: "/app/library", label: "Grab, Choke & Bear Hug Escapes", icon: Shield, params: undefined, search: { q: "escape" } },
+  { to: "/app/library", label: "Anti-Bullying for Kids & Teens", icon: Users, params: undefined, search: { q: "bullying" } },
+  { to: "/app/library", label: "Ground Defense & Real Scenarios", icon: Swords, params: undefined, search: { collection: "scenarios" } },
+  { to: "/app/library", label: "Awareness & Safety Games", icon: Trophy, params: undefined, search: { q: "awareness" } },
+  { to: "/app/plans", label: "Class Plans", icon: CalendarRange, params: undefined, search: undefined },
   { to: "/app/program/$programId", label: "Adult Personal Safety", icon: GraduationCap, params: { programId: "adult" }, search: undefined },
   { to: "/app/program/$programId", label: "Women's Personal Safety", icon: BookOpen, params: { programId: "women" }, search: undefined },
   { to: "/app/program/$programId", label: "Kids' Personal Safety", icon: Users, params: { programId: "kids" }, search: undefined },
-  { to: "/app/library", label: "Activity Library", icon: Library, params: undefined, search: {} },
-  { to: "/app/library", label: "Safety Scenarios", icon: RouteIcon, params: undefined, search: { collection: "scenarios" } },
-  { to: "/app/resources", label: "Resource Center", icon: FolderOpen, params: undefined, search: undefined },
-  { to: "/app/progress", label: "My Progress", icon: TrendingUp, params: undefined, search: undefined },
+  { to: "/app/resources", label: "Coaching Resources", icon: ClipboardList, params: undefined, search: undefined },
+  { to: "/app/progress", label: "Student Progress", icon: TrendingUp, params: undefined, search: undefined },
+  { to: "/app/rewards", label: "Motivation & Rewards", icon: Award, params: undefined, search: undefined },
   { to: "/app/favorites", label: "Favorites", icon: Heart, params: undefined, search: undefined },
+  { to: "/app/custom-app", label: "My Custom App", icon: Smartphone, params: undefined, search: undefined },
 ] as const;
 
 function AppLayout() {
