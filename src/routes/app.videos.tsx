@@ -17,12 +17,12 @@ function VideosPage() {
   const access = useAccess();
   const unlocked = drillVideos.filter((v) => access.premium || v.tier === "basic").length;
   return (<div className="space-y-6">
-    <header><p className="text-xs font-semibold uppercase text-accent-text">Watch & Apply · {unlocked} unlocked of {drillVideos.length} guides</p><h1 className="mt-1 text-2xl sm:text-3xl">Drill Videos — Watch & Apply</h1><p className="mt-1 text-sm text-muted-foreground">Basic includes 170+ drills and guides. Premium unlocks the complete 360+ collection, all bonuses and every Watch & Apply guide.</p></header>
+    <header className="rounded-xl bg-ink p-6 text-ink-foreground sm:p-8"><p className="text-xs font-semibold uppercase text-red">Watch & Apply · {unlocked} unlocked of {drillVideos.length} guides</p><h1 className="mt-1 text-2xl sm:text-3xl">Drill Videos — Watch & Apply</h1><p className="mt-1 text-sm text-muted-foreground">Basic includes 170+ drills and guides. Premium unlocks the complete 360+ collection, all bonuses and every Watch & Apply guide.</p></header>
     {folder ? (<>
       <div className="flex flex-wrap items-center justify-between gap-3"><Button asChild variant="outline"><Link to="/app/videos" search={{ folder: undefined }}><ArrowLeft />All folders</Link></Button><p className="text-sm text-muted-foreground">{videosInFolder(folder).length} guides in this category</p></div>
       <h2 className="text-xl">{folder.title}</h2>
       <div className="grid items-start gap-5 md:grid-cols-2">{videosInFolder(folder).map((video) => <VideoCard key={video.videoId} video={video} folder={folder} locked={video.tier === "premium" && !access.premium} />)}</div>
-    </>) : (<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{videoFolders.map((entry) => (
+    </>) : (<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{videoFolders.map((entry) => (
       <Link key={entry.id} to="/app/videos" search={{ folder: entry.id }} className="group overflow-hidden rounded-lg border bg-card transition hover:border-primary">
         <div className="relative aspect-[16/9] overflow-hidden bg-secondary"><img src={entry.cover} alt={entry.title} width={1280} height={720} className="h-full w-full object-cover" loading="lazy" /><span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-ink-foreground"><Video className="h-3.5 w-3.5" />{videosInFolder(entry).length} guides</span></div>
         <div className="flex items-center gap-3 p-4"><div className="min-w-0 flex-1"><h2 className="text-base">{entry.title}</h2><p className="mt-2 text-sm text-muted-foreground">{entry.summary}</p></div><ArrowRight className="h-5 w-5 shrink-0 text-accent-text" /></div>

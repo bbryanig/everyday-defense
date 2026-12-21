@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Sora", system-ui, sans-serif;
+  --font-display: "Oswald", system-ui, sans-serif;
   --font-sans: "DM Sans", system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -36,35 +36,37 @@
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
   --color-gold: var(--gold);
+  --color-red: oklch(0.52 0.19 27);
+  --color-field: oklch(0.55 0.14 160);
   --shadow-card: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent), 0 12px 32px -16px color-mix(in oklab, var(--ink) 22%, transparent);
   --shadow-glow: 0 24px 60px -24px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
 /* PRACTICAL SELF-DEFENSE palette: navy #101C2C, charcoal #202B3A, teal #16B8A6, warm white #F7F8FA, gray #64748B, amber #E6A94A */
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.979 0.003 264);
+  --radius: 0.5rem;
+  --background: oklch(0.94 0.012 240);
   --foreground: oklch(0.222 0.034 256);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.222 0.034 256);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.222 0.034 256);
-  --primary: oklch(0.706 0.124 182);
-  --primary-foreground: oklch(0.222 0.034 256);
+  --primary: oklch(0.52 0.19 27);
+  --primary-foreground: oklch(0.99 0 0);
   --secondary: oklch(0.955 0.008 255);
   --secondary-foreground: oklch(0.222 0.034 256);
   --muted: oklch(0.955 0.008 255);
   --muted-foreground: oklch(0.47 0.035 257);
   --accent: oklch(0.95 0.035 182);
   --accent-foreground: oklch(0.222 0.034 256);
-  --accent-text: oklch(0.47 0.09 182);
+  --accent-text: oklch(0.52 0.19 27);
   --destructive: oklch(0.55 0.2 27);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.915 0.012 255);
   --input: oklch(0.915 0.012 255);
-  --ring: oklch(0.706 0.124 182);
-  --ink: oklch(0.222 0.034 256);
-  --ink-soft: oklch(0.286 0.032 256);
+  --ring: oklch(0.52 0.19 27);
+  --ink: oklch(0.24 0.045 255);
+  --ink-soft: oklch(0.31 0.045 255);
   --ink-foreground: oklch(0.979 0.003 264);
   --ink-muted: oklch(0.76 0.025 256);
   --gold: oklch(0.778 0.123 78);
@@ -79,7 +81,7 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
   }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance; }
   h1, h2, h3, p, a, button, li { overflow-wrap: anywhere; }
   img, video { max-width: 100%; }
   @media (max-width: 639px) {

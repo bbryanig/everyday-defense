@@ -36,7 +36,7 @@ function Dashboard() {
   const today = new Date().getDay();
   const recentActs = recent.list.map((id) => activities.find((a) => a.id === id)).filter(Boolean).slice(0, 4);
   const videoCount = access.premium ? drillVideos.length : basicVideos.length;
-  const programs = [{id:"adult",title:"Adult Personal Safety",detail:"8 weeks for adult classes"},{id:"women",title:"Women's Personal Safety",detail:"4 weeks for women's classes"},{id:"kids",title:"Kids' Personal Safety",detail:"6 weeks, anti-bullying for kids and teens"}];
+  const programs = [{id:"adult",title:"Adult + Women Instructor Program",detail:"Adults and women, week by week"},{id:"kids",title:"Kids & Teens Anti-Bullying Program",detail:"Kids and teens, anti-bullying first"}];
 
   return (
     <div className="space-y-6">
@@ -69,6 +69,7 @@ function Dashboard() {
         ))}
       </div>
 
+      <p className="flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm"><span className="h-2 w-2 rounded-full bg-field" />Subscribed · {access.premium ? "Premium Member — complete 360+ collection and all bonuses" : "Basic Member — 170+ drills"}</p>
       {!access.premium && (
         <div className="flex flex-col items-start justify-between gap-3 rounded-xl border-2 border-red/30 bg-card p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
@@ -89,7 +90,7 @@ function Dashboard() {
           {programs.map((program) => (
             <Button key={program.id} variant="outline" asChild className="h-auto min-h-24 justify-between whitespace-normal rounded-xl bg-card p-5 text-left shadow-sm">
               <Link to="/app/plans" params={{ planId: program.id }}>
-                <span className="min-w-0"><span className="block text-[10px] font-bold uppercase text-red">Your program</span><span className="mt-1 block font-display text-lg font-extrabold uppercase leading-tight text-ink">{program.title}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{program.detail}</span></span>
+                <span className="min-w-0"><span className="block text-[10px] font-bold uppercase text-red">YOUR PROGRAM</span><span className="mt-1 block font-display text-lg font-extrabold uppercase leading-tight text-ink">{program.title}</span><span className="mt-1 block text-xs font-normal text-muted-foreground">{program.detail}</span></span>
                 <ArrowRight className="shrink-0" />
               </Link>
             </Button>
@@ -119,14 +120,14 @@ function Dashboard() {
           <div className="flex-1 rounded-xl border bg-card p-5">
             <Quote className="h-5 w-5 text-red" />
             <p className="mt-2 font-semibold leading-snug text-ink">{quote}</p>
-            <p className="mt-1 text-xs text-muted-foreground">Coach's tip of the day</p>
+            <p className="mt-1 text-xs text-muted-foreground">Instructor tip of the day</p>
           </div>
         </div>
       </div>
 
       <div className="rounded-xl border bg-card p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <p className="font-display text-lg font-extrabold uppercase text-ink">This Week's Classs</p>
+          <p className="font-display text-lg font-extrabold uppercase text-ink">This Week's Classes</p>
           <Button asChild variant="link" className="h-auto p-0 text-xs text-accent-text"><Link to="/app/weekly-plan">Edit My Weekly Plan</Link></Button>
         </div>
         <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">

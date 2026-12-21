@@ -12,10 +12,10 @@ function FavoritesPage() {
   return (
     <div>
       <h1 className="text-3xl">Favorite Drills</h1>
-      <p className="mt-1 text-muted-foreground">Your go-to self-defense drills and class plans, saved on this device.</p>
+      <p className="mt-1 text-muted-foreground">Your go-to self-defense drills for adults, women, teens and kids, saved on this device.</p>
       {list.length === 0 ? (
         <p className="mt-10 text-center text-muted-foreground">
-          No favorites yet. Tap the heart on any drill or video — <Link to="/app/library" className="text-primary underline">browse the instructor library</Link>.
+          No favorites yet. Tap the heart on any drill or video — <Link to="/app/library" className="text-primary underline">Browse drills</Link>.
         </p>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

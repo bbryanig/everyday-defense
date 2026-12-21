@@ -18,7 +18,7 @@ const skillCats = categories.filter((c) => c !== WARM_UP && c !== GAMES);
 
 function ClassBuilder() {
   const access = useAccess();
-  const [minutes, setMinutes] = useState(60);
+  const [minutes, setMinutes] = useState(45);
   const [age, setAge] = useState("6-12");
   const [focus, setFocus] = useState<string[]>(["Strikes, Kicks & Knees", "Anti-Bullying for Kids & Teens"]);
   const [seed, setSeed] = useState(1);
@@ -46,10 +46,10 @@ function ClassBuilder() {
       <header>
         <p className="eyebrow text-red">Planning tool</p>
         <h1 className="mt-1 text-3xl">Quick Class Builder</h1>
-        <p className="mt-1 text-muted-foreground">Pick an age group, class length and focus — get a ready-to-run class with a warm-up, skill blocks and a game finisher.</p>
+        <p className="mt-1 text-muted-foreground">Pick class length, level, focus and equipment — get a ready-to-run class for adults, women, teens and kids, anti-bullying included.</p>
       </header>
 
-      <div className="grid gap-4 rounded-xl border bg-card p-5 md:grid-cols-3">
+      <div className="grid gap-4 rounded-xl border bg-card p-5 md:grid-cols-4">
         <label className="text-sm font-semibold">Age group
           <select value={age} onChange={(e) => setAge(e.target.value)} className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm font-normal">
             {ageGroups.map((g) => <option key={g} value={g}>{AGE_LABELS[g] ?? g}</option>)}<option value="6-12">Teens — Anti-Bullying</option>
@@ -64,8 +64,10 @@ function ClassBuilder() {
           <Button type="button" variant="outline" className="flex-1" onClick={() => setSeed((s) => s + 1)}><Shuffle />Shuffle drills</Button>
           <Button type="button" variant="outline" onClick={() => window.print()} aria-label="Print class"><Printer /></Button>
         </div>
+        <label className="text-sm font-semibold">Level<select className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm font-normal"><option>All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <label className="text-sm font-semibold">Equipment<select className="mt-1 w-full rounded-lg border bg-background px-3 py-2.5 text-sm font-normal"><option>Any equipment</option><option>No equipment</option><option>Focus pads</option><option>Gloves</option><option>Mats</option></select></label>
         <div className="md:col-span-3">
-          <p className="text-sm font-semibold">Skill focus</p>
+          <p className="text-sm font-semibold">Focus</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {skillCats.map((c) => (
               <button key={c} type="button" onClick={() => toggle(c)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${focus.includes(c) ? "border-primary bg-primary text-primary-foreground" : "bg-background hover:border-primary"}`}>{c}</button>
@@ -88,7 +90,7 @@ function ClassBuilder() {
             <select value={day} onChange={(e) => setDay(e.target.value as WeekDay)} className="rounded-lg border bg-background px-3 py-2 text-sm">
               {WEEK_DAYS.map((d) => <option key={d}>{d}</option>)}
             </select>
-            <Button type="button" onClick={addToWeek}><CalendarPlus />Add to Weekly Plan</Button>
+            <Button type="button" variant="outline" onClick={() => window.print()}><Printer />Print</Button><Button type="button" className="bg-red text-white hover:bg-red/90" onClick={() => setSeed((x) => x + 1)}><Shuffle />Shuffle</Button><Button type="button" onClick={addToWeek}><CalendarPlus />Add to Weekly Plan</Button>
           </div>
         </div>
         {saved && <p role="status" className="border-b bg-secondary px-5 py-2 text-sm font-semibold text-field">{saved}</p>}

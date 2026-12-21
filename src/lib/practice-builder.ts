@@ -1,8 +1,8 @@
 import { activities, type Activity } from "@/lib/activities";
 
-export const WARM_UP = "Warm-Ups, Stance & Footwork";
+export const WARM_UP = "Warm-Ups & Movement";
 export const GAMES = "Awareness & Safety Games";
-export const PRACTICE_LENGTHS = [45, 60, 75, 90] as const;
+export const PRACTICE_LENGTHS = [30, 45, 60] as const;
 
 export type PracticeBlock = { label: string; activity: Activity };
 export type PracticeOptions = { minutes: number; age: string; focus: string[]; premium: boolean; seed: number };
@@ -30,7 +30,7 @@ export function buildPractice({ minutes, age, focus, premium, seed }: PracticeOp
   const blocks: PracticeBlock[] = [];
   const warm = pick(inCat(WARM_UP), used, seed);
   if (warm) blocks.push({ label: "Warm-Up", activity: warm });
-  const skills = focus.length ? focus : ["Strikes, Kicks & Knees", "Grab, Choke & Bear Hug Escapes", "Anti-Bullying for Kids & Teens"];
+  const skills = focus.length ? focus : ["Strikes, Kicks & Knees", "Class Defense", "Anti-Bullying for Kids & Teens"];
   const finisherMinutes = 10;
   let total = blocks.reduce((t, b) => t + b.activity.duration, 0);
   let i = 0;

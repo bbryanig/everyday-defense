@@ -10,7 +10,7 @@ function ResourcesPage() {
   const access = useContext(AccessContext);
   return (
     <div>
-      <h1 className="text-2xl min-[380px]:text-3xl">Instructor Playbook & Resources</h1>
+      <h1 className="text-2xl min-[380px]:text-3xl">Teaching Resources</h1>
       <p className="mt-1 text-muted-foreground">
         Professional checklists and class planning sheets for leading your self-defense class. Everything saves automatically on this device — nothing to download.
       </p>
@@ -30,7 +30,7 @@ function ResourcesPage() {
                   <Lock className="h-3 w-3" /> Premium
                 </span>
               )}
-              <Icon className="h-6 w-6 text-primary" />
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-red/10"><Icon className="h-6 w-6 text-red" /></span>
               <h2 className="mt-3 text-lg leading-snug group-hover:text-primary">{r.name}</h2>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{r.description}</p>
               <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground">

@@ -52,23 +52,22 @@ function LibraryPage() {
       (!s.category || a.category === s.category) &&
       (!s.age || a.ageGroup === s.age || a.ageGroup === "All Ages") &&
       (!s.level || a.level === s.level) &&
-      (!s.goal || a.goal === s.goal) &&
+      (!s.goal || a.tier === s.goal) &&
       (!dur || dur.test(a.duration)) &&
       (!s.equipment || equipmentOf(a).some((e) => e.startsWith(s.equipment))),
   );
 
   const selects: [keyof typeof s, string, string[] | { id: string; label: string }[]][] = [
-    ["age", "All ages", ageGroups.map((g) => ({ id: g, label: AGE_LABELS[g] ?? g }))],
-    ["level", "All levels", levels],
-    ["goal", "All class goals", goals],
-    ["duration", "Any duration", durations],
-    ["equipment", "Any equipment", equipmentOptions],
+    ["level", "Level", levels],
+    ["age", "Audience", ageGroups.map((g) => ({ id: g, label: AGE_LABELS[g] ?? g }))],
+    ["goal", "Access", [{id:"basic",label:"Basic"},{id:"premium",label:"Premium"}]],
+    ["equipment", "Equipment", equipmentOptions],
+    ["duration", "Duration", durations],
   ];
 
   return (
     <div>
-      <h1 className="text-2xl leading-tight min-[380px]:text-3xl">Drills & Activities Library</h1>
-      <p className="mt-1 text-muted-foreground">Browse 10 self-defense categories or filter by age, level and equipment to find the right drill for your next class.</p>
+      <section className="rounded-xl bg-ink p-6 text-ink-foreground sm:p-8"><p className="eyebrow text-red">Drills & Activities</p><h1 className="mt-2 text-3xl sm:text-4xl">Self-Defense Drill Library</h1><p className="mt-2 max-w-2xl text-sm opacity-85">360+ drills for instructors teaching adults, women, teens and kids — anti-bullying for kids and teens included. Basic 170+, Premium complete 360+.</p></section>
       <div className="mt-6"><CategoryTiles active={s.category} /></div>
 
       <form
@@ -88,7 +87,7 @@ function LibraryPage() {
           enterKeyHint="search"
           value={s.q}
           onChange={(e) => set("q", e.target.value)}
-          placeholder="Search drills, games and skills…"
+          placeholder="Search ALL DRILLS…"
           className="w-full rounded-lg border bg-card py-2.5 pl-9 pr-3 text-sm outline-none focus:border-primary"
         />
       </form>
@@ -120,12 +119,12 @@ function LibraryPage() {
         <div className="mt-6 flex flex-col items-stretch justify-between gap-3 rounded-xl bg-ink p-5 text-ink-foreground sm:flex-row sm:items-center">
           <div>
             <p className="font-display text-lg font-extrabold uppercase">Unlock the Complete 360+ Self-Defense Library</p>
-            <p className="text-sm opacity-80">Drills with a lock and a red Premium label are part of Premium — 300+ drills and 250+ video demos.</p>
+            <p className="text-sm opacity-80">Drills with a lock and a red Premium label are part of Premium — complete 360+ collection, Watch & Apply guides and all bonuses.</p>
           </div>
           <a href={PREMIUM_CHECKOUT_URL} target="_blank" rel="noreferrer" className="btn-cta w-full !px-5 !py-2.5 text-sm sm:w-auto">Upgrade to Premium</a>
         </div>
       )}
-      <p id="activities" className="mt-6 scroll-mt-20 text-sm text-muted-foreground">{list.length} activities</p>
+      <p id="activities" className="mt-6 scroll-mt-20 text-sm text-muted-foreground">ALL DRILLS · {list.length} drills</p>
       <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((a) => <ActivityCard key={a.id} a={a} fav={fav.has(a.id)} done={done.has(a.id)} locked={a.tier === "premium" && !access.premium} />)}
       </div>

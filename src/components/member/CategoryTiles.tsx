@@ -21,7 +21,7 @@ export function CategoryTiles({ active }: { active?: string }) {
             <img src={img.src} alt={img.alt} loading="lazy" width={1024} height={768} className="aspect-[4/3] w-full object-cover transition group-hover:scale-105" />
             <div className="border-t border-t-red/0 px-3 py-2.5" style={{ borderTop: "3px solid var(--red)" }}>
               <p className="text-sm font-bold leading-tight">{SHORT[c] ?? c}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{n} drills</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{n} drills</p><span className="mt-1 inline-block rounded-full bg-red px-2 py-0.5 text-[9px] font-bold uppercase text-white">{activities.some(a=>a.category===c&&a.tier==="premium")?"Premium":"Basic"}</span>
             </div>
           </Link>
         );

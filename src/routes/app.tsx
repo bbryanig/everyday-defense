@@ -31,14 +31,13 @@ const nav = [
   { to: "/app/videos", label: "Drill Videos — Watch & Apply", icon: Video, search: undefined, hash: undefined },
   { to: "/app/practice-builder", label: "Quick Class Builder", icon: Home, search: undefined, hash: undefined },
   { to: "/app/weekly-plan", label: "My Weekly Plan", icon: CalendarDays, search: undefined, hash: undefined },
-  { to: "/app/library", label: "Warm-Ups, Stance & Footwork", icon: Flame, search: { category: "Warm-Ups, Stance & Footwork" }, hash: "activities" },
+  { to: "/app/library", label: "Warm-Ups & Movement", icon: Flame, search: { category: "Warm-Ups & Movement" }, hash: "activities" },
+  { to: "/app/library", label: "Stance & Footwork", icon: Dumbbell, search: { category: "Stance & Footwork" }, hash: "activities" },
   { to: "/app/library", label: "Strikes, Kicks & Knees", icon: Zap, search: { category: "Strikes, Kicks & Knees" }, hash: "activities" },
-  { to: "/app/library", label: "Grab, Choke & Bear Hug Escapes", icon: Users, search: { category: "Grab, Choke & Bear Hug Escapes" }, hash: "activities" },
-  { to: "/app/library", label: "Anti-Bullying for Kids & Teens", icon: Heart, search: { category: "Anti-Bullying for Kids & Teens" }, hash: "activities" },
-  { to: "/app/library", label: "Ground Defense & Real Scenarios", icon: Swords, search: { category: "Ground Defense & Real Scenarios" }, hash: "activities" },
-  { to: "/app/library", label: "Awareness & Safety Games", icon: Trophy, search: { category: "Awareness & Safety Games" }, hash: "activities" },
+  { to: "/app/library", label: "Class Defense", icon: Swords, search: { category: "Class Defense" }, hash: "activities" },
+  { to: "/app/library", label: "Partner Drills", icon: Users, search: { category: "Partner Drills" }, hash: "activities" },
   { to: "/app/plans", label: "Class Plans", icon: CalendarRange, search: undefined, hash: undefined },
-  { to: "/app/resources", label: "Instructor Resources", icon: ClipboardList, search: undefined, hash: undefined },
+  { to: "/app/resources", label: "Teaching Resources", icon: ClipboardList, search: undefined, hash: undefined },
   { to: "/app/progress", label: "Student Progress", icon: TrendingUp, search: undefined, hash: undefined },
   { to: "/app/rewards", label: "Motivation & Rewards", icon: Award, search: undefined, hash: undefined },
   { to: "/app/favorites", label: "Favorites", icon: Heart, search: undefined, hash: undefined },
@@ -116,13 +115,13 @@ function AppLayout() {
     navigate({ to: "/access", replace: true });
   };
 
-  const brandLogo = (cls: string) => <BrandLogo className={cls} />;
+  const brandLogo = (_cls: string) => (<span className="flex min-w-0 items-center gap-2"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-red font-display text-sm font-bold text-white">ED</span><span className="min-w-0"><span className="block truncate font-display text-sm font-bold uppercase leading-tight">Everyday Defense</span><span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-red">Instructor Hub</span></span></span>);
 
   return (
     <AccessContext.Provider value={access}>
       <div className="member-shell min-h-screen w-full bg-secondary text-foreground lg:flex">
         <aside
-          className={`fixed inset-y-0 left-0 z-50 flex w-[min(19rem,88vw)] transform flex-col bg-ink text-ink-foreground shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:w-64 lg:shrink-0 lg:translate-x-0 lg:shadow-none ${open ? "translate-x-0" : "-translate-x-full"}`}
+          className={`fixed inset-y-0 left-0 z-50 flex w-[min(19rem,88vw)] transform flex-col bg-ink text-ink-foreground shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:w-[230px] lg:shrink-0 lg:translate-x-0 lg:shadow-none ${open ? "translate-x-0" : "-translate-x-full"}`}
         >
           <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-ink-soft px-4 py-4 lg:px-5 lg:py-6">
             <Link to="/app" className="leading-none" onClick={() => setOpen(false)}>
@@ -139,17 +138,18 @@ function AppLayout() {
                 hash={n.hash as never}
                 onClick={() => setOpen(false)}
                 activeOptions={{ exact: true, includeSearch: true }}
-                activeProps={{ className: "bg-primary text-primary-foreground" }}
+                activeProps={{ className: "bg-red text-white" }}
                 inactiveProps={{ className: "opacity-80 hover:bg-ink-soft hover:opacity-100" }}
-                className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm"
+                className="flex min-h-9 items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px]"
               >
                 <n.icon className="h-4 w-4 shrink-0" /> <span className="min-w-0">{n.label}</span>
               </Link>
             ))}
           </nav>
+          <div className="mx-3 mb-2 rounded-lg border border-ink-soft bg-ink-soft/60 p-3 text-xs"><p className="font-semibold">Verified subscription</p><p className="mt-0.5 opacity-70">{access.premium ? "Premium · 360+ drills, Watch & Apply and all bonuses" : "Basic · 170+ drills"}</p></div>
           <div className="shrink-0 border-t border-ink-soft p-4 text-xs">
             <p className="truncate opacity-70">{access.email}</p>
-            <p className="mt-1 inline-flex rounded-full bg-red px-2 py-0.5 font-semibold text-ink-foreground">{access.premium ? "Premium Plan" : "Basic Plan"}</p>
+            <p className="mt-1 inline-flex rounded-full bg-red px-2 py-0.5 font-semibold text-ink-foreground">{access.premium ? "Premium Member" : "Basic Member"}</p>
             <Button variant="ghost" onClick={signOut} className="mt-2 h-9 justify-start px-0 text-xs text-ink-foreground opacity-70 hover:bg-transparent hover:text-ink-foreground hover:opacity-100">
               <LogOut className="h-3.5 w-3.5" /> Sign out on this device
             </Button>

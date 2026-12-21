@@ -26,7 +26,7 @@ function PlansPage() {
             >
               {locked && (
                   <span className="mb-2 flex w-fit items-center gap-1 rounded-full bg-gold/15 px-2.5 py-1 text-xs font-semibold text-gold min-[380px]:absolute min-[380px]:right-4 min-[380px]:top-4 min-[380px]:mb-0">
-                  <Lock className="h-3 w-3" /> Premium
+                  <Lock className="h-3 w-3" /> YOUR LINEUP
                 </span>
               )}
               {p.tier === "premium" && (
