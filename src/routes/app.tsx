@@ -29,7 +29,9 @@ const nav = [
 ] as const;
 
 function AppLayout() {
-  const fetchAccess = useServerFn(getAccess);\n  const loadProgress = useServerFn(getMemberProgress);\n  const persistProgress = useServerFn(saveMemberProgress);
+  const fetchAccess = useServerFn(getAccess);
+  const loadProgress = useServerFn(getMemberProgress);
+  const persistProgress = useServerFn(saveMemberProgress);
   const navigate = useNavigate();
   const [access, setAccess] = useState<Access | null | undefined>(undefined);
   const [connectionError, setConnectionError] = useState(false);
@@ -45,6 +47,7 @@ function AppLayout() {
       fetchAccess({ data: { token } }).then((next) => {
         if (!active) return;
         setConnectionError(false);
+        setMemberStateScope(next?.memberId ?? null);
         setAccess(next);
       }).catch(() => {
         // A failed verification is not a denied purchase. Keep the mounted class
@@ -68,6 +71,42 @@ function AppLayout() {
     if (access === null) navigate({ to: "/access", replace: true });
   }, [access, navigate]);
 
+  // Reconcile the account-scoped local cache with Supabase, then persist each
+  // subsequent change. The server verifies the private token and approved purchase.
+  useEffect(() => {
+    if (!access) return;
+    const token = localStorage.getItem(TOKEN_KEY);
+    if (!token) return;
+    let active = true;
+    let ready = false;
+    let saveTimer: number | undefined;
+    const save = () => {
+      if (!ready) return;
+      if (saveTimer !== undefined) window.clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        void persistProgress({ data: { token, state: readState() } }).catch(() => {
+          // Keep the scoped local cache; retry on the next member-state change.
+        });
+      }, 700);
+    };
+    const onStateChange = () => save();
+    window.addEventListener(MEMBER_STATE_EVENT, onStateChange);
+    loadProgress({ data: { token } }).then((remote) => {
+      if (!active) return;
+      writeState(mergeMemberStates(readState(), remote));
+      ready = true;
+      save();
+    }).catch(() => {
+      // Offline or unapplied migration: retain local progress without claiming sync.
+      ready = true;
+    });
+    return () => {
+      active = false;
+      window.removeEventListener(MEMBER_STATE_EVENT, onStateChange);
+      if (saveTimer !== undefined) window.clearTimeout(saveTimer);
+    };
+  }, [access?.memberId, loadProgress, persistProgress]);
+
   if (!access) {
     if (access === undefined && connectionError) {
       return <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-ink px-4 text-center text-ink-foreground">
@@ -80,6 +119,7 @@ function AppLayout() {
 
   const signOut = () => {
     localStorage.removeItem(TOKEN_KEY);
+    setMemberStateScope(null);
     navigate({ to: "/access", replace: true });
   };
 
