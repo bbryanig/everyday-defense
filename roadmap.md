@@ -1,12 +1,30 @@
-# PRACTICAL SELF-DEFENSE conversion (master prompt)
-- [x] Audit: reuse private-token access, Hotmart webhook, members/purchases tables (empty in this copy), member shell and tracking scripts.
-- [ ] Content: 3 programs, 18 weeks, 54 lessons, 320 activities (160 Basic / 160 Premium), 3 Premium bonuses — written, validated and loaded.
-- [ ] Member app: dashboard, program, week, lesson, library, activity, resources, progress, favorites.
-- [ ] Sales page with the 12 sections; images for the main page only (user request) — app images later.
-- [ ] Tests for entitlement, content counts and progress; browser check on desktop and mobile.
-- [ ] Prices and Hotmart checkout links for Basic and Premium — waiting on the owner; purchase buttons stay pending.
-- [ ] New Hotmart product codes and HOTMART_HOTTOK for this copy — waiting on the owner.
-- [ ] Refund guarantee terms, support contact and verified testimonials — waiting on the owner; sections omitted until then.
-- [ ] Instructor review of the movement-practice activities and any video demonstrations — not produced.
-- [ ] Member-area images — after the main page images are approved.
-- [ ] Save member progress to the account instead of the device.
+# PRACTICAL SELF-DEFENSE conversion roadmap
+
+## Implemented in conversion branch
+- [x] Product identity: PRACTICAL SELF-DEFENSE; no The Training Method branding in the customer-facing page.
+- [x] Balanced inventory: 360 activities total; 45 in each of 8 collections.
+- [x] Audience balance: 120 Adults / Men, 120 Women, 120 Kids ages 6–12.
+- [x] Plan balance: Basic 240 activities (80 per audience); Premium 360 (120 per audience).
+- [x] Three programs: Adult 8 weeks, Women 4 weeks, Kids 6 weeks.
+- [x] 54 lesson records with objectives, explanations, examples, guided activities, safety notes and three knowledge-check questions.
+- [x] Three Premium bonus resources.
+- [x] 360 activity-specific image briefs in docs/ACTIVITY-IMAGE-PRODUCTION-MANIFEST.csv.
+- [x] 360 image records with url=null; no activity image was invented or attached.
+- [x] Public sales page rewritten for PRACTICAL SELF-DEFENSE using the supplied product asset manifests.
+- [x] New page removes Kickboxing copy, old prices and old checkout destinations.
+- [x] Guarantee block is conditional and not advertised until terms are configured.
+- [x] Lesson video status is explicitly not-produced until real footage is supplied.
+
+## Pending / blocked
+- [ ] Owner to generate, inspect and supply 360 activity images using the CSV manifest.
+- [ ] Owner to provide approved instructor-recorded videos and qualified review for any physical demonstrations.
+- [ ] Configure new Basic/Premium Hotmart product IDs, webhook mapping, checkout URLs and offer prices.
+- [ ] Confirm refund terms, support contact and access-duration wording.
+- [ ] Confirm the customer-facing license and downloadable/printable rights.
+- [ ] Add server-backed, cross-device member progress (current member store was per-device).
+- [ ] Build and test native iOS and Android apps using Lovable's native mobile workflow; no native build is claimed in this branch.
+- [ ] Run install, lint, tests and production build in the connected Lovable environment; not run from this GitHub-only execution.
+- [ ] Validate supplied marketing image files visually in the Lovable preview before release.
+- [ ] Verify buyer access end-to-end against approved new Hotmart test purchases.
+
+Do not mark pending work complete without owner assets, configured credentials and actual test evidence.
