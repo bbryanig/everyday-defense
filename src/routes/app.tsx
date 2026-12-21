@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
-import { Award, CalendarDays, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Swords, TrendingUp, Trophy, Users, Video, X, Zap } from "lucide-react";
+import { Award, BadgeCheck, CalendarDays, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Swords, TrendingUp, Trophy, Users, Video, X, Zap } from "lucide-react";
 import { getAccess, type Access } from "@/lib/access.functions";
 import { AccessContext } from "@/lib/access-context";
 import { TOKEN_KEY } from "@/lib/member-store";
@@ -149,6 +149,15 @@ function AppLayout() {
           </nav>
           
           <div className="shrink-0 border-t border-ink-soft p-4 text-xs">
+            {access.premium && (
+              <div className="mb-3 flex items-center gap-2.5 rounded-xl border border-ink-soft bg-ink-soft/40 px-3 py-2.5">
+                <BadgeCheck className="h-5 w-5 shrink-0 text-red" />
+                <span className="min-w-0 leading-tight">
+                  <span className="block text-[13px] font-bold">Subscribed</span>
+                  <span className="block opacity-70">Monthly updates active</span>
+                </span>
+              </div>
+            )}
             <p className="truncate opacity-70">{access.email}</p>
             <p className="mt-1 inline-flex rounded-full bg-red px-2 py-0.5 font-semibold text-ink-foreground">{access.premium ? "Premium Member" : "Basic Member"}</p>
             <Button variant="ghost" onClick={signOut} className="mt-2 h-9 justify-start px-0 text-xs text-ink-foreground opacity-70 hover:bg-transparent hover:text-ink-foreground hover:opacity-100">
