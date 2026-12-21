@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Clock, Heart, ShieldAlert, Target } from "lucide-react";
-import { canOpen, collectionLabel, getActivityMeta, getLessonRef } from "@/lib/content";
+import { activityImages, canOpen, collectionLabel, getActivityMeta, getLessonRef } from "@/lib/content";
 import { useAccess } from "@/lib/access-context";
 import { memberActions, useMemberState } from "@/lib/member-store";
 import { useActivityDetail } from "@/lib/premium";
@@ -24,7 +24,7 @@ function ActivityPage() {
   const [choice, setChoice] = useState<number | null>(null);
   if (!a) return <p className="py-16 text-center text-muted-foreground">Activity not found. <Link to="/app/library" search={{}} className="text-accent-text underline">Back to the library</Link></p>;
 
-  const Icon = activityIcon(a.type);
+  const Icon = activityIcon(a.type);\n  const imageUrl = activityImages[a.id]?.url;
   const lesson = getLessonRef(a.lessonId);
   const meta: [string, string][] = [
     ["Audience", a.audience],
