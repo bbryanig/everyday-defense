@@ -68,27 +68,27 @@ function SalesPage() {
   ];
   return (
     <div className="bg-[#F6EFE3] text-[#14110D]">
-      <div className="bg-[#14110D] px-4 py-2.5 text-center text-[11px] font-bold uppercase tracking-[0.18em] text-[#F6EFE3]">Practical Personal Safety Education · Digital Access · Adults · Women · Kids</div>
+      <div className="whitespace-nowrap bg-[#14110D] px-2 py-2 text-center text-[9px] font-bold uppercase tracking-[0.1em] text-[#F6EFE3] sm:px-4 sm:py-2.5 sm:text-[11px] sm:tracking-[0.18em]"><span className="sm:hidden">Practical Safety Education · Adults · Women · Kids</span><span className="hidden sm:inline">Practical Personal Safety Education · Digital Access · Adults · Women · Kids</span></div>
 
-      <section className="mx-auto max-w-6xl px-5 pb-14 pt-10 text-center md:pb-20 md:pt-16">
+      <section className="mx-auto max-w-6xl px-5 pb-10 pt-6 text-center md:pb-14 md:pt-8">
         <p className="eyebrow text-[#9E2B1E]">Practical Self-Defense</p>
-        <h1 className="mx-auto mt-4 max-w-4xl text-[34px] leading-[1.08] sm:text-5xl md:text-6xl">
+        <h1 className="mx-auto mt-3 max-w-4xl text-[29px] leading-[1.08] sm:text-5xl md:text-[52px] md:leading-[1.05]">
           <span className="text-[#C9920E]">360+</span> Practical Safety Activities for Adults, Women &amp; Kids
         </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#6B6257] md:text-xl">
+        <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#6B6257] md:text-lg">
           Structured personal-safety programs, guided exercises and real-life scenarios — calm, practical and built for everyday life.
         </p>
-        <div className="relative mx-auto mt-8 max-w-4xl">
-          <img src={img.hero} alt="Practical Self-Defense app on tablet and phone with printed workbooks" width="2048" height="1152" fetchPriority="high" decoding="async" className="w-full rounded-3xl shadow-2xl" />
+        <div className="relative mx-auto mt-6 max-w-[620px]">
+          <img src={img.hero} alt="Practical Self-Defense app on tablet and phone with printed workbooks" width="2048" height="1152" fetchPriority="high" decoding="async" className="mx-auto max-h-[240px] w-full rounded-3xl object-contain shadow-2xl sm:max-h-[340px] md:max-h-[360px]" />
           <span className="absolute -right-2 top-4 rotate-6 rounded-full bg-[#9E2B1E] px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-white shadow-lg sm:right-6">Bonuses Included</span>
         </div>
-        <div className="mx-auto mt-7 flex max-w-3xl flex-wrap justify-center gap-2.5">
+        <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2.5">
           {["360+ activities", "3 structured programs", "54 guided lessons", "Kids with a parent", "Phone, tablet & computer"].map((chip) => (
             <span key={chip} className="inline-flex items-center gap-1.5 rounded-full border border-[#14110D]/15 bg-white px-3.5 py-1.5 text-sm font-semibold"><Check className="h-4 w-4 text-[#C9920E]" />{chip}</span>
           ))}
         </div>
-        <a href="#pricing" className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0A82E] px-8 py-4 font-display text-lg font-bold text-black shadow-lg transition hover:bg-[#C9920E] sm:mx-auto sm:w-auto sm:min-w-[420px]">Get Instant Access <ArrowRight className="h-5 w-5" /></a>
-        <div className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#6B6257]">
+        <a href="#pricing" className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0A82E] px-8 py-4 font-display text-lg font-bold text-black shadow-lg transition hover:bg-[#C9920E] sm:mx-auto sm:w-auto sm:min-w-[420px]">Get Instant Access <ArrowRight className="h-5 w-5" /></a>
+        <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[#6B6257]">
           <span className="inline-flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-[#9E2B1E]" /> Prevention-first education</span>
           <span className="inline-flex items-center gap-2"><Users className="h-4 w-4 text-[#9E2B1E]" /> Three separate learning paths</span>
           <span className="inline-flex items-center gap-2"><BookOpen className="h-4 w-4 text-[#9E2B1E]" /> Structured lessons and activities</span>
