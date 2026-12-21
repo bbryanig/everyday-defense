@@ -115,12 +115,12 @@ function SalesPage() {
         <h1 className={`font-extrabold leading-[1.02] ${display}`}>
           <span className="block text-7xl font-black leading-none text-[#C1272D] md:text-8xl">300+</span>
           <span className="mx-auto mt-3 block max-w-4xl text-4xl md:text-[52px] md:leading-[1.05]">
-            Ready-to-Use Self-Defense Drills, Safety Activities &amp; Real-Life Scenarios
+            Ready-to-Use Self-Defense Drills, Scenarios &amp; Class Activities
           </span>
         </h1>
-        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>For Instructors Teaching Adults, Women, Teens &amp; Kids</p>
+        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>Ready to Use in Your Classes</p>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
-          Get instant access to organized drills, scenarios and ready-to-use class activities to run professional self-defense classes for adults, women, teens and kids, keep students engaged and spend less time planning every session.
+          Get instant access to organized drills, scenarios and class activities designed to help instructors run professional self-defense classes for adults, women, teens and kids, keep every student engaged and spend less time planning each session.
         </p>
         <img
           src={img.hero}
