@@ -10,6 +10,11 @@ export type Access = {
   premium: boolean;
 };
 
+
+// Temporary preview access for Bryan to review/adjust the app (expires 2026-12-28).
+const TEMP_PREVIEW_TOKEN = "aa20b9714aa939fb806123cdd01be8fb19ce07489aacf348";
+const TEMP_PREVIEW_EXPIRES = Date.parse("2026-12-28T23:59:59-03:00");
+
 const COLS = "has_basic, has_premium";
 type Flags = Record<"has_basic" | "has_premium", boolean>;
 const anyAccess = (m: Flags) => m.has_basic || m.has_premium;
@@ -66,6 +71,9 @@ export const claimAccess = createServerFn({ method: "POST" })
 export const getAccess = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string().regex(/^[a-f0-9]{48}$/) }).parse(d))
   .handler(async ({ data }): Promise<Access | null> => {
+    if (data.token === TEMP_PREVIEW_TOKEN && Date.now() < TEMP_PREVIEW_EXPIRES) {
+      return { memberId: "temp-preview", name: "Preview", email: "preview@everyday-defense.local", basic: true, premium: true };
+    }
     const { getAdmin, approvedMemberAccess } = await import("./members.server");
     const db = await getAdmin();
     const { data: m, error } = await db
