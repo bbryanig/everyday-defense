@@ -275,8 +275,8 @@ function SalesPage() {
         <SectionHead eyebrow="" title="Frequently Asked Questions" />
         <Accordion type="single" collapsible className="mx-auto mt-12 max-w-3xl">
           {faqs.map(([q, a], i) => (
-            <AccordionItem key={q} value={String(i)} className="mb-3 rounded-lg border-none px-6" style={{ background: CARD_LIGHT }}>
-              <AccordionTrigger className="py-5 text-left text-base font-semibold">{q}</AccordionTrigger>
+            <AccordionItem key={q} value={String(i)} className="border-b border-[#10222E]/15 px-1">
+              <AccordionTrigger className={`py-4 text-left text-base font-semibold normal-case ${display}`}>{q}</AccordionTrigger>
               <AccordionContent className="leading-relaxed" >
                 <span style={{ color: MUTED }}>{a}</span>
               </AccordionContent>
