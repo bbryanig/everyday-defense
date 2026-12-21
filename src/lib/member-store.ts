@@ -110,6 +110,3 @@ export function useStoredList(name: "favorites" | "completed" | "recent") {
   const pushRecent = useCallback((id: string) => memberActions.pushRecent(id), []);
   return { list, has: (id: string) => list.includes(id), toggle, pushRecent };
 }
-export function useMemberState() {
-  return useSyncExternalStore((cb) => { window.addEventListener(EVENT, cb); return () => window.removeEventListener(EVENT, cb); }, readState, () => emptyMemberState);
-}
