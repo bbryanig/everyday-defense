@@ -106,7 +106,7 @@ function SalesPage() {
   return (
     <div style={{ background: LIGHT, color: INK }}>
       {/* Top bar */}
-      <div className={`border-y border-[#10222E]/10 px-4 py-2 text-center text-[11px] font-semibold tracking-[0.22em] sm:text-xs ${display}`} style={{ background: LIGHT, color: INK }}>
+      <div className={`px-4 py-2.5 text-center text-xs font-semibold tracking-[0.18em] text-white sm:text-sm ${display}`} style={{ background: DARK }}>
         Special Offer • Instant Access After Purchase
       </div>
 
