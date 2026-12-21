@@ -3,9 +3,9 @@ import { ScrollToTop } from "@/components/member/ScrollToTop";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { BookOpen, FolderOpen, GraduationCap, Heart, Home, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Route as RouteIcon, TrendingUp, Users, X } from "lucide-react";
-import { getAccess, type Access } from "@/lib/access.functions";
+import { getAccess, getMemberProgress, saveMemberProgress, type Access } from "@/lib/access.functions";
 import { AccessContext } from "@/lib/access-context";
-import { TOKEN_KEY } from "@/lib/member-store";
+import { TOKEN_KEY, MEMBER_STATE_EVENT, setMemberStateScope, readState, writeState, mergeMemberStates } from "@/lib/member-store";
 import { seo } from "@/lib/seo";
 import { BrandLogo } from "@/components/Brand";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,7 @@ const nav = [
 ] as const;
 
 function AppLayout() {
-  const fetchAccess = useServerFn(getAccess);
+  const fetchAccess = useServerFn(getAccess);\n  const loadProgress = useServerFn(getMemberProgress);\n  const persistProgress = useServerFn(saveMemberProgress);
   const navigate = useNavigate();
   const [access, setAccess] = useState<Access | null | undefined>(undefined);
   const [connectionError, setConnectionError] = useState(false);
