@@ -1,0 +1,352 @@
+[
+  {
+    "id": "personal-safety-planner",
+    "name": "Personal Safety Planner",
+    "description": "An interactive, printable resource for reviewing routines, trusted contacts and practical safety habits.",
+    "sections": [
+      {
+        "title": "Personal Safety Snapshot",
+        "intro": "Record general routines and support options. Do not store passwords or sensitive access details.",
+        "type": "fields",
+        "fields": [
+          {
+            "key": "routines",
+            "label": "Everyday routines I want to review",
+            "placeholder": "List general routines."
+          },
+          {
+            "key": "contacts",
+            "label": "Trusted people I can contact",
+            "placeholder": "Add names or roles; keep private contact details secure."
+          },
+          {
+            "key": "places",
+            "label": "Familiar places where I can ask for help",
+            "placeholder": "List staffed or trusted locations."
+          },
+          {
+            "key": "review",
+            "label": "Next review date",
+            "placeholder": "Choose a date."
+          }
+        ]
+      },
+      {
+        "title": "Daily Safety Habits",
+        "intro": "Select habits that are useful for your situation and review them regularly.",
+        "type": "checklist",
+        "items": [
+          "I notice my surroundings in unfamiliar places.",
+          "I know how to reach a trusted contact when appropriate.",
+          "I review routes and transport choices before unfamiliar journeys.",
+          "I communicate boundaries clearly when safe to do so.",
+          "I avoid unnecessary confrontation and prioritize leaving.",
+          "I know how to contact local emergency services when needed."
+        ]
+      },
+      {
+        "title": "Weekly Review",
+        "intro": "Keep this plan practical and proportionate.",
+        "type": "fields",
+        "fields": [
+          {
+            "key": "worked",
+            "label": "What safety habit worked well?",
+            "placeholder": "Write a short reflection."
+          },
+          {
+            "key": "adjust",
+            "label": "What would I like to adjust?",
+            "placeholder": "Choose one realistic improvement."
+          },
+          {
+            "key": "support",
+            "label": "What support or information would help?",
+            "placeholder": "Identify a trusted person or qualified resource."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "family-safety-workbook",
+    "name": "Family Safety Workbook",
+    "description": "A parent-guided workbook for trusted adults, child-friendly boundaries, household routines and family communication.",
+    "sections": [
+      {
+        "title": "Trusted Adults",
+        "intro": "Complete this section with the child. Identify familiar adults who can listen and help.",
+        "type": "fields",
+        "fields": [
+          {
+            "key": "family",
+            "label": "Trusted adults in the family",
+            "placeholder": "Names or roles the child recognizes."
+          },
+          {
+            "key": "school",
+            "label": "Trusted adults at school or activities",
+            "placeholder": "Teacher, school staff member or activity leader."
+          },
+          {
+            "key": "words",
+            "label": "Words the child can use to ask for help",
+            "placeholder": "Example: I feel uncomfortable. Can you help me find my parent?"
+          }
+        ]
+      },
+      {
+        "title": "Family Safety Checklist",
+        "intro": "Review these habits together. A parent or guardian remains responsible for supervision.",
+        "type": "checklist",
+        "items": [
+          "The child can identify a trusted adult.",
+          "The family has agreed on a simple meeting point for outings.",
+          "Important contact details are available to responsible adults.",
+          "The child knows to move to a supervised place and tell a trusted adult when uncomfortable.",
+          "The family has discussed basic online privacy rules.",
+          "The family knows how to contact local emergency services."
+        ]
+      },
+      {
+        "title": "Family Communication Plan",
+        "intro": "Agree on simple routines and review them together.",
+        "type": "fields",
+        "fields": [
+          {
+            "key": "meeting",
+            "label": "Family meeting point",
+            "placeholder": "Choose a familiar place."
+          },
+          {
+            "key": "checkin",
+            "label": "Check-in routine",
+            "placeholder": "Describe how family members communicate during outings."
+          },
+          {
+            "key": "review",
+            "label": "Date for the next family review",
+            "placeholder": "Choose a date."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "awareness-challenge-30",
+    "name": "30-Day Awareness Challenge",
+    "description": "Thirty short, low-risk activities to build observation, communication and planning habits.",
+    "days": [
+      {
+        "day": 1,
+        "title": "Day 1: Notice Three Details",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Observe a familiar room and note three useful details.",
+        "reflection": "What had you not noticed before?"
+      },
+      {
+        "day": 2,
+        "title": "Day 2: Find a Help Point",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "In a familiar public place, identify a staffed counter or help point.",
+        "reflection": "How would you ask for assistance?"
+      },
+      {
+        "day": 3,
+        "title": "Day 3: Review an Exit",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Look for a normal exit in a familiar venue.",
+        "reflection": "What alternative route is available?"
+      },
+      {
+        "day": 4,
+        "title": "Day 4: Trusted Contact Check",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review whether trusted contact information is current.",
+        "reflection": "When would you contact this person?"
+      },
+      {
+        "day": 5,
+        "title": "Day 5: Boundary Sentence",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Write one clear, respectful sentence for communicating a boundary.",
+        "reflection": "Does the sentence sound clear and calm?"
+      },
+      {
+        "day": 6,
+        "title": "Day 6: Privacy Setting Review",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review one privacy or location-sharing setting on your own device.",
+        "reflection": "What setting did you decide to keep or change?"
+      },
+      {
+        "day": 7,
+        "title": "Day 7: Notice Three Details",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Observe a familiar room and note three useful details.",
+        "reflection": "What had you not noticed before?"
+      },
+      {
+        "day": 8,
+        "title": "Day 8: Find a Help Point",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "In a familiar public place, identify a staffed counter or help point.",
+        "reflection": "How would you ask for assistance?"
+      },
+      {
+        "day": 9,
+        "title": "Day 9: Review an Exit",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Look for a normal exit in a familiar venue.",
+        "reflection": "What alternative route is available?"
+      },
+      {
+        "day": 10,
+        "title": "Day 10: Trusted Contact Check",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review whether trusted contact information is current.",
+        "reflection": "When would you contact this person?"
+      },
+      {
+        "day": 11,
+        "title": "Day 11: Boundary Sentence",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Write one clear, respectful sentence for communicating a boundary.",
+        "reflection": "Does the sentence sound clear and calm?"
+      },
+      {
+        "day": 12,
+        "title": "Day 12: Privacy Setting Review",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review one privacy or location-sharing setting on your own device.",
+        "reflection": "What setting did you decide to keep or change?"
+      },
+      {
+        "day": 13,
+        "title": "Day 13: Notice Three Details",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Observe a familiar room and note three useful details.",
+        "reflection": "What had you not noticed before?"
+      },
+      {
+        "day": 14,
+        "title": "Day 14: Find a Help Point",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "In a familiar public place, identify a staffed counter or help point.",
+        "reflection": "How would you ask for assistance?"
+      },
+      {
+        "day": 15,
+        "title": "Day 15: Review an Exit",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Look for a normal exit in a familiar venue.",
+        "reflection": "What alternative route is available?"
+      },
+      {
+        "day": 16,
+        "title": "Day 16: Trusted Contact Check",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review whether trusted contact information is current.",
+        "reflection": "When would you contact this person?"
+      },
+      {
+        "day": 17,
+        "title": "Day 17: Boundary Sentence",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Write one clear, respectful sentence for communicating a boundary.",
+        "reflection": "Does the sentence sound clear and calm?"
+      },
+      {
+        "day": 18,
+        "title": "Day 18: Privacy Setting Review",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review one privacy or location-sharing setting on your own device.",
+        "reflection": "What setting did you decide to keep or change?"
+      },
+      {
+        "day": 19,
+        "title": "Day 19: Notice Three Details",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Observe a familiar room and note three useful details.",
+        "reflection": "What had you not noticed before?"
+      },
+      {
+        "day": 20,
+        "title": "Day 20: Find a Help Point",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "In a familiar public place, identify a staffed counter or help point.",
+        "reflection": "How would you ask for assistance?"
+      },
+      {
+        "day": 21,
+        "title": "Day 21: Review an Exit",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Look for a normal exit in a familiar venue.",
+        "reflection": "What alternative route is available?"
+      },
+      {
+        "day": 22,
+        "title": "Day 22: Trusted Contact Check",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review whether trusted contact information is current.",
+        "reflection": "When would you contact this person?"
+      },
+      {
+        "day": 23,
+        "title": "Day 23: Boundary Sentence",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Write one clear, respectful sentence for communicating a boundary.",
+        "reflection": "Does the sentence sound clear and calm?"
+      },
+      {
+        "day": 24,
+        "title": "Day 24: Privacy Setting Review",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review one privacy or location-sharing setting on your own device.",
+        "reflection": "What setting did you decide to keep or change?"
+      },
+      {
+        "day": 25,
+        "title": "Day 25: Notice Three Details",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Observe a familiar room and note three useful details.",
+        "reflection": "What had you not noticed before?"
+      },
+      {
+        "day": 26,
+        "title": "Day 26: Find a Help Point",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "In a familiar public place, identify a staffed counter or help point.",
+        "reflection": "How would you ask for assistance?"
+      },
+      {
+        "day": 27,
+        "title": "Day 27: Review an Exit",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Look for a normal exit in a familiar venue.",
+        "reflection": "What alternative route is available?"
+      },
+      {
+        "day": 28,
+        "title": "Day 28: Trusted Contact Check",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review whether trusted contact information is current.",
+        "reflection": "When would you contact this person?"
+      },
+      {
+        "day": 29,
+        "title": "Day 29: Boundary Sentence",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Write one clear, respectful sentence for communicating a boundary.",
+        "reflection": "Does the sentence sound clear and calm?"
+      },
+      {
+        "day": 30,
+        "title": "Day 30: Privacy Setting Review",
+        "objective": "Build one small, realistic personal-safety habit without creating or approaching risk.",
+        "instruction": "Review one privacy or location-sharing setting on your own device.",
+        "reflection": "What setting did you decide to keep or change?"
+      }
+    ]
+  }
+]
