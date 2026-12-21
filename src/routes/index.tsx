@@ -93,15 +93,15 @@ function SalesPage() {
     { title: "Parents & Families", text: "Shared safety resources that help families discuss trusted adults, routines, meeting points and emergency plans together." },
   ];
   const bonuses = [
-    { n: 1, title: "Personal Safety Planner", text: "A practical planner for everyday routines, trusted contacts, safety habits and weekly reviews for adults and families.", src: img.bonusPlanner, alt: "Adult man and woman filling in the Personal Safety Planner together" },
-    { n: 2, title: "Family Safety Workbook", text: "Parent-guided worksheets for trusted adults, child-friendly boundaries and family communication, done together at home.", src: img.bonusWorkbook, alt: "Parents helping their child complete the Family Safety Workbook" },
-    { n: 3, title: "30-Day Awareness Challenge", text: "Thirty short, low-risk daily activities to build observation, communication and planning habits for everyone.", src: img.bonusChallenge, alt: "Woman and adult man practicing an awareness and safe-exit drill in class" },
+    { n: 1, title: "Personal Safety Planner", text: "A practical planner for everyday routines, trusted contacts, safety habits and weekly reviews for adults and families.", src: img.bonusPlanner, alt: "Instructor, woman and teen planning together in the gym with pads and gloves" },
+    { n: 2, title: "Family Safety Workbook", text: "Parent-guided worksheets for trusted adults, child-friendly boundaries and family communication, done together at home.", src: img.bonusWorkbook, alt: "Instructor, woman and kid with technique cards and checklist in the gym" },
+    { n: 3, title: "30-Day Awareness Challenge", text: "Thirty short, low-risk daily activities to build observation, communication and planning habits for everyone.", src: img.bonusChallenge, alt: "Instructor, woman and teen watching a technique video in the gym" },
   ];
   const seeInside = [
-    { program: programs.find((p) => p.id === "adult"), src: img.adults, alt: "Adults practicing personal safety drills with an instructor" },
-    { program: programs.find((p) => p.id === "women"), src: img.women, alt: "Women practicing boundary and safe-exit drills with an instructor" },
-    { program: programs.find((p) => p.id === "kids"), src: img.kids, alt: "Kids practicing voice and posture in a safety class with parents present" },
-  ].filter((s): s is { program: (typeof programs)[number]; src: string; alt: string } => Boolean(s.program));
+    { title: "Self-Defense Drill Cards", text: "See how each drill is organized with a clear objective, setup, steps, safety tips, level and duration.", src: img.adults, alt: "Instructor with drill cards teaching adults, a woman, a teen and a kid in the gym" },
+    { title: "Complete Class Plan", text: "Preview a structured session: warm-up, stance and footwork, strikes, escapes, a scenario and a pad round.", src: img.women, alt: "Supervised ground escape class with adults and a teen practicing on the mats" },
+    { title: "Technique Library", text: "Browse strikes, kicks, grab releases, choke and bear hug defenses, ground escapes and partner drills in one place.", src: img.kids, alt: "Woman striking pads held by a man while a teen and a kid train beside them" },
+  ];
 
   return (
     <div style={{ background: LIGHT, color: INK }}>
@@ -227,21 +227,15 @@ function SalesPage() {
       </section>
 
       {/* See Inside */}
-      <section className="px-5 py-16 text-white md:py-20" style={{ background: DARK }}>
-        <SectionHead dark eyebrow="See Inside" title="Explore the Material Before You Buy" text="Real programs for adults, women and kids with parents: 54 guided lessons across 18 weeks, plus the full activity library." />
+      <section className="px-5 py-16 md:py-20">
+        <SectionHead eyebrow="See Inside" title="Explore the Material Before You Buy" text="See examples of the drills, class plans and organized digital content included with your purchase." />
         <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
-          {seeInside.map(({ program: p, src, alt }) => (
-            <article key={p.id} className="overflow-hidden rounded-xl border border-white/10" style={{ background: DARK_CARD }}>
+          {seeInside.map(({ title, text, src, alt }) => (
+            <article key={title} className="overflow-hidden rounded-xl border border-black/5" style={{ background: "#E7EEF1" }}>
               <img src={src} alt={alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
               <div className="p-7">
-                <p className={`text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>{p.weeks.length}-Week Program</p>
-                <h3 className={`mt-2 text-2xl font-semibold leading-tight ${display}`}>{p.name}</h3>
-                <ul className="mt-4 space-y-2 text-white/70">
-                  {p.weeks.slice(0, 3).map((w) => (
-                    <li key={w.week}><strong className="text-white">Week {w.week}:</strong> {w.title}</li>
-                  ))}
-                </ul>
-                <p className="mt-5 text-sm text-white/50">{activities.filter((a) => a.collection === p.id).length} activities in this program collection.</p>
+                <h3 className={`text-2xl font-semibold leading-tight ${display}`}>{title}</h3>
+                <p className="mt-3 leading-relaxed text-slate-600">{text}</p>
               </div>
             </article>
           ))}
