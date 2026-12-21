@@ -19,16 +19,17 @@ const INK = "#10222E";
 const MUTED = "#52646F";
 
 const faqs = [
-  ["What is PRACTICAL SELF-DEFENSE?", "It is a digital personal-safety education product with structured learning programs, practical activities, worksheets and fictional decision-making scenarios for adults, women, teens and kids."],
-  ["Who is it designed for?", "Everyone: separate learning paths for adults, women and children ages 6–12, plus shared safety libraries for families, home, travel, digital and emergency planning."],
-  ["Is there a dedicated program for women?", "Yes. Women's Personal Safety is a separate four-week learning path with its own lessons and activities."],
-  ["Is there a program for children?", "Yes. Kids' Personal Safety is a six-week educational program for ages 6–12. A parent or guardian must participate. It is not a fighting course."],
-  ["What is the difference between Basic and Premium?", "Basic includes 240 activities, balanced as 80 for each audience. Premium includes all 360 activities, balanced as 120 for each audience, plus three bonus resources."],
-  ["Are physical techniques taught?", "The curriculum emphasizes awareness, prevention, boundaries, safe disengagement and help-seeking. Any future physical demonstration must be reviewed by a qualified instructor before publication."],
-  ["Are videos included?", "Only verified videos that have actually been produced and added will be shown. Lessons without a supplied recording are clearly identified; no placeholder video is presented as real."],
-  ["Can I use it on a computer or phone?", "The web experience is designed for modern browsers and the member area is mobile responsive on phone, tablet and computer."],
-  ["Is this a physical product?", "No. PRACTICAL SELF-DEFENSE is a digital product with instant access after purchase."],
-  ["Does the program guarantee personal safety?", "No. No educational program can guarantee protection in every situation. The material supports awareness and safer decision-making and does not replace emergency services or qualified instruction."],
+  ["How will I access the material?", "After purchase you get instant access to the digital member area on phone, tablet and computer."],
+  ["Is this a physical product?", "No. It is a digital product with instant access after purchase. Nothing is shipped."],
+  ["Is this a monthly subscription?", "No. It is a one-time payment with lifetime access to the plan you choose."],
+  ["Can I use the drills in my classes?", "Yes. The material is built for instructors to use in their own self-defense classes for adults, women, teens and kids."],
+  ["I'm new to teaching self-defense. Is this for me?", "Yes. Every drill includes objective, setup, steps, teaching tips, level and duration, and the class plans show you how to structure each session."],
+  ["Who are the classes for?", "Adults, women, teens and kids ages 6–12 with a parent or guardian, each with structured programs and age-appropriate activities."],
+  ["Are the drills safe for beginners?", "Yes. Drills are organized by level with clear progressions and safety cues, so you can adapt intensity to your students."],
+  ["Can I print the drills?", "Yes. Printable digital material, technique cards, planners and checklists are included."],
+  ["Do I need special equipment?", "Most drills need only basic gym equipment such as focus pads and gloves, and many activities need no equipment at all."],
+  ["Does this replace a qualified instructor?", "No. This is an independent teaching and class-planning resource. It does not replace qualified instruction, professional judgment or your gym safety protocols."],
+  ["Do I have a guarantee?", "Yes. You have a 7-day money-back guarantee according to the applicable refund policy."],
 ];
 
 function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
@@ -86,19 +87,19 @@ function SalesPage() {
     { icon: Users, title: "Organized by Level & Audience", text: "Find drills fast for beginners to advanced, for adults, women, teens and kids, by duration and goal, and build the right session in minutes." },
   ];
   const audienceCards = [
-    { title: "Adults", text: "An eight-week program for adult personal safety: awareness, boundaries, safe disengagement and emergency preparation, step by step." },
-    { title: "Women", text: "A dedicated four-week path focused on women's personal safety, boundaries, confidence and everyday situations." },
-    { title: "Kids Ages 6–12 With Parents", text: "A six-week, age-appropriate educational program completed together with a parent or guardian. Voice, posture, trusted adults and safe choices." },
-    { title: "Teens", text: "Age-appropriate drills and scenarios for teenagers: awareness, boundaries, safe exits and confidence at school, online and in public." },
+    { title: "Martial Arts & Krav Maga Instructors", text: "For instructors who want a complete self-defense program for adults, women, teens and kids, ready to run without building it from zero." },
+    { title: "Gym & Fitness Studio Owners", text: "For gyms that want to launch self-defense classes or workshops and attract new students of every age." },
+    { title: "Personal Trainers & Coaches", text: "For trainers who want to add safe, structured self-defense sessions to their services." },
+    { title: "Schools, Companies & Community Programs", text: "For programs and workshops that need a consistent curriculum for the whole group." },
   ];
   const bonuses = [
     { n: 1, title: "Class Plans — Ready-to-Use Self-Defense Lesson Plans", text: "Structured templates for 45, 60 and 90-minute sessions: warm-up, stance, strikes, escapes, scenarios and a pad round finisher.", src: img.bonusPlanner, alt: "Instructor, woman and teen planning a class together in the gym with pads and gloves" },
     { n: 2, title: "Watch & Apply — Step-by-Step Technique Guides", text: "Clear demonstrations of strikes, kicks, grab releases, choke and bear hug defenses and ground escapes — with simple safety cues.", src: img.bonusChallenge, alt: "Instructor, woman and teen watching a technique demonstration together in the gym" },
-    { n: 3, title: "Bonus Resources — Extra Tools for Better Practice", text: "Printable technique cards, weekly planners, safety checklists and progress sheets for adults, women, teens and kids.", src: img.bonusWorkbook, alt: "Instructor, woman and kid with technique cards and a checklist in the gym" },
+    { n: 3, title: "Bonus Resources — Extra Tools for Better Classes", text: "Printable technique cards, weekly class planners, safety checklists and student progress sheets.", src: img.bonusWorkbook, alt: "Instructor, woman and kid with technique cards and a checklist in the gym" },
   ];
   const seeInside = [
-    { title: "Self-Defense Drill Cards", text: "See how each drill is organized with a clear objective, setup, steps, safety tips, level and duration.", src: img.adults, alt: "Instructor with drill cards teaching adults, a woman, a teen and a kid in the gym" },
-    { title: "Complete Class Plan", text: "Preview a structured session: warm-up, stance and footwork, strikes, escapes, a scenario and a pad round.", src: img.women, alt: "Supervised ground escape class with adults and a teen practicing on the mats" },
+    { title: "Self-Defense Drill Cards", text: "See how each drill is organized with a clear objective, setup, steps, teaching tips, level and duration.", src: img.adults, alt: "Instructor with drill cards teaching adults, a woman, a teen and a kid in the gym" },
+    { title: "Complete Class Plan", text: "Preview a 60-minute class: warm-up, stance and footwork, strikes, escapes, a scenario and a pad round.", src: img.women, alt: "Supervised ground escape class with adults and a teen practicing on the mats" },
     { title: "Technique Library", text: "Browse strikes, kicks, grab releases, choke and bear hug defenses, ground escapes and partner drills in one place.", src: img.kids, alt: "Woman striking pads held by a man while a teen and a kid train beside them" },
   ];
 
@@ -117,9 +118,9 @@ function SalesPage() {
             Ready-to-Use Self-Defense Drills, Safety Activities &amp; Real-Life Scenarios
           </span>
         </h1>
-        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>For Adults, Women, Teens &amp; Kids</p>
+        <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>For Instructors Teaching Adults, Women, Teens &amp; Kids</p>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
-          Get instant access to organized drills, scenarios and class activities designed to help everyone build awareness, confidence and safer everyday habits, with structured programs for each audience.
+          Get instant access to organized drills, scenarios and ready-to-use class activities to run professional self-defense classes for adults, women, teens and kids, keep students engaged and spend less time planning every session.
         </p>
         <img
           src={img.hero}
@@ -143,7 +144,7 @@ function SalesPage() {
 
       {/* What's Inside */}
       <section id="inside" className="px-5 py-16 md:py-20">
-        <SectionHead eyebrow="What's Inside" title="What Will You Receive?" text="Everything you need to bring more structure, variety and confidence to personal safety practice for the whole family." />
+        <SectionHead eyebrow="What's Inside" title="What Will You Receive?" text="Everything you need to bring more structure, variety and engagement to your self-defense classes, without building every session from zero." />
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
             <article key={c.title} className="rounded-xl border border-[#10222E]/10 bg-white p-7">
@@ -159,7 +160,7 @@ function SalesPage() {
 
       {/* Who Is This For */}
       <section className="px-5 py-16 md:py-20">
-        <SectionHead eyebrow="Who Is This For?" title="Built for Everyone Who Wants to Feel Safer" />
+        <SectionHead eyebrow="Who Is This For?" title="Built for Instructors Who Want Better Self-Defense Classes" />
         <div className="mx-auto mt-12 grid max-w-5xl gap-5 md:grid-cols-2">
           {audienceCards.map((card) => (
             <article key={card.title} className="rounded-xl p-8" style={{ background: CARD_LIGHT }}>
@@ -196,7 +197,7 @@ function SalesPage() {
           <article className="rounded-xl border border-[#10222E]/15 bg-white p-8">
             <p className={`text-sm font-semibold tracking-[0.2em] ${display}`} style={{ color: MUTED }}>Starter</p>
             <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Basic Plan</h3>
-            <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>A ready-to-use collection for everyone who wants more structure and variety in personal safety practice.</p>
+            <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>A ready-to-use collection for instructors who want more variety in their self-defense classes.</p>
             <p className={`mt-6 rounded-lg px-4 py-3 text-center text-lg font-semibold ${display}`} style={{ background: CARD_LIGHT }}>240 Drills &amp; Activities</p>
             <p className={`mt-6 text-center text-5xl font-extrabold ${display}`}>$9.90</p>
             <p className="mt-2 text-center text-sm" style={{ color: MUTED }}>One-time payment · Lifetime access</p>
@@ -213,7 +214,7 @@ function SalesPage() {
             <p className={`absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#C1272D] px-5 py-2 text-sm font-semibold tracking-wide text-white ${display}`}>Best Value — Most Popular</p>
             <p className={`mt-2 text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>Complete</p>
             <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Premium Plan</h3>
-            <p className="mt-3 leading-relaxed text-white/70">Everything in Basic plus the complete 360 collection and all Premium bonuses, for the whole family.</p>
+            <p className="mt-3 leading-relaxed text-white/70">Everything in Basic plus the complete 360 collection and all Premium bonuses.</p>
             <p className={`mt-6 rounded-lg bg-[#C1272D] px-4 py-3 text-center text-lg font-semibold text-white ${display}`}>Complete 360 Collection + All Bonuses</p>
             <div className="mt-6 rounded-lg bg-white p-3">
               <img src={img.hero} alt="Complete self-defense drill library for adults, women, kids and families" loading="lazy" decoding="async" className="w-full" />
@@ -250,8 +251,8 @@ function SalesPage() {
 
       {/* Intermediate CTA */}
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
-        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Bring More Confidence to Everyday Life</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">Get instant access to 300+ self-defense drills, safety activities and real-life scenarios for adults, women, teens and kids.</p>
+        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Bring More Confidence to Your Next Class</h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">Get instant access to 300+ self-defense drills, scenarios and ready-to-use class activities for adults, women, teens and kids.</p>
         <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get My Self-Defense Drills Now
         </a>
@@ -268,7 +269,7 @@ function SalesPage() {
         </div>
         <h2 className={`mt-7 text-4xl font-semibold md:text-5xl ${display}`}>Try the Material Risk-Free</h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
-          Explore the material and see how it fits you and your family. If it is not right for you, request a refund within seven days according to the applicable refund policy.
+          Explore the material and see how it fits your self-defense class-planning needs. If it is not right for you, request a refund within seven days according to the applicable refund policy.
         </p>
         <p className={`mt-5 font-semibold tracking-[0.18em] text-[#C1272D] ${display}`}>7-Day Money-Back Guarantee</p>
       </section>
@@ -290,8 +291,8 @@ function SalesPage() {
 
       {/* Final CTA */}
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
-        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Transform Your Everyday <span className="block text-[#C1272D]">Self-Defense</span></h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">More awareness. Better organization. Less guesswork, for adults, women, teens and kids.</p>
+        <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Transform Your Everyday <span className="block text-[#C1272D]">Self-Defense Class</span></h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">More variety. Better organization. Less time planning.</p>
         <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get Instant Access Now
         </a>
