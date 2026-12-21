@@ -33,7 +33,7 @@ export async function getAdmin() {
   return supabaseAdmin;
 }
 
-// Basic unlocks the 160 Basic activities; Premium unlocks all 320 and the three bonuses.
+// Basic unlocks 240 activities (80 per audience); Premium unlocks all 360 (120 per audience) and the three bonuses.
 export function flagsFor(entitlements: Iterable<string>) {
   const ents = new Set(entitlements);
   const premium = ents.has("premium");
