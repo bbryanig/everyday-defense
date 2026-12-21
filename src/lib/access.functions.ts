@@ -1,7 +1,9 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import type { MemberState } from "./member-store";
 
 export type Access = {
+  memberId: string;
   name: string | null;
   email: string;
   basic: boolean;
@@ -12,16 +14,30 @@ const COLS = "has_basic, has_premium";
 type Flags = Record<"has_basic" | "has_premium", boolean>;
 const anyAccess = (m: Flags) => m.has_basic || m.has_premium;
 
-/** Exchange a Hotmart transaction code (thank-you redirect) or the purchase email for the member's private access token. */
+export const memberProgressSchema = z.object({
+  favorites: z.array(z.string().max(120)).max(360),
+  completed: z.array(z.string().max(120)).max(360),
+  lessons: z.array(z.string().max(120)).max(54),
+  recent: z.array(z.string().max(120)).max(8),
+  challenges: z.array(z.string().max(120)).max(18),
+  days: z.array(z.number().int().min(1).max(30)).max(30),
+  quiz: z.record(z.string(), z.number().int().min(0).max(3)),
+  checks: z.array(z.string().max(180)).max(500),
+  notes: z.record(z.string(), z.string().max(5000)),
+});
+
+const emptyState: MemberState = {
+  favorites: [], completed: [], lessons: [], recent: [], challenges: [],
+  days: [], quiz: {}, checks: [], notes: {},
+};
+
+/** Exchange a Hotmart transaction code (thank-you redirect) or purchase email for the member's private access token. */
 export const claimAccess = createServerFn({ method: "POST" })
   .inputValidator((d) =>
-    z
-      .object({
-        transaction: z.string().trim().min(3).max(100).optional(),
-        email: z.string().trim().email().max(320).optional(),
-      })
-      .refine((v) => v.transaction || v.email)
-      .parse(d),
+    z.object({
+      transaction: z.string().trim().min(3).max(100).optional(),
+      email: z.string().trim().email().max(320).optional(),
+    }).refine((v) => v.transaction || v.email).parse(d),
   )
   .handler(async ({ data }) => {
     const { getAdmin } = await import("./members.server");
@@ -62,6 +78,7 @@ export const getAccess = createServerFn({ method: "POST" })
     const { flags } = await approvedMemberAccess(m.id);
     if (!anyAccess(flags)) return null;
     return {
+      memberId: m.id,
       name: m.name,
       email: m.email,
       basic: flags.has_basic,
@@ -69,8 +86,46 @@ export const getAccess = createServerFn({ method: "POST" })
     };
   });
 
+/** Load cross-device state only after verifying the private token and an approved purchase. */
+export const getMemberProgress = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({ token: z.string().regex(/^[a-f0-9]{48}$/) }).parse(d))
+  .handler(async ({ data }): Promise<MemberState> => {
+    const { getAdmin, approvedMemberAccess } = await import("./members.server");
+    const db = await getAdmin();
+    const { data: member, error } = await db.from("members").select("id").eq("access_token", data.token).maybeSingle();
+    if (error) throw new Error("Could not verify member access");
+    if (!member) throw new Error("Member access denied");
+    const { flags } = await approvedMemberAccess(member.id);
+    if (!anyAccess(flags)) throw new Error("Member access denied");
+    const { data: row, error: progressError } = await db.from("member_progress").select("state").eq("member_id", member.id).maybeSingle();
+    if (progressError) throw new Error("Could not load member progress");
+    return row ? memberProgressSchema.parse(row.state) : emptyState;
+  });
 
-/** Premium-only records never ship in the browser bundle: they are returned only for a verified Premium purchase. */
+/** Save progress through the service-role server client; no direct client table access or RLS policy is added. */
+export const saveMemberProgress = createServerFn({ method: "POST" })
+  .inputValidator((d) => z.object({
+    token: z.string().regex(/^[a-f0-9]{48}$/),
+    state: memberProgressSchema,
+  }).parse(d))
+  .handler(async ({ data }) => {
+    const { getAdmin, approvedMemberAccess } = await import("./members.server");
+    const db = await getAdmin();
+    const { data: member, error } = await db.from("members").select("id").eq("access_token", data.token).maybeSingle();
+    if (error) throw new Error("Could not verify member access");
+    if (!member) throw new Error("Member access denied");
+    const { flags } = await approvedMemberAccess(member.id);
+    if (!anyAccess(flags)) throw new Error("Member access denied");
+    const { error: saveError } = await db.from("member_progress").upsert({
+      member_id: member.id,
+      state: data.state,
+      updated_at: new Date().toISOString(),
+    }, { onConflict: "member_id" });
+    if (saveError) throw new Error("Could not save member progress");
+    return { ok: true as const };
+  });
+
+/** Premium-only records never ship in the browser bundle: returned only after verified Premium purchase. */
 export const getPremiumContent = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string().regex(/^[a-f0-9]{48}$/) }).parse(d))
   .handler(async ({ data }) => {
