@@ -45,6 +45,7 @@ describe("PRACTICAL SELF-DEFENSE content integrity", () => {
   it("has unique IDs and a production-image record for every activity", () => {
     const ids = activities.map((a) => a.id);
     expect(new Set(ids).size).toBe(360);
+    expect(new Set(activities.map((a) => a.title)).size).toBe(360);
     expect(Object.keys(activityImages)).toHaveLength(360);
     for (const id of ids) {
       expect(activityImages[id]).toBeDefined();
