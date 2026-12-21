@@ -41,13 +41,13 @@ function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
       : "border-2 border-[#10222E]/25 bg-white text-[#10222E] hover:border-[#C1272D] hover:text-[#C1272D]";
   if (checkoutReady(config)) {
     return (
-      <a href={config.checkoutUrl!} className={`flex w-full items-center justify-center gap-2 rounded-lg px-6 py-4 text-lg font-semibold tracking-wide transition ${display} ${styles}`}>
+      <a href={config.checkoutUrl!} className={`flex w-full flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-4 text-base font-semibold tracking-wide transition md:text-lg ${display} ${styles}`}>
         {label} <ArrowRight className="h-5 w-5" />
       </a>
     );
   }
   return (
-    <button type="button" disabled className={`w-full cursor-not-allowed rounded-lg px-6 py-4 text-lg font-semibold tracking-wide opacity-70 ${display} ${styles}`}>
+    <button type="button" disabled className={`flex w-full flex-nowrap cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-4 text-base font-semibold tracking-wide opacity-90 md:text-lg ${display} ${styles}`}>
       {label} <ArrowRight className="h-5 w-5" />
     </button>
   );
