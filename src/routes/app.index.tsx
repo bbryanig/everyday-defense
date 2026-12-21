@@ -5,7 +5,6 @@ import { useAccess } from "@/lib/access-context";
 import { useStoredList } from "@/lib/member-store";
 import { basicVideos, drillVideos } from "@/lib/drill-videos";
 import { techniqueImage } from "@/lib/technique-image";
-import { categoryImage } from "@/lib/technique-image";
 import { ExpansionHomeOffer } from "@/components/member/ExpansionOffer";
 import { CategoryTiles } from "@/components/member/CategoryTiles";
 import { Button } from "@/components/ui/button";
