@@ -44,7 +44,7 @@ function Dashboard() {
         <div className="relative max-w-xl p-6 sm:p-8 lg:p-10">
           <p className="eyebrow text-ink-foreground opacity-80">Welcome back, {firstName ?? "Instructor"}</p>
           <h1 className="mt-2 text-3xl leading-[0.95] sm:text-5xl">Plan better classes.<br /><span className="text-primary-foreground/80">Keep every student moving.</span></h1>
-          <p className="mt-3 text-sm opacity-85 sm:text-base">Find drills, scenarios and ready-to-use class activities for adults, women, teens and kids.</p>
+          <p className="mt-3 text-sm opacity-85 sm:text-base">Find MMA, Krav Maga and self-defense drills, pad rounds, escapes and real scenarios for adults, women, teens and kids.</p>
           <div className="mt-5 flex flex-wrap gap-2">
             <Button asChild size="lg"><Link to="/app/practice-builder"><Wand2 />Quick Class Builder</Link></Button>
             <Button asChild size="lg" variant="outline" className="border-ink-foreground/30 bg-transparent text-ink-foreground hover:bg-ink-soft hover:text-ink-foreground"><Link to="/app/library" search={{}}><Library />Browse Library</Link></Button>
@@ -104,7 +104,7 @@ function Dashboard() {
               <p className="eyebrow text-red">Drill of the Day</p>
               <h2 className="mt-2 text-2xl leading-tight text-ink">{drill.name}</h2>
               <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{drill.objective}</p>
-              <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Clock className="h-3.5 w-3.5" />{drill.duration} min · {drill.ageGroup === "All Ages" ? "All ages" : `Ages ${drill.ageGroup}`}</p>
+              <p className="mt-3 flex items-center gap-2 text-xs text-muted-foreground"><Clock className="h-3.5 w-3.5" />{drill.duration} min · {drill.ageGroup}</p>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-text">Open drill <ArrowRight className="h-4 w-4" /></span>
             </div>
           </Link>

@@ -20,7 +20,7 @@ function ClassBuilder() {
   const access = useAccess();
   const [minutes, setMinutes] = useState(45);
   const [age, setAge] = useState("6-12");
-  const [focus, setFocus] = useState<string[]>(["Boundaries & Personal Space", "Safe Disengagement & Exits", "Anti-Bullying for Kids & Teens"]);
+  const [focus, setFocus] = useState<string[]>(["Strikes: Palm Heels & Elbows", "Grab Releases & Wrist Escapes", "Anti-Bullying for Kids & Teens"]);
   const [seed, setSeed] = useState(1);
   const [day, setDay] = useState<WeekDay>("Monday");
   const [saved, setSaved] = useState("");

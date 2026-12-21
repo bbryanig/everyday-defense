@@ -34,7 +34,7 @@ export function ActivityCard({ a, fav, done, locked }: { a: Activity; fav?: bool
         <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{a.objective}</p>
         <div className="mt-auto flex flex-wrap gap-2 pt-4 text-xs">
           <span className="rounded-full bg-secondary px-2 py-1 font-medium text-secondary-foreground">{a.level}</span>
-          <span className="rounded-full bg-secondary px-2 py-1 font-medium text-secondary-foreground">{a.ageGroup === "All Ages" ? "All Ages" : `Ages ${a.ageGroup}`}</span>
+          <span className="rounded-full bg-secondary px-2 py-1 font-medium text-secondary-foreground">{a.ageGroup}</span>
           <span className="flex items-center gap-1 rounded-full bg-secondary px-2 py-1 font-medium text-secondary-foreground"><Clock className="h-3 w-3" />{a.duration} min</span>
           <span className="flex items-center gap-1 rounded-full bg-secondary px-2 py-1 font-medium text-secondary-foreground"><Users className="h-3 w-3" />{a.studentsMin}–{a.studentsMax}</span>
         </div>

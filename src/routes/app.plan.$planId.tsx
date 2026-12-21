@@ -101,7 +101,7 @@ function PlanDetailPage() {
             </div>
             <div className="mt-4 grid gap-2 sm:grid-cols-2">
               {s.blocks.map((b, j) => {
-                const a = getActivity(b.activity);
+                const a = getActivity(b.activityId ?? b.activity);
                 if (!a) return null;
                 return (
                   <Link

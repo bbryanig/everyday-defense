@@ -56,10 +56,10 @@ function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios for Adults, Women, Kids & Families" },
-      { name: "description", content: "300+ ready-to-use self-defense drills, safety activities and real-life scenarios with structured programs for adults, women, teens and kids." },
-      { property: "og:title", content: "300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios" },
-      { property: "og:description", content: "Structured personal-safety programs and practical activities for adults, women, teens and kids." },
+      { title: "300+ MMA, Krav Maga & Self-Defense Drills for Instructors — Adults, Women, Teens & Kids" },
+      { name: "description", content: "300+ ready-to-use MMA, Krav Maga and self-defense drills: warm-ups, stance, strikes, kicks, escapes, ground defense, pad rounds, real scenarios and anti-bullying for kids and teens." },
+      { property: "og:title", content: "300+ MMA, Krav Maga & Self-Defense Drills, Escapes & Real Scenarios" },
+      { property: "og:description", content: "Structured technical drill library and class plans for instructors teaching adults, women, teens and kids." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -79,11 +79,11 @@ function SectionHead({ eyebrow, title, text, dark = false }: { eyebrow: string; 
 
 function SalesPage() {
   const categories = [
-    { icon: ShieldCheck, title: "300+ Drills, Scenarios & Activities", text: "A ready-to-use library of structured, varied and engaging self-defense drills and safety activities, without planning everything from zero." },
+    { icon: ShieldCheck, title: "300+ MMA, Krav Maga & Self-Defense Drills", text: "A ready-to-use technical library of structured drills, pad rounds, escapes and scenarios, without planning everything from zero." },
     { icon: Footprints, title: "Warm-Ups, Stance & Footwork", text: "Dynamic warm-ups, reaction games, fence position, guard and footwork to build a solid base in every session." },
     { icon: Zap, title: "Strikes, Kicks & Knees", text: "Step-by-step progressions for palm heels, elbows, hammer fists, groin kicks, knees and stomps, from basics to strong pad work." },
     { icon: Hand, title: "Grab, Choke & Bear Hug Escapes", text: "Wrist and clothing grabs, front and rear chokes, hair pulls, headlocks and bear hugs, taught safely with clear progressions." },
-    { icon: Eye, title: "Anti-Bullying, Ground Defense & Real Scenarios", text: "Anti-bullying drills built specifically for kids and teens, safe falls, guard, mount escapes and stand-ups, plus awareness, verbal boundaries and robbery, parking lot or elevator scenarios." },
+    { icon: Eye, title: "Anti-Bullying, Ground Defense & Real Scenarios", text: "Anti-bullying drills built specifically for kids and teens, safe falls, guard, mount escapes and stand-ups, plus robbery, street, parking lot and home scenarios with safe exits." },
     { icon: Users, title: "Organized by Level & Audience", text: "Find drills fast for beginners to advanced, for adults, women, teens and kids, by duration and goal, and build the right session in minutes." },
   ];
   const audienceCards = [
@@ -120,7 +120,7 @@ function SalesPage() {
         </h1>
         <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>Ready to Use in Your Classes</p>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
-          Get instant access to organized drills, scenarios and class activities designed to help instructors run professional self-defense classes for adults, women, teens and kids, including anti-bullying training for kids and teens, keep every student engaged and spend less time planning each session.
+          Get instant access to organized MMA, Krav Maga and self-defense drills, pad rounds, escapes and scenarios designed to help instructors run professional classes for adults, women, teens and kids, including anti-bullying training for kids and teens, keep every student engaged and spend less time planning each session.
         </p>
         <img
           src={img.hero}
@@ -167,7 +167,7 @@ function SalesPage() {
           ))}
         </div>
         <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed" style={{ color: MUTED }}>
-          This material is an independent personal-safety education resource. It does not replace qualified instruction, training safety rules or appropriate supervision.
+          This material is an independent MMA, Krav Maga and self-defense teaching resource. It does not replace qualified instruction, training safety rules or appropriate supervision.
         </p>
       </section>
 
@@ -199,7 +199,7 @@ function SalesPage() {
             <p className={`mt-6 text-5xl font-extrabold ${display}`}>$9.90</p>
             <p className="mt-2 text-sm" style={{ color: MUTED }}>One-time payment · Lifetime access</p>
                         <ul className="mt-7 space-y-3">
-              {["170+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "10 Training Categories", "Drills by Level & Audience", "Anti-Bullying Drills for Kids & Teens", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
+              {["170+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "12 Training Categories", "Drills by Level & Audience", "Anti-Bullying Drills for Kids & Teens", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
@@ -220,7 +220,7 @@ function SalesPage() {
             <p className={`mt-1 text-5xl font-extrabold ${display}`}>$19.90</p>
             <p className="mt-2 text-sm text-white/70">One-time payment · Lifetime access</p>
             <ul className="mt-7 space-y-3">
-              {["360+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "Complete Digital Drill Library", "Organized Member Area", "Quick Class Builder", "Strikes, Escapes & Ground Defense", "Anti-Bullying for Kids & Teens, Awareness & Real Scenarios", "Bonus: Ready-to-Use Class Plans", "Bonus: Watch & Apply Technique Videos", "Bonus: Technique Cards & Class Planners", "Student Progress Tracking", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
+              {["360+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "Complete Digital Drill Library", "Organized Member Area", "Quick Class Builder", "Strikes, Escapes & Ground Defense", "Anti-Bullying for Kids & Teens & Real Scenarios", "Bonus: Ready-to-Use Class Plans", "Bonus: Watch & Apply Technique Videos", "Bonus: Technique Cards & Class Planners", "Student Progress Tracking", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>

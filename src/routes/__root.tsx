@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "PRACTICAL SELF-DEFENSE | 300+ Practical Drills & Safety Activities" },
-      { name: "description", content: "Explore 300+ practical self-defense drills, personal safety exercises, and real-life scenarios for adults, women, and families." },
+      { name: "description", content: "Explore 300+ MMA, Krav Maga and self-defense drills, escapes, pad rounds and real scenarios for instructors teaching adults, women, teens and kids." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

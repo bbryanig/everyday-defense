@@ -24,17 +24,18 @@ export const appImages = {
 };
 
 const CATEGORY_IMAGE: Record<string,string> = {
-  "Awareness & Prevention": appImages.awareness,
-  "Boundaries & Personal Space": appImages.stance,
-  "Safe Disengagement & Exits": appImages.grabEscape,
-  "Movement & Positioning": appImages.warmups,
-  "Real-Life Scenarios": appImages.bagGrab,
-  "Public Spaces & Travel Safety": appImages.scenarioCourse,
+  "Warm-Ups & Conditioning": appImages.warmups,
+  "Stance, Guard & Footwork": appImages.stance,
+  "Strikes: Palm Heels & Elbows": appImages.strikes,
+  "Kicks & Knee Strikes": appImages.kicks,
+  "Grab Releases & Wrist Escapes": appImages.grabEscape,
+  "Choke Defenses": appImages.grabEscape,
+  "Bear Hugs & Body Locks": appImages.grabEscape,
+  "Ground Defense & Get-Ups": appImages.ground,
+  "Partner Drills & Pad Rounds": appImages.partner,
+  "MMA Combos, Clinch & Takedown Defense": appImages.partner,
+  "Real Scenarios: Robbery, Street & Home": appImages.bagGrab,
   "Anti-Bullying for Kids & Teens": appImages.antiBullying,
-  "Digital & Social Safety": appImages.workbook,
-  "Finding Help & Support": appImages.families,
-  "Home & Family Safety": appImages.home,
-  "Emergency Preparedness": appImages.emergency,
 };
 export function categoryImage(category:string,_n=1){
   return { src: CATEGORY_IMAGE[category] ?? appImages.hero, alt: `${category} — instructor-led self-defense class` };
@@ -55,6 +56,6 @@ export function techniqueImage(a:{id?:string;category:string;name?:string}){
   else if(/warm|movement|balance|agility|mobility/.test(t)) src=appImages.warmups;
   else if(/home|door|family/.test(t)) src=appImages.home;
   else if(/emergency|first aid|kit|evacuat/.test(t)) src=appImages.emergency;
-  else if(/awareness|scan|parking|elevator|scenario/.test(t)) src=appImages.scenarioCourse;
+  else if(/robbery|parking|elevator|scenario|street|home/.test(t)) src=appImages.scenarioCourse;
   return { src: src ?? categoryImage(a.category).src, alt: a.name ? `${a.name} — ${a.category}` : a.category };
 }

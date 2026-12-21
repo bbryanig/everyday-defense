@@ -13,7 +13,7 @@ export const badges: Badge[]=[
  ["team-player","Team Player","users","Help a partner learn.","Guide a partner through a full drill."],
  ["consistent","Consistent","calendar","Show up every week.","Attend four classes in a row."],
  ["respect","Respect","handshake","Respect partners and instructor.","Follow safety rules all class."],
- ["awareness","Awareness","sparkles","Spot risk early.","Complete an awareness drill."],
+ ["pad-round","Pad Round Finisher","sparkles","Finish strong on the pads.","Complete a partner pad round with control."],
  ["champion","Champion","swords","Complete the full program.","Finish every lesson in your program."],
 ].map(([id,name,icon,description,howToEarn])=>({id:id!,name:name!,icon:icon!,description:description!,howToEarn:howToEarn!}));
 export const rewardSystems: RewardSystem[]=[

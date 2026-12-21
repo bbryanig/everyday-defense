@@ -3,7 +3,7 @@ import { PREMIUM_CHECKOUT_URL } from "@/lib/checkout";
 import { useEffect } from "react";
 import { z } from "zod";
 import { Search } from "lucide-react";
-import { AGE_LABELS, activities, ageGroups, categories, durations, equipmentOf, equipmentOptions, goals, levels } from "@/lib/activities";
+import { AGE_LABELS, CLASS_DEFENSE_CATEGORIES, activities, ageGroups, categories, durations, equipmentOf, equipmentOptions, goals, levels } from "@/lib/activities";
 import { useStoredList } from "@/lib/member-store";
 import { useAccess } from "@/lib/access-context";
 import { ActivityCard } from "@/components/member/ActivityCard";
@@ -49,7 +49,7 @@ function LibraryPage() {
   const list = activities.filter(
     (a) =>
       (!q || a.name.toLowerCase().includes(q) || a.objective.toLowerCase().includes(q)) &&
-      (!s.category || a.category === s.category) &&
+      (!s.category || a.category === s.category || (s.category === "Class Defense" && CLASS_DEFENSE_CATEGORIES.includes(a.category))) &&
       (!s.age || a.ageGroup === s.age || a.ageGroup === "All Ages") &&
       (!s.level || a.level === s.level) &&
       (!s.goal || a.tier === s.goal) &&
@@ -67,7 +67,7 @@ function LibraryPage() {
 
   return (
     <div>
-      <section className="rounded-xl bg-ink p-6 text-ink-foreground sm:p-8"><p className="eyebrow text-red">Drills & Activities</p><h1 className="mt-2 text-3xl sm:text-4xl">Self-Defense Drill Library</h1><p className="mt-2 max-w-2xl text-sm opacity-85">360+ drills for instructors teaching adults, women, teens and kids — anti-bullying for kids and teens included. Basic 170+, Premium complete 360+.</p></section>
+      <section className="rounded-xl bg-ink p-6 text-ink-foreground sm:p-8"><p className="eyebrow text-red">Drills & Activities</p><h1 className="mt-2 text-3xl sm:text-4xl">Self-Defense Drill Library</h1><p className="mt-2 max-w-2xl text-sm opacity-85">360 MMA, Krav Maga and self-defense drills for instructors teaching adults, women, teens and kids — warm-ups, stance and footwork, strikes, kicks and knees, grab/choke/bear hug escapes, ground defense, partner pad rounds, real scenarios and anti-bullying for kids and teens. Basic 170+, Premium complete 360+.</p></section>
       <div className="mt-6"><CategoryTiles active={s.category} /></div>
 
       <form
