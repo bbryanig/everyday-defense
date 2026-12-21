@@ -57,7 +57,8 @@ export const Route = createFileRoute("/api/public/hotmart")({
             member_id: member.id,
             product_id: productId,
             product_name: productName,
-            entitlement: entitlementFor(productName, productId, rawProduct),
+            // Products of other catalogues are recorded but never unlock this member area.
+            entitlement: entitlementFor(productName, productId, rawProduct) ?? "unrecognized",
             status: GRANT.includes(event) ? "approved" : "revoked",
             updated_at: new Date().toISOString(),
           },
