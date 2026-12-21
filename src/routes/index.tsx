@@ -177,7 +177,7 @@ function SalesPage() {
         <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
           {bonuses.map((b) => (
             <article key={b.title} className="overflow-hidden rounded-xl border border-white/10" style={{ background: DARK_CARD }}>
-              <img src={b.src} alt={b.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+              <img src={b.src} alt={b.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
               <div className="p-7">
                 <p className={`text-sm font-semibold tracking-[0.2em] text-[#C1272D] ${display}`}>Free Bonus #{b.n}</p>
                 <h3 className={`mt-2 text-2xl font-semibold leading-tight ${display}`}>{b.title}</h3>
