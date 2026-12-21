@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, ShieldCheck, Users, BookOpen, Smartphone, ClipboardCheck, ArrowRight, Eye, MessageCircle, Footprints, Home, Lock, MapPin, Gift, Star } from "lucide-react";
+import { Check, ShieldCheck, Users, BookOpen, Smartphone, ClipboardCheck, ArrowRight, Eye, MessageCircle, Footprints, Home, Lock, MapPin, Star } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { activities, programs } from "@/lib/content";
 import { offer, checkoutReady } from "@/lib/offer";
@@ -30,9 +30,9 @@ function PurchaseAction({ tier }: { tier: "basic" | "premium" }) {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PRACTICAL SELF-DEFENSE | 360+ Practical Safety Activities" },
-      { name: "description", content: "360+ practical personal-safety activities, structured programs for adults, women and kids, plus real-life scenarios and planning resources." },
-      { property: "og:title", content: "PRACTICAL SELF-DEFENSE | 360+ Practical Safety Activities" },
+      { title: "PRACTICAL SELF-DEFENSE | 300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios" },
+      { name: "description", content: "300+ self-defense drills, safety activities and real-life scenarios, with structured programs for adults, women and kids." },
+      { property: "og:title", content: "PRACTICAL SELF-DEFENSE | 300+ Self-Defense Drills, Safety Activities & Real-Life Scenarios" },
       { property: "og:description", content: "Structured personal-safety programs and practical activities for adults, women and families." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,23 +43,23 @@ export const Route = createFileRoute("/")({
 
 function SalesPage() {
   const categories = [
-    { icon: Eye, title: "Awareness & Prevention", text: "Notice your surroundings, recognize warning signs and make informed everyday decisions.", src: img.adults },
-    { icon: MessageCircle, title: "Boundaries & Communication", text: "Practise clear communication, personal boundaries and non-confrontational responses.", src: img.women },
-    { icon: Footprints, title: "Movement & Safe Disengagement", text: "Understand personal space, exits, distance and ways to leave uncomfortable settings.", src: img.awarenessClass },
-    { icon: Home, title: "Home, Travel & Public Safety", text: "Apply practical safety habits to familiar environments, journeys and public places.", src: img.home },
-    { icon: Lock, title: "Digital & Emergency Preparedness", text: "Review privacy, trusted contacts, emergency information and family planning.", src: img.digital },
+    { icon: Eye, title: "Awareness & Prevention", text: "Notice your surroundings, recognize warning signs and make informed everyday decisions.", src: img.awareness },
+    { icon: MessageCircle, title: "Boundaries & Communication", text: "Practise clear communication, personal boundaries and non-confrontational responses.", src: img.boundaries },
+    { icon: Footprints, title: "Movement & Safe Disengagement", text: "Understand personal space, exits, distance and ways to leave uncomfortable settings.", src: img.movement },
+    { icon: Home, title: "Home, Travel & Public Safety", text: "Apply practical safety habits to familiar environments, journeys and public places.", src: img.homeTravel },
+    { icon: Lock, title: "Digital & Emergency Preparedness", text: "Review privacy, trusted contacts, emergency information and family planning.", src: img.digitalEmergency },
     { icon: MapPin, title: "Real-Life Safety Scenarios", text: "Work through fictional situations and compare safer ways to seek support or leave.", src: img.scenarios },
   ];
   const audienceCards = [
-    { title: "Adults", text: "An eight-week program for adult personal safety, awareness, boundaries and emergency preparation.", src: img.adults, alt: "Adult walking alertly through a city street" },
-    { title: "Women", text: "A dedicated four-week path focused on women's personal safety, boundaries and everyday situations.", src: img.women, alt: "Woman practising a calm boundary stance" },
-    { title: "Kids Ages 6–12", text: "A six-week, age-appropriate educational program completed with a parent or guardian.", src: img.kids, alt: "Parent and child reviewing a safety worksheet together" },
-    { title: "Parents & Families", text: "Shared safety resources that help families discuss trusted adults, routines and emergency plans.", src: img.families, alt: "Family talking together at home" },
+    { title: "Adults", text: "An eight-week program for adult personal safety, awareness, boundaries and emergency preparation.", src: img.adults, alt: "Adults practising personal safety drills with an instructor" },
+    { title: "Women", text: "A dedicated four-week path focused on women's personal safety, boundaries and everyday situations.", src: img.women, alt: "Women practising boundary and safe-exit drills with an instructor" },
+    { title: "Kids Ages 6–12", text: "A six-week, age-appropriate educational program completed with a parent or guardian.", src: img.kids, alt: "Kids practising voice and posture in a safety class with parents present" },
+    { title: "Parents & Families", text: "Shared safety resources that help families discuss trusted adults, routines and emergency plans.", src: img.families, alt: "Parents and kids learning family safety together in class" },
   ];
   const bonuses = [
-    { title: "Personal Safety Planner", text: "A practical planner for everyday routines, trusted contacts, safety habits and weekly reviews.", color: "bg-[#14110D]" },
-    { title: "Family Safety Workbook", text: "Parent-guided worksheets for trusted adults, child-friendly boundaries and family communication.", color: "bg-[#9E2B1E]" },
-    { title: "30-Day Awareness Challenge", text: "Thirty short, low-risk activities to build observation, communication and planning habits.", color: "bg-[#C9920E]" },
+    { title: "Personal Safety Planner", text: "A practical planner for everyday routines, trusted contacts, safety habits and weekly reviews.", src: img.bonusPlanner },
+    { title: "Family Safety Workbook", text: "Parent-guided worksheets for trusted adults, child-friendly boundaries and family communication.", src: img.bonusWorkbook },
+    { title: "30-Day Awareness Challenge", text: "Thirty short, low-risk activities to build observation, communication and planning habits.", src: img.bonusChallenge },
   ];
   const steps = [
     ["1", "Choose your path", "Start with the program built for adults, women or kids ages 6–12."],
@@ -73,7 +73,7 @@ function SalesPage() {
       <section className="mx-auto max-w-6xl px-5 pb-10 pt-6 text-center md:pb-14 md:pt-8">
         <p className="eyebrow text-[#9E2B1E]">Practical Self-Defense</p>
         <h1 className="mx-auto mt-3 max-w-4xl text-[29px] leading-[1.08] sm:text-5xl md:text-[52px] md:leading-[1.05]">
-          <span className="text-[#C9920E]">360+</span> Practical Safety Activities for Adults, Women &amp; Kids
+          <span className="text-[#C9920E]">300+</span> Self-Defense Drills, Safety Activities &amp; Real-Life Scenarios
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-[#6B6257] md:text-lg">
           Structured personal-safety programs, guided exercises and real-life scenarios — calm, practical and built for everyday life.
@@ -83,7 +83,7 @@ function SalesPage() {
           <span className="absolute -right-2 top-4 rotate-6 rounded-full bg-[#9E2B1E] px-4 py-2 font-display text-xs font-bold uppercase tracking-wide text-white shadow-lg sm:right-6">Bonuses Included</span>
         </div>
         <div className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2.5">
-          {["360+ activities", "3 structured programs", "54 guided lessons", "Kids with a parent", "Phone, tablet & computer"].map((chip) => (
+          {["300+ activities", "3 structured programs", "54 guided lessons", "Kids with a parent", "Phone, tablet & computer"].map((chip) => (
             <span key={chip} className="inline-flex items-center gap-1.5 rounded-full border border-[#14110D]/15 bg-white px-3.5 py-1.5 text-sm font-semibold"><Check className="h-4 w-4 text-[#C9920E]" />{chip}</span>
           ))}
         </div>
@@ -166,10 +166,9 @@ function SalesPage() {
         <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
           {bonuses.map((b) => (
             <article key={b.title} className="overflow-hidden rounded-3xl bg-white shadow-xl">
-              <div className={`${b.color} relative flex aspect-[4/3] flex-col items-center justify-center px-8 text-center text-white`}>
-                <Gift className="h-10 w-10 text-[#E0A82E]" />
-                <p className="mt-4 font-display text-2xl font-bold leading-tight">{b.title}</p>
-                <span className="absolute right-4 top-4 rounded-full bg-[#E0A82E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-black">Bonus</span>
+              <div className="relative">
+                <img src={b.src} alt={`${b.title} cover`} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+                <span className="absolute right-4 top-4 rounded-full bg-[#E0A82E] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-black shadow-lg">Bonus</span>
               </div>
               <div className="p-6"><p className="leading-relaxed text-[#6B6257]">{b.text}</p></div>
             </article>
@@ -261,7 +260,7 @@ function SalesPage() {
         <Star className="mx-auto h-8 w-8 text-[#E0A82E]" />
         <p className="eyebrow mt-4 text-[#E0A82E]">Practical Self-Defense</p>
         <h2 className="mx-auto mt-4 max-w-4xl text-3xl md:text-5xl">Build Better Personal Safety Habits, One Practical Lesson at a Time</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-[#F6EFE3]/70">Separate programs for adults, women and kids, with 360+ practical activities for everyday awareness and preparedness.</p>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-[#F6EFE3]/70">Separate programs for adults, women and kids, with 300+ practical activities for everyday awareness and preparedness.</p>
         <a href="#pricing" className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-[#E0A82E] px-8 py-4 font-display text-lg font-bold text-black shadow-lg transition hover:bg-[#C9920E] sm:mx-auto sm:w-auto sm:min-w-[420px]">Compare Basic and Premium <ArrowRight className="h-5 w-5" /></a>
       </section>
 
