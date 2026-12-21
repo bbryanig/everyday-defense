@@ -83,7 +83,7 @@ function SalesPage() {
     { icon: Footprints, title: "Warm-Ups, Stance & Footwork", text: "Dynamic warm-ups, reaction games, fence position, guard and footwork to build a solid base in every session." },
     { icon: Zap, title: "Strikes, Kicks & Knees", text: "Step-by-step progressions for palm heels, elbows, hammer fists, groin kicks, knees and stomps, from basics to strong pad work." },
     { icon: Hand, title: "Grab, Choke & Bear Hug Escapes", text: "Wrist and clothing grabs, front and rear chokes, hair pulls, headlocks and bear hugs, taught safely with clear progressions." },
-    { icon: Eye, title: "Ground Defense & Real Scenarios", text: "Safe falls, guard, mount escapes and stand-ups, plus awareness, verbal boundaries and parking lot or elevator scenarios." },
+    { icon: Eye, title: "Anti-Bullying, Ground Defense & Real Scenarios", text: "Anti-bullying drills for teens and kids, safe falls, guard, mount escapes and stand-ups, plus awareness, verbal boundaries and robbery, parking lot or elevator scenarios." },
     { icon: Users, title: "Organized by Level & Audience", text: "Find drills fast for beginners to advanced, for adults, women, teens and kids, by duration and goal, and build the right session in minutes." },
   ];
   const audienceCards = [
@@ -100,7 +100,7 @@ function SalesPage() {
   const seeInside = [
     { title: "Self-Defense Drill Cards", text: "See how each drill is organized with a clear objective, setup, steps, teaching tips, level and duration.", src: img.adults, alt: "Instructor with drill cards teaching adults, a woman, a teen and a kid in the gym" },
     { title: "Complete Class Plan", text: "Preview a 60-minute class: warm-up, stance and footwork, strikes, escapes, a scenario and a pad round.", src: img.women, alt: "Supervised ground escape class with adults and a teen practicing on the mats" },
-    { title: "Technique Library", text: "Browse strikes, kicks, grab releases, choke and bear hug defenses, ground escapes and partner drills in one place.", src: img.kids, alt: "Woman striking pads held by a man while a teen and a kid train beside them" },
+    { title: "Technique Library", text: "Browse strikes, kicks, grab releases, choke and bear hug defenses, anti-bullying drills, robbery escapes, ground escapes and partner drills in one place.", src: img.kids, alt: "Woman striking pads held by a man while a teen and a kid train beside them" },
   ];
 
   return (
@@ -120,7 +120,7 @@ function SalesPage() {
         </h1>
         <p className={`mt-5 text-base font-semibold tracking-[0.14em] md:text-lg ${display}`}>Ready to Use in Your Classes</p>
         <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: MUTED }}>
-          Get instant access to organized drills, scenarios and class activities designed to help instructors run professional self-defense classes for adults, women, teens and kids, keep every student engaged and spend less time planning each session.
+          Get instant access to organized drills, scenarios and class activities designed to help instructors run professional self-defense and anti-bullying classes for adults, women, teens and kids, keep every student engaged and spend less time planning each session.
         </p>
         <img
           src={img.hero}
@@ -224,7 +224,7 @@ function SalesPage() {
             <p className="mt-2 text-center text-sm text-white/70">One-time payment · Lifetime access</p>
             <p className="mt-3 text-center text-sm text-white/70">120 activities for adults · 120 for women · 120 for kids</p>
             <ul className="mt-7 space-y-3">
-              {["Everything in Basic", "All 360+ drills, activities & scenarios", "Complete digital drill library", "Organized member area", "Strikes, escapes & ground defense", "Awareness & real-life scenarios", "Bonus: Ready-to-use class plans", "Bonus: Watch & Apply technique guides", "Bonus: Technique cards & planners", "Lifetime access", "7-day money-back guarantee"].map((v) => (
+              {["Everything in Basic", "All 360+ drills, activities & scenarios", "Complete digital drill library", "Organized member area", "Strikes, escapes & ground defense", "Anti-bullying, awareness & real-life scenarios", "Bonus: Ready-to-use class plans", "Bonus: Watch & Apply technique guides", "Bonus: Technique cards & planners", "Lifetime access", "7-day money-back guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
