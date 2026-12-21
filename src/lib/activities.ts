@@ -1,6 +1,6 @@
 
 import { activities as metas, basicActivityDetails, collectionLabel } from "@/lib/content";
-export type Activity = { id:string; category:string; tier:"basic"|"premium"; name:string; ageGroup:string; playersMin:number; playersMax:number; easier:string; harder:string; organization:string; image:string; level:string; goal:string; duration:number; equipment:string[]; objective:string; setup:string; steps:string[]; tips:string[]; variations:string[]; safety:string[]; audience:string; collection:string; summary:string; type:string };
+export type Activity = { id:string; category:string; tier:"basic"|"premium"; name:string; ageGroup:string; playersMin:number; playersMax:number; studentsMin:number; studentsMax:number; easier:string; harder:string; organization:string; image:string; level:string; goal:string; duration:number; equipment:string[]; objective:string; setup:string; steps:string[]; tips:string[]; variations:string[]; safety:string[]; audience:string; collection:string; summary:string; type:string };
 export const CATEGORY_ORDER = ["Awareness & Prevention","Boundaries & Personal Space","Anti-Bullying for Kids & Teens","Safe Disengagement & Exits","Movement & Positioning","Real-Life Scenarios","Public Spaces & Travel Safety","Home & Family Safety","Digital & Social Safety","Emergency Preparedness","Finding Help & Support"];
 function mapCategory(a:(typeof metas)[number]):string{
   // Honest mapping to the real 360 activities (awareness/safety content, no invented
@@ -20,7 +20,7 @@ function mapCategory(a:(typeof metas)[number]):string{
 export const activities: Activity[] = metas.map((a)=>{
   const d=basicActivityDetails[a.id];
   return { id:a.id, category:mapCategory(a), tier:a.tier, name:a.title,
-    ageGroup:a.collection==="kids"?"6-12":a.audience, playersMin:2, playersMax:30,
+    ageGroup:a.collection==="kids"?"6-12":a.audience, playersMin:2, playersMax:30, studentsMin:2, studentsMax:30,
     easier:"Slow the pace, shorten the distance and add a partner check before every rep.",
     harder:"Add speed, a second cue or a short scenario finish once technique is clean.",
     organization:collectionLabel(a.collection), image:"", level:a.level, goal:a.type,

@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, Lock, Play, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getActivity } from "@/lib/activities";
@@ -31,10 +32,20 @@ function VideosPage() {
 }
 function VideoCard({ video, folder, locked }: { video: DrillVideo; folder: VideoFolder; locked: boolean }) {
   const related = video.relatedActivityId ? getActivity(video.relatedActivityId) : undefined;
+  const [playing, setPlaying] = useState(false);
   return (<article className="overflow-hidden rounded-lg border bg-card">
-    <div className="relative aspect-video bg-ink text-ink-foreground"><img src={folder.cover} alt={video.title} className={`h-full w-full object-cover ${locked ? "opacity-30 grayscale" : ""}`} loading="lazy" /><span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold"><span className="grid h-12 w-12 place-items-center rounded-full bg-red">{locked ? <Lock className="h-5 w-5" /> : <Play className="h-5 w-5" />}</span>{locked ? "Premium guide — upgrade to open" : "Watch & Apply guide"}</span></div>
+    <div className="relative aspect-video bg-ink text-ink-foreground">{playing && !locked ? (
+      <iframe src={`${video.embedUrl}&autoplay=1`} title={`${video.activityName} — Watch & Apply: ${video.title}`} className="absolute inset-0 h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+    ) : (<>
+      <img src={folder.cover} alt={video.activityName} className={`h-full w-full object-cover ${locked ? "opacity-30 grayscale" : ""}`} loading="lazy" />
+      {locked ? (
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold"><span className="grid h-12 w-12 place-items-center rounded-full bg-red"><Lock className="h-5 w-5" /></span>Premium guide — upgrade to open</span>
+      ) : (
+        <button type="button" onClick={() => setPlaying(true)} aria-label={`Play Watch & Apply video for ${video.activityName}`} className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold"><span className="grid h-12 w-12 place-items-center rounded-full bg-red"><Play className="h-5 w-5" /></span>Watch & Apply guide</button>
+      )}
+    </>)}</div>
     <div className="space-y-4 p-4">
-      <div><p className="text-xs font-semibold text-muted-foreground">{video.tier === "premium" && <span className="mr-2 rounded-full bg-red px-2 py-0.5 text-[10px] uppercase text-ink-foreground">Premium</span>}{video.channel} · {video.duration} min · {video.level}</p><h3 className="mt-1 text-base leading-snug">{video.title}</h3></div>
+      <div><p className="text-xs font-semibold text-muted-foreground">{video.tier === "premium" && <span className="mr-2 rounded-full bg-red px-2 py-0.5 text-[10px] uppercase text-ink-foreground">Premium</span>}{video.channel} · {video.duration} min · {video.level}</p><h3 className="mt-1 text-base leading-snug">{video.activityName}</h3><p className="mt-1 text-sm text-muted-foreground">{video.title}</p></div>
       <p className="text-sm text-muted-foreground"><span className="font-semibold text-foreground">Class setup: </span>{video.setup ?? folder.summary} Give every student clear space and start at a slow, controlled pace.</p>
       <div><p className="text-xs font-bold uppercase text-accent-text">Apply in class</p><ol className="mt-2 list-inside list-decimal space-y-2 text-sm">{(video.cues ?? folder.cues).map((cue) => <li key={cue}>{cue}</li>)}</ol></div>
       {related && !locked && (<div className="border-t pt-3"><p className="mb-2 text-xs font-semibold text-muted-foreground">Related drill</p><Link to="/app/activity/$id" params={{ id: related.id }} className="flex items-center justify-between gap-3 text-sm font-semibold text-accent-text">{related.name}<ArrowRight className="h-4 w-4 shrink-0" /></Link></div>)}

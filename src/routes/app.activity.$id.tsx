@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { PREMIUM_CHECKOUT_URL } from "@/lib/checkout";
 import { useEffect, useState } from "react";
-import { ArrowLeft, CheckCircle2, Heart, Info, Lock, Play } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Heart, Info, Lock } from "lucide-react";
 import { AGE_LABELS, activities, getActivity } from "@/lib/activities";
 import { drillVideos } from "@/lib/drill-videos";
 import { ActivityCard } from "@/components/member/ActivityCard";
@@ -152,14 +152,21 @@ function ActivityVideo({ id, category, premium }: { id: string; category: string
   return (
     <section className="overflow-hidden rounded-xl border bg-card">
       <div className="relative aspect-video bg-ink">
-        <img src={techniqueImage({category}).src} alt="" loading="lazy" className="h-full w-full object-cover opacity-90" />
-        <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-red text-ink-foreground shadow-xl"><Play className="h-7 w-7" /></span>
+        <iframe
+          src={video.embedUrl}
+          title={`${video.activityName} — Watch & Apply: ${video.title}`}
+          className="absolute inset-0 h-full w-full"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
       </div>
       <div className="p-4">
         <p className="eyebrow text-red">Watch & Apply Technique Guide</p>
-        <p className="mt-1 text-sm font-semibold">{video.title}</p>
-        <p className="text-xs text-muted-foreground">{video.channel} · {video.duration} min · {video.level}</p>
-        <p className="mt-3 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs leading-relaxed text-body"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>Follow the step-by-step guide below, then apply it slowly with a partner. Demonstration video is added to this guide when produced.</span></p>
+        <p className="mt-1 text-sm font-semibold">{video.activityName}</p>
+        <p className="text-xs text-muted-foreground">{video.title} · {video.duration} min drill · {video.level}</p>
+        <p className="mt-3 flex gap-2 rounded-lg bg-muted/60 p-3 text-xs leading-relaxed text-body"><Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" /><span>Watch the guide here, then follow the step-by-step instructions below and apply it slowly with a partner.</span></p>
       </div>
     </section>
   );
