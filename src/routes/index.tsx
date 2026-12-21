@@ -144,15 +144,12 @@ function SalesPage() {
 
       {/* What's Inside */}
       <section id="inside" className="px-5 py-16 md:py-20">
-        <SectionHead eyebrow="What's Inside" title="What Will You Receive?" text="Everything you need to bring more structure, variety and engagement to your self-defense classes, without building every session from zero." />
+        <SectionHead eyebrow="What's Inside" title="What Will You Receive?" text="Everything you need to bring more structure, variety and engagement to your self-defense classes." />
         <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
-            <article key={c.title} className="rounded-xl border border-[#10222E]/10 bg-white p-7">
-              <span className="grid h-12 w-12 place-items-center rounded-full" style={{ background: CARD_LIGHT }}>
-                <c.icon className="h-6 w-6 text-[#C1272D]" />
-              </span>
-              <h3 className={`mt-5 text-xl font-semibold leading-tight ${display}`}>{c.title}</h3>
-              <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>{c.text}</p>
+            <article key={c.title} className="rounded-2xl border-l-4 border-[#C1272D] bg-white p-8 shadow-sm">
+              <h3 className={`text-lg font-semibold leading-tight ${display}`}>{c.title}</h3>
+              <p className="mt-4 leading-relaxed" style={{ color: MUTED }}>{c.text}</p>
             </article>
           ))}
         </div>
