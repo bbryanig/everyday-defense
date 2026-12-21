@@ -9,7 +9,7 @@ import { salesImages as img } from "@/lib/sales-images";
 // adults, women, kids with parents, and families. Transparent hero mockup,
 // red accent on cool off-white / deep petrol, condensed uppercase display type.
 
-const display = "font-['Archivo',sans-serif] uppercase";
+const display = "font-['Oswald',sans-serif] uppercase tracking-wide";
 const RED = "#C1272D";
 const DARK = "#0D1B23";
 const DARK_CARD = "#15262F";
@@ -129,7 +129,7 @@ function SalesPage() {
           height="630"
           fetchPriority="high"
           decoding="async"
-          className="mx-auto mt-8 w-full max-w-[820px]"
+          className="mx-auto mt-8 w-full max-w-[720px]"
         />
         <a href="#pricing" className={`mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white shadow-lg transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get My Self-Defense Drills Now
@@ -145,7 +145,7 @@ function SalesPage() {
       {/* What's Inside */}
       <section id="inside" className="px-5 py-16 md:py-20">
         <SectionHead eyebrow="What's Inside" title="What Will You Receive?" text="Everything you need to bring more structure, variety and engagement to your self-defense classes." />
-        <div className="mx-auto mt-12 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
             <article key={c.title} className="rounded-2xl border-l-4 border-[#C1272D] bg-white p-8 shadow-sm">
               <h3 className={`text-lg font-semibold leading-tight ${display}`}>{c.title}</h3>
@@ -174,10 +174,10 @@ function SalesPage() {
       {/* Bonuses */}
       <section className="px-5 py-16 text-white md:py-20" style={{ background: DARK }}>
         <SectionHead dark eyebrow="Exclusive Bonuses" title="Get 3 Premium Bonuses Free" text="Included with the Premium Plan" />
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
           {bonuses.map((b) => (
             <article key={b.title} className="overflow-hidden rounded-xl border border-white/10" style={{ background: DARK_CARD }}>
-              <img src={b.src} alt={b.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+              <img src={b.src} alt={b.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
               <div className="p-7">
                 <h3 className={`text-2xl font-semibold leading-tight ${display}`}>{b.title}</h3>
                 <p className="mt-3 leading-relaxed text-white/70">{b.text}</p>
@@ -196,11 +196,10 @@ function SalesPage() {
             <h3 className={`mt-2 text-3xl font-semibold ${display}`}>Basic Plan</h3>
             <p className="mt-3 leading-relaxed" style={{ color: MUTED }}>A ready-to-use collection for instructors who want more variety in their self-defense classes.</p>
             <p className={`mt-6 rounded-lg px-4 py-3 text-center text-lg font-semibold ${display}`} style={{ background: CARD_LIGHT }}>170+ Drills &amp; Activities</p>
-            <p className={`mt-6 text-center text-5xl font-extrabold ${display}`}>$9.90</p>
-            <p className="mt-2 text-center text-sm" style={{ color: MUTED }}>One-time payment · Lifetime access</p>
-            <p className="mt-3 text-center text-sm" style={{ color: MUTED }}>Drills for adults, women, teens and kids</p>
-            <ul className="mt-7 space-y-3">
-              {["170+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "10 Training Categories", "Drills by Level & Audience", "Anti-Bullying Drills for Kids & Teens", "Printable Digital Material", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
+            <p className={`mt-6 text-5xl font-extrabold ${display}`}>$9.90</p>
+            <p className="mt-2 text-sm" style={{ color: MUTED }}>One-time payment · Lifetime access</p>
+                        <ul className="mt-7 space-y-3">
+              {["170+ Self-Defense Drills & Activities", "Watch & Apply Technique Videos", "10 Training Categories", "Drills by Level & Audience", "Anti-Bullying Drills for Kids & Teens", "Lifetime Access", "7-Day Money-Back Guarantee"].map((v) => (
                 <li key={v} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-[#C1272D]" />{v}</li>
               ))}
             </ul>
@@ -233,7 +232,7 @@ function SalesPage() {
       {/* See Inside */}
       <section className="px-5 py-16 md:py-20">
         <SectionHead eyebrow="See Inside" title="Explore the Material Before You Buy" text="See examples of the drills, class plans and organized digital content included with your purchase." />
-        <div className="mx-auto mt-12 grid max-w-6xl gap-6 md:grid-cols-3">
+        <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-3">
           {seeInside.map(({ title, text, src, alt }) => (
             <article key={title} className="overflow-hidden rounded-xl border border-black/5" style={{ background: "#E7EEF1" }}>
               <img src={src} alt={alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
