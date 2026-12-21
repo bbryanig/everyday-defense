@@ -7,6 +7,7 @@ import { drillVideos, videoFolders, videosInFolder, type DrillVideo, type VideoF
 import { memberHead } from "@/lib/member-head";
 import { useAccess } from "@/lib/access-context";
 import { PREMIUM_CHECKOUT_URL } from "@/lib/checkout";
+import { activityImage } from "@/lib/activity-images";
 export const Route = createFileRoute("/app/videos")({
   validateSearch: (search: Record<string, unknown>) => ({ folder: typeof search["folder"] === "string" && videoFolders.some((f) => f.id === search["folder"]) ? search["folder"] : undefined }),
   head: () => memberHead("Watch & Apply Drill Videos", "Step-by-step self-defense technique guides organized by category, with teaching cues and linked drills for instructors."),
@@ -37,7 +38,7 @@ function VideoCard({ video, folder, locked }: { video: DrillVideo; folder: Video
     <div className="relative aspect-video bg-ink text-ink-foreground">{playing && !locked ? (
       <iframe src={`${video.embedUrl}&autoplay=1`} title={`${video.activityName} — Watch & Apply: ${video.title}`} className="absolute inset-0 h-full w-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
     ) : (<>
-      <img src={folder.cover} alt={video.activityName} className={`h-full w-full object-cover ${locked ? "opacity-30 grayscale" : ""}`} loading="lazy" />
+      <img src={activityImage(video.relatedActivityId) ?? folder.cover} alt={video.activityName} className={`h-full w-full object-cover ${locked ? "opacity-30 grayscale" : ""}`} loading="lazy" />
       {locked ? (
         <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm font-semibold"><span className="grid h-12 w-12 place-items-center rounded-full bg-red"><Lock className="h-5 w-5" /></span>Premium guide — upgrade to open</span>
       ) : (

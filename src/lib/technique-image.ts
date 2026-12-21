@@ -1,3 +1,4 @@
+import { activityImage } from "@/lib/activity-images";
 // App photography: every image shows the activity it labels (grab escape, anti-bullying boundary,
 // strikes on pads with gloves, ground get-up, bag-grab scenario...). Generated/reused and visually
 // inspected 2026-12-21; embedded as optimized WebP data URIs (connector cannot push binary).
@@ -39,7 +40,9 @@ export function categoryImage(category:string,_n=1){
   return { src: CATEGORY_IMAGE[category] ?? appImages.hero, alt: `${category} — instructor-led self-defense class` };
 }
 // Card cover follows the drill itself, not just its category.
-export function techniqueImage(a:{category:string;name?:string}){
+export function techniqueImage(a:{id?:string;category:string;name?:string}){
+  const own=activityImage(a.id);
+  if(own) return { src: own, alt: a.name ? `${a.name} — ${a.category}` : a.category };
   const t=(a.name??"").toLowerCase();
   let src: string|undefined;
   if(/bag|robbery|mugging|purse/.test(t)) src=appImages.bagGrab;
