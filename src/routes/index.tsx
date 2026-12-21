@@ -307,9 +307,6 @@ function SalesPage() {
           <a href="/contact" className="hover:text-[#10222E]">Contact</a>
         </div>
         <p className="mt-6 text-sm">© 2026 Everyday Defense. All rights reserved.</p>
-        <p className="mx-auto mt-6 max-w-4xl text-xs leading-relaxed">
-          Educational information only. This product does not guarantee protection, replace emergency services or replace qualified instruction. Children's content is designed for parent or guardian participation.
-        </p>
       </footer>
     </div>
   );
