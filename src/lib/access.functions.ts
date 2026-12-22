@@ -7,7 +7,7 @@ export type Access = {
   name: string | null;
   email: string;
   basic: boolean;
-  premium: boolean;
+  premium: boolean; monthly: boolean;
 };
 
 
@@ -72,7 +72,7 @@ export const getAccess = createServerFn({ method: "POST" })
   .inputValidator((d) => z.object({ token: z.string().regex(/^[a-f0-9]{48}$/) }).parse(d))
   .handler(async ({ data }): Promise<Access | null> => {
     if (data.token === TEMP_PREVIEW_TOKEN && Date.now() < TEMP_PREVIEW_EXPIRES) {
-      return { memberId: "temp-preview", name: "Preview", email: "preview@everyday-defense.local", basic: true, premium: true };
+      return { memberId: "temp-preview", name: "Preview", email: "preview@everyday-defense.local", basic: true, premium: true, monthly: false };
     }
     const { getAdmin, approvedMemberAccess } = await import("./members.server");
     const db = await getAdmin();
@@ -83,14 +83,14 @@ export const getAccess = createServerFn({ method: "POST" })
       .maybeSingle();
     if (error) throw new Error("Could not verify member access");
     if (!m) return null;
-    const { flags } = await approvedMemberAccess(m.id);
+    const { flags, monthly } = await approvedMemberAccess(m.id);
     if (!anyAccess(flags)) return null;
     return {
       memberId: m.id,
       name: m.name,
       email: m.email,
       basic: flags.has_basic,
-      premium: flags.has_premium,
+      premium: flags.has_premium, monthly,
     };
   });
 
