@@ -131,7 +131,7 @@ function SalesPage() {
           decoding="async"
           className="mx-auto mt-8 w-full max-w-[720px]"
         />
-        <a href={offer.premium.checkoutUrl ?? "#pricing"} className={`mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white shadow-lg transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
+        <a href="#pricing" className={`mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white shadow-lg transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get My Self-Defense Drills Now
         </a>
         <p className="mt-4 text-sm" style={{ color: MUTED }}>
@@ -249,7 +249,7 @@ function SalesPage() {
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
         <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Bring More Confidence to Your Next Class</h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">Get instant access to 300+ self-defense drills, scenarios and ready-to-use class activities for adults, women, teens and kids.</p>
-        <a href={offer.premium.checkoutUrl ?? "#pricing"} className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
+        <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get My Self-Defense Drills Now
         </a>
         <p className={`mt-4 text-sm tracking-[0.18em] text-white/60 ${display}`}>Special Offer • Instant Access After Purchase</p>
@@ -289,7 +289,7 @@ function SalesPage() {
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
         <h2 className={`mx-auto max-w-4xl text-4xl font-semibold leading-tight md:text-5xl ${display}`}>Transform Your Everyday <span className="block text-[#C1272D]">Self-Defense Class</span></h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">More variety. Better organization. Less time planning.</p>
-        <a href={offer.premium.checkoutUrl ?? "#pricing"} className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
+        <a href="#pricing" className={`mt-8 flex w-full items-center justify-center gap-2 rounded-lg bg-[#C1272D] px-8 py-4 text-xl font-semibold tracking-wide text-white transition hover:bg-[#A51F26] sm:mx-auto sm:w-[460px] ${display}`}>
           Get Instant Access Now
         </a>
         <p className="mt-4 text-sm text-white/60">Special Offer • Instant Access After Purchase</p>
