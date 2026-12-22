@@ -32,16 +32,19 @@ type CustomerReview = {
 const customerReviews: CustomerReview[] = [
   {
     name: "Coach Dan",
+    role: "Kids Class Instructor",
     shot: reviewShots.dan,
     quote: "My 7–10-year-olds were engaged throughout the whole class! Planning takes me 10 minutes now.",
   },
   {
     name: "Coaching team",
+    role: "Gym Owner",
     shot: reviewShots.iron,
     quote: "Our kids program coaches all use the library now, and classes finally feel organized. Worth every cent.",
   },
   {
     name: "Jordan",
+    role: "Assistant Instructor",
     shot: reviewShots.jordan,
     quote: "I run the Saturday kids class and never know what to plan. Used the defense drills this morning — zero stress. The printable cards are great!",
   },
@@ -274,29 +277,21 @@ function SalesPage() {
         </div>
       </section>
 
-      {/* Customer reviews: show only authentic, authorized content. */}
-      {customerReviews.length > 0 && (
-        <section aria-label="Customer reviews" className="bg-secondary px-5 py-16 text-foreground md:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className={`text-sm font-semibold tracking-[0.22em] text-primary ${display}`}>What Instructors Are Saying</p>
-            <h2 className={`mt-3 text-4xl font-semibold leading-[1.05] md:text-5xl ${display}`}>What Self-Defense Instructors Are Saying</h2>
-            <p className="mt-4 text-sm text-muted-foreground">Customer feedback excerpts, edited for clarity.</p>
-          </div>
-          {customerReviews.length > 1 && <p className="mt-4 text-center text-sm text-muted-foreground md:hidden">Swipe to see more</p>}
-          <div className="mx-auto mt-10 flex max-w-5xl snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
-            {customerReviews.map((review) => (
-              <figure key={`${review.name}:${review.quote}`} className="flex w-[85%] shrink-0 snap-center flex-col rounded-xl border border-border bg-card p-7 text-card-foreground shadow-sm md:w-auto">
-                <img src={review.shot} alt={`Real customer message from ${review.name}`} loading="lazy" decoding="async" className="mb-5 w-full rounded-lg border border-border" />
-                <blockquote className="flex-1 text-lg leading-relaxed">“{review.quote}”</blockquote>
-                <figcaption className="mt-6 border-t border-border pt-5">
-                  <p className={`font-semibold ${display}`}>{review.name}</p>
-                  {review.role && <p className="mt-1 text-sm text-muted-foreground">{review.role}</p>}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* Customer reviews: real screenshots supplied by Bryan, in his pattern. */}
+      <section aria-label="Customer reviews" className="px-5 py-16 text-[#10222E] md:py-20" style={{ background: "#FAF6EF" }}>
+        <div className="mx-auto max-w-4xl text-center">
+          <p className={`text-sm font-semibold tracking-[0.3em] text-[#C1272D] ${display}`}>What Instructors Are Saying</p>
+          <h2 className={`mt-4 text-4xl font-bold leading-[1.05] md:text-6xl ${display}`}>What Self-Defense Instructors Are Saying About the Material</h2>
+        </div>
+        <div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-3">
+          {customerReviews.map((review) => (
+            <figure key={review.name} className="text-center">
+              <img src={review.shot} alt={`Real customer message from ${review.name}`} loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg" />
+              <figcaption className={`mt-5 text-sm font-semibold tracking-[0.25em] ${display}`}>{review.role}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
 
       {/* Intermediate CTA */}
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
