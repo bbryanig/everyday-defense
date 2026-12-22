@@ -1,21 +1,29 @@
 import { describe, expect, it } from "vitest";
 import { entitlementFor, flagsFor, flagsForPurchases } from "@/lib/members.server";
 
-describe("PRACTICAL SELF-DEFENSE product entitlement", () => {
-  it("recognizes the Basic product by its approved product title", () => {
-    expect(entitlementFor("PRACTICAL SELF-DEFENSE — Basic Plan", "new-basic-id")).toBe("basic");
+describe("EVERYDAY DEFENSE product entitlement", () => {
+  it("recognizes the Basic product by its Hotmart product ID", () => {
+    expect(entitlementFor("170+ Interactive Self-Defense Drills & Class Activities", "9367405")).toBe("basic");
   });
 
-  it("recognizes the Premium product by its approved product title", () => {
-    expect(entitlementFor("PRACTICAL SELF-DEFENSE — Premium Plan", "new-premium-id")).toBe("premium");
+  it("recognizes the Premium product by its Hotmart product ID", () => {
+    expect(entitlementFor("360+ Interactive Self-Defense Drills & Class Activities", "9367481")).toBe("premium");
   });
 
-  it("recognizes the complete collection as Premium", () => {
-    expect(entitlementFor("PRACTICAL SELF-DEFENSE Complete Collection", "new-complete-id")).toBe("premium");
+  it("recognizes the complete bundles as Premium", () => {
+    expect(entitlementFor("EXCLUSIVE OFFER", "9367949")).toBe("premium");
+    expect(entitlementFor("GET EVERYTHING", "9367992")).toBe("premium");
   });
 
-  it("does not infer Premium from the public 300+ headline", () => {
-    expect(entitlementFor("300+ Practical Self-Defense Drills, Techniques & Real-Life Safety Activities", "new-basic-id")).toBe("basic");
+  it("does not grant access from the product name alone", () => {
+    expect(entitlementFor("PRACTICAL SELF-DEFENSE — Premium Plan", "unknown-id")).toBeNull();
+    expect(entitlementFor("300+ Self-Defense Drills", "unknown-id")).toBeNull();
+  });
+
+  it("does not let order bumps or upsells unlock the member area alone", () => {
+    for (const id of ["9367558", "9367591", "9367663", "9367751", "9367822", "9367884", "9368069", "9368141"]) {
+      expect(entitlementFor("Everyday Defense add-on", id)).toBeNull();
+    }
   });
 
   it("does not grant access for unrelated legacy combat-sports products", () => {
