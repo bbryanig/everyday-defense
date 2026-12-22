@@ -17,7 +17,8 @@ export const Route = createFileRoute("/api/public/mobile-progress")({
       POST: async ({ request }) => {
         const authorization = request.headers.get("authorization") ?? "";
         const match = /^Bearer ([a-f0-9]{48})$/.exec(authorization);
-        if (!match) return json({ ok: false, error: "unauthorized" }, 401);
+        const token = match?.[1];
+        if (!token) return json({ ok: false, error: "unauthorized" }, 401);
 
         const raw = await request.json().catch(() => null);
         const parsed = requestSchema.safeParse(raw);
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/api/public/mobile-progress")({
           const { data: member, error: memberError } = await db
             .from("members")
             .select("id")
-            .eq("access_token", match[1])
+            .eq("access_token", token)
             .maybeSingle();
           if (memberError) throw new Error("Could not verify member");
           if (!member) return json({ ok: false, error: "unauthorized" }, 401);

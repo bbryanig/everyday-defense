@@ -48,16 +48,17 @@ describe("PRACTICAL SELF-DEFENSE content integrity", () => {
     expect(new Set(activities.map((a) => a.title)).size).toBe(360);
     expect(Object.keys(activityImages)).toHaveLength(360);
     for (const id of ids) {
-      expect(activityImages[id]).toBeDefined();
-      expect(activityImages[id].url).toBeNull();
+      const image = Object.entries(activityImages).find(([key]) => key === id)?.[1];
+      expect(image).toBeDefined();
+      expect(image?.url).toBeNull();
     }
   });
 
   it("has a complete detail record for every Basic and Premium activity", () => {
     expect(Object.keys(basicDetails)).toHaveLength(240);
     expect(Object.keys(premiumDetails)).toHaveLength(120);
-    expect(activities.filter((a) => a.tier === "basic").every((a) => Boolean(basicDetails[a.id]))).toBe(true);
-    expect(activities.filter((a) => a.tier === "premium").every((a) => Boolean(premiumDetails[a.id]))).toBe(true);
+    expect(activities.filter((a) => a.tier === "basic").every((a) => Object.hasOwn(basicDetails, a.id))).toBe(true);
+    expect(activities.filter((a) => a.tier === "premium").every((a) => Object.hasOwn(premiumDetails, a.id))).toBe(true);
     expect(lessons.every((lesson) => lesson.explanation.length >= 3 && lesson.quiz.length === 3)).toBe(true);
     expect(lessons.every((lesson) => lesson.videoStatus === "not-produced")).toBe(true);
     expect(bonuses).toHaveLength(3);

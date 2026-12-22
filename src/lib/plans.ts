@@ -21,7 +21,10 @@ const programPlans: Plan[] = [
 function curriculum12Sessions(): PlanSession[] {
   return categories.map((c, w) => {
     const pool = activities.filter((a) => a.category === c);
-    const picks = [0, 7, 14, 21].map((i) => pool[i % pool.length]);
+    const picks = [0, 7, 14, 21].flatMap((i) => {
+      const activity = pool[i % pool.length];
+      return activity ? [activity] : [];
+    });
     return { focus: `Week ${w + 1}: ${c}`, blocks: picks.map((a) => ({ label: a.category, activity: a.name, activityId: a.id })) };
   });
 }

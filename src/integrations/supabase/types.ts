@@ -62,6 +62,33 @@ export type Database = {
           },
         ]
       }
+      member_progress: {
+        Row: {
+          member_id: string
+          state: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          member_id: string
+          state?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          member_id?: string
+          state?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "member_progress_member_id_fkey"
+            columns: ["member_id"]
+            isOneToOne: true
+            referencedRelation: "members"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       members: {
         Row: {
           access_token: string
