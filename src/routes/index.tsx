@@ -283,9 +283,9 @@ function SalesPage() {
           <p className={`text-sm font-semibold tracking-[0.3em] text-[#C1272D] ${display}`}>What Instructors Are Saying</p>
           <h2 className={`mt-4 text-4xl font-bold leading-[1.05] md:text-6xl ${display}`}>What Self-Defense Instructors Are Saying About the Material</h2>
         </div>
-        <div className="mx-auto mt-12 grid max-w-5xl gap-8 sm:grid-cols-3">
+        <div className="mx-auto mt-12 flex max-w-5xl snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible">
           {customerReviews.map((review) => (
-            <figure key={review.name} className="text-center">
+            <figure key={review.name} className="w-[85%] shrink-0 snap-center text-center md:w-auto">
               <img src={review.shot} alt={`Real customer message from ${review.name}`} loading="lazy" decoding="async" className="w-full rounded-2xl shadow-lg" />
               <figcaption className={`mt-5 text-sm font-semibold tracking-[0.25em] ${display}`}>{review.role}</figcaption>
             </figure>
