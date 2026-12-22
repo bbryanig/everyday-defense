@@ -18,6 +18,16 @@ const CARD_LIGHT = "#E7EEF1";
 const INK = "#10222E";
 const MUTED = "#52646F";
 
+type CustomerReview = {
+  name: string;
+  quote: string;
+  role?: string;
+};
+
+// Only owner-supplied, authorized reviews of this product belong here.
+// Keep the section hidden until real reviews are supplied; never reuse other products' testimonials.
+const customerReviews: CustomerReview[] = [];
+
 const faqs = [
   ["How will I access the material?", "After purchase you get instant access to the digital member area on phone, tablet and computer."],
   ["Is this a physical product?", "No. It is a digital product with instant access after purchase. Nothing is shipped."],
@@ -244,6 +254,28 @@ function SalesPage() {
           ))}
         </div>
       </section>
+
+      {/* Customer reviews: show only authentic, authorized content. */}
+      {customerReviews.length > 0 && (
+        <section aria-label="Customer reviews" className="bg-secondary px-5 py-16 text-foreground md:py-20">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className={`text-sm font-semibold tracking-[0.22em] text-primary ${display}`}>What Instructors Are Saying</p>
+            <h2 className={`mt-3 text-4xl font-semibold leading-[1.05] md:text-5xl ${display}`}>What Self-Defense Instructors Are Saying</h2>
+          </div>
+          {customerReviews.length > 1 && <p className="mt-4 text-center text-sm text-muted-foreground md:hidden">Swipe to see more</p>}
+          <div className="mx-auto mt-10 flex max-w-5xl snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
+            {customerReviews.map((review) => (
+              <figure key={`${review.name}:${review.quote}`} className="flex w-[85%] shrink-0 snap-center flex-col rounded-xl border border-border bg-card p-7 text-card-foreground shadow-sm md:w-auto">
+                <blockquote className="flex-1 text-lg leading-relaxed">“{review.quote}”</blockquote>
+                <figcaption className="mt-6 border-t border-border pt-5">
+                  <p className={`font-semibold ${display}`}>{review.name}</p>
+                  {review.role && <p className="mt-1 text-sm text-muted-foreground">{review.role}</p>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Intermediate CTA */}
       <section className="px-5 py-16 text-center text-white md:py-20" style={{ background: DARK }}>
