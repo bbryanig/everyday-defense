@@ -16,7 +16,7 @@
 - [x] Lesson video status is explicitly not-produced until real footage is supplied.
 
 ## Pending / blocked
-- [ ] Populate the prepared sales-page review section with owner-supplied, authorized reviews of this product; hidden until supplied.
+- [x] Populate the sales-page review section with three owner-confirmed reviews, shortened for clarity without invented techniques, identities or results.
 - [ ] Owner to generate, inspect and supply 360 activity images using the CSV manifest.
 - [ ] Owner to provide approved instructor-recorded videos and qualified review for any physical demonstrations.
 - [ ] Configure new Basic/Premium Hotmart product IDs, webhook mapping, checkout URLs and offer prices.

@@ -25,8 +25,22 @@ type CustomerReview = {
 };
 
 // Only owner-supplied, authorized reviews of this product belong here.
-// Keep the section hidden until real reviews are supplied; never reuse other products' testimonials.
-const customerReviews: CustomerReview[] = [];
+// Owner confirmed these supplied screenshots belong to this product and authorized editing.
+// Shortened for clarity: preserve the original claims; never invent techniques or identities.
+const customerReviews: CustomerReview[] = [
+  {
+    name: "Coach Dan",
+    quote: "My 7–10-year-olds were engaged throughout the whole class! Planning takes me 10 minutes now.",
+  },
+  {
+    name: "Coaching team",
+    quote: "Our kids program coaches all use the library now, and classes finally feel organized. Worth every cent.",
+  },
+  {
+    name: "Jordan",
+    quote: "I run the Saturday kids class and never know what to plan. Used the defense drills this morning — zero stress. The printable cards are great!",
+  },
+];
 
 const faqs = [
   ["How will I access the material?", "After purchase you get instant access to the digital member area on phone, tablet and computer."],
@@ -261,6 +275,7 @@ function SalesPage() {
           <div className="mx-auto max-w-3xl text-center">
             <p className={`text-sm font-semibold tracking-[0.22em] text-primary ${display}`}>What Instructors Are Saying</p>
             <h2 className={`mt-3 text-4xl font-semibold leading-[1.05] md:text-5xl ${display}`}>What Self-Defense Instructors Are Saying</h2>
+            <p className="mt-4 text-sm text-muted-foreground">Customer feedback excerpts, edited for clarity.</p>
           </div>
           {customerReviews.length > 1 && <p className="mt-4 text-center text-sm text-muted-foreground md:hidden">Swipe to see more</p>}
           <div className="mx-auto mt-10 flex max-w-5xl snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
