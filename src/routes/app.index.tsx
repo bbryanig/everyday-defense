@@ -67,7 +67,7 @@ function Dashboard() {
         ))}
       </div>
 
-      <p className="flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm"><span className="h-2 w-2 rounded-full bg-field" />Subscribed · {access.premium ? "Premium Member — complete 360+ collection and all bonuses" : "Basic Member — 170+ drills"}</p>
+      <p className="flex items-center gap-2 rounded-lg border bg-card px-4 py-3 text-sm"><span className="h-2 w-2 rounded-full bg-field" />{access.monthly ? "Subscribed · Monthly updates active · " : ""}{access.premium ? "Premium Member — complete 360+ collection and all bonuses" : "Basic Member — 170+ drills"}</p>
       {!access.premium && (
         <div className="flex flex-col items-start justify-between gap-3 rounded-xl border-2 border-red/30 bg-card p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
