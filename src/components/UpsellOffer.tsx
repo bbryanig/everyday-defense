@@ -83,7 +83,7 @@ export function UpsellOffer({ eyebrow, headline, image, imageAlt, paragraphs, ch
 
         <p className="mt-10 text-center text-5xl font-extrabold">{price}</p>
         <p className="mt-2 text-center text-sm text-ink-muted">
-          One-time payment · added to your class resources in 1 click
+          One-time payment · added to your order in 1 click
         </p>
 
         {/* Hotmart Sales Funnel widget: YES/NO decision buttons render here */}
