@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState } from "react";
 import { Award, BadgeCheck, CalendarDays, CalendarRange, ClipboardList, Dumbbell, Flame, Heart, Home, Smartphone, LayoutDashboard, Library, LogOut, Menu, MoreHorizontal, Swords, TrendingUp, Trophy, Users, Video, X, Zap } from "lucide-react";
 import { getAccess, type Access } from "@/lib/access.functions";
-import { AccessContext } from "@/lib/access-context";
+import { AccessContext } from "@/lib/access-context"; import { ExpansionOfferProvider } from "@/components/member/ExpansionOffer";
 import { TOKEN_KEY } from "@/lib/member-store";
 import { BrandLogo, BrandMark } from "@/components/Brand";
 import { Button } from "@/components/ui/button";
@@ -119,7 +119,7 @@ function AppLayout() {
   const brandLogo = (_cls: string) => (<span className="flex min-w-0 items-center gap-2"><BrandMark className="h-11 w-10 shrink-0" /><span className="min-w-0"><span className="block truncate font-display text-sm font-bold uppercase leading-tight">Everyday Defense</span><span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-red">Instructor Hub</span></span></span>);
 
   return (
-    <AccessContext.Provider value={access}>
+    <AccessContext.Provider value={access}><ExpansionOfferProvider>
       <div className="member-shell min-h-screen w-full overflow-x-clip bg-[#EDF1F5] text-foreground lg:flex">
         <aside
           className={`fixed inset-y-0 left-0 z-50 flex w-[min(19rem,88vw)] transform flex-col bg-ink text-ink-foreground shadow-2xl transition-transform lg:sticky lg:top-0 lg:h-screen lg:w-[230px] lg:shrink-0 lg:translate-x-0 lg:shadow-none ${open ? "translate-x-0" : "-translate-x-full"}`}
@@ -149,7 +149,7 @@ function AppLayout() {
           </nav>
           
           <div className="shrink-0 border-t border-ink-soft p-4 text-xs">
-            {access.premium && (
+            {access.monthly && (
               <div className="mb-3 flex items-center gap-2.5 rounded-xl border border-ink-soft bg-ink-soft/40 px-3 py-2.5">
                 <BadgeCheck className="h-5 w-5 shrink-0 text-red" />
                 <span className="min-w-0 leading-tight">
@@ -194,7 +194,7 @@ function AppLayout() {
         </nav>
         <ScrollToTop />
       </div>
-    </AccessContext.Provider>
+    </ExpansionOfferProvider></AccessContext.Provider>
   );
 }
 
