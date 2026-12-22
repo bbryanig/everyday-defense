@@ -13,8 +13,8 @@ export const offer: {
   refundPolicyUrl: string | null;
   supportEmail: string | null;
 } = {
-  basic: { price: null, checkoutUrl: null },
-  premium: { price: null, checkoutUrl: null },
+  basic: { price: "$9.90", checkoutUrl: "https://pay.hotmart.com/C109113878B" },
+  premium: { price: "$19.90", checkoutUrl: "https://pay.hotmart.com/W109113973K" },
   guaranteeDays: null,
   refundPolicyUrl: null,
   supportEmail: null,
