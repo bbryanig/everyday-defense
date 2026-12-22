@@ -48,7 +48,7 @@ export function UpsellOffer({ eyebrow, headline, image, imageAlt, paragraphs, ch
   }, []);
 
   return (
-    <div className="min-h-screen bg-ink text-ink-foreground">
+    <div className="min-h-screen bg-black text-white">
       <div className="bg-red-700 px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-white">
         Wait! Your order is not complete yet — do not close or refresh this page
       </div>
