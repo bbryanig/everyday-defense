@@ -3,6 +3,7 @@ import { Check, ShieldCheck, Eye, Footprints, Zap, Hand, Users, ArrowRight } fro
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { offer, checkoutReady } from "@/lib/offer";
 import { salesImages as img } from "@/lib/sales-images";
+import { reviewShots } from "@/lib/review-images";
 
 // Structure and visual pattern follow Bryan's reference page
 // (selfdefensewomanofficial.lovable.app), adapted for ALL audiences:
@@ -22,6 +23,7 @@ type CustomerReview = {
   name: string;
   quote: string;
   role?: string;
+  shot: string;
 };
 
 // Only owner-supplied, authorized reviews of this product belong here.
@@ -30,14 +32,17 @@ type CustomerReview = {
 const customerReviews: CustomerReview[] = [
   {
     name: "Coach Dan",
+    shot: reviewShots.dan,
     quote: "My 7–10-year-olds were engaged throughout the whole class! Planning takes me 10 minutes now.",
   },
   {
     name: "Coaching team",
+    shot: reviewShots.iron,
     quote: "Our kids program coaches all use the library now, and classes finally feel organized. Worth every cent.",
   },
   {
     name: "Jordan",
+    shot: reviewShots.jordan,
     quote: "I run the Saturday kids class and never know what to plan. Used the defense drills this morning — zero stress. The printable cards are great!",
   },
 ];
@@ -281,6 +286,7 @@ function SalesPage() {
           <div className="mx-auto mt-10 flex max-w-5xl snap-x snap-mandatory gap-6 overflow-x-auto pb-4 md:grid md:grid-cols-3 md:overflow-visible">
             {customerReviews.map((review) => (
               <figure key={`${review.name}:${review.quote}`} className="flex w-[85%] shrink-0 snap-center flex-col rounded-xl border border-border bg-card p-7 text-card-foreground shadow-sm md:w-auto">
+                <img src={review.shot} alt={`Real customer message from ${review.name}`} loading="lazy" decoding="async" className="mb-5 w-full rounded-lg border border-border" />
                 <blockquote className="flex-1 text-lg leading-relaxed">“{review.quote}”</blockquote>
                 <figcaption className="mt-6 border-t border-border pt-5">
                   <p className={`font-semibold ${display}`}>{review.name}</p>
