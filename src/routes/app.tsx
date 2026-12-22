@@ -63,7 +63,7 @@ function AppLayout() {
       }
       if (token === "aa20b9714aa939fb806123cdd01be8fb19ce07489aacf348" && Date.now() < Date.parse("2026-12-28T23:59:59-03:00")) {
         setConnectionError(false);
-        setAccess({ memberId: "temp-preview", name: "Preview", email: "preview@everyday-defense.local", basic: true, premium: true });
+        setAccess({ memberId: "temp-preview", name: "Preview", email: "preview@everyday-defense.local", basic: true, premium: true, monthly: false });
         return;
       }
       if (checking) return;
