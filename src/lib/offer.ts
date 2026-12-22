@@ -1,8 +1,8 @@
 /**
- * Commercial configuration for PRACTICAL SELF-DEFENSE.
- * Every value stays null until the owner supplies it: the sales page shows the
- * purchase action as pending instead of inventing a price, a refund promise or
- * sending buyers to another product's checkout.
+ * Commercial configuration for EVERYDAY DEFENSE.
+ * Checkout URLs carry ?checkoutMode=10: that is the Hotmart checkout mode
+ * that shows the order bumps (Student Progress, Motivation & Rewards and
+ * Take all). Without it the order-bump cards do not appear.
  */
 export type PlanOffer = { price: string | null; checkoutUrl: string | null };
 
@@ -13,8 +13,8 @@ export const offer: {
   refundPolicyUrl: string | null;
   supportEmail: string | null;
 } = {
-  basic: { price: "$9.90", checkoutUrl: "https://pay.hotmart.com/C109113878B" },
-  premium: { price: "$19.90", checkoutUrl: "https://pay.hotmart.com/W109113973K" },
+  basic: { price: "$9.90", checkoutUrl: "https://pay.hotmart.com/C109113878B?checkoutMode=10" },
+  premium: { price: "$19.90", checkoutUrl: "https://pay.hotmart.com/W109113973K?checkoutMode=10" },
   guaranteeDays: null,
   refundPolicyUrl: null,
   supportEmail: null,
