@@ -13,16 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccessRouteImport } from './routes/access'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as AppIndexRouteImport } from './routes/app.index'
-import { Route as AppFavoritesRouteImport } from './routes/app.favorites'
-import { Route as AppVideosRouteImport } from './routes/app.videos'
-import { Route as AppPracticeBuilderRouteImport } from './routes/app.practice-builder'
-import { Route as AppWeeklyPlanRouteImport } from './routes/app.weekly-plan'
-import { Route as AppPlansRouteImport } from './routes/app.plans'
-import { Route as AppRewardsRouteImport } from './routes/app.rewards'
 import { Route as AppCustomAppRouteImport } from './routes/app.custom-app'
+import { Route as AppFavoritesRouteImport } from './routes/app.favorites'
 import { Route as AppLibraryRouteImport } from './routes/app.library'
+import { Route as AppPlansRouteImport } from './routes/app.plans'
+import { Route as AppPracticeBuilderRouteImport } from './routes/app.practice-builder'
 import { Route as AppProgressRouteImport } from './routes/app.progress'
 import { Route as AppResourcesRouteImport } from './routes/app.resources'
+import { Route as AppRewardsRouteImport } from './routes/app.rewards'
+import { Route as AppVideosRouteImport } from './routes/app.videos'
+import { Route as AppWeeklyPlanRouteImport } from './routes/app.weekly-plan'
 import { Route as ApiPublicHotmartRouteImport } from './routes/api/public/hotmart'
 import { Route as ApiPublicMobileAccessRouteImport } from './routes/api/public/mobile-access'
 import { Route as ApiPublicMobileProgressRouteImport } from './routes/api/public/mobile-progress'
@@ -50,24 +50,19 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCustomAppRoute = AppCustomAppRouteImport.update({
+  id: '/custom-app',
+  path: '/custom-app',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppFavoritesRoute = AppFavoritesRouteImport.update({
   id: '/favorites',
   path: '/favorites',
   getParentRoute: () => AppRoute,
 } as any)
-const AppVideosRoute = AppVideosRouteImport.update({
-  id: '/videos',
-  path: '/videos',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPracticeBuilderRoute = AppPracticeBuilderRouteImport.update({
-  id: '/practice-builder',
-  path: '/practice-builder',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppWeeklyPlanRoute = AppWeeklyPlanRouteImport.update({
-  id: '/weekly-plan',
-  path: '/weekly-plan',
+const AppLibraryRoute = AppLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPlansRoute = AppPlansRouteImport.update({
@@ -75,19 +70,9 @@ const AppPlansRoute = AppPlansRouteImport.update({
   path: '/plans',
   getParentRoute: () => AppRoute,
 } as any)
-const AppRewardsRoute = AppRewardsRouteImport.update({
-  id: '/rewards',
-  path: '/rewards',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppCustomAppRoute = AppCustomAppRouteImport.update({
-  id: '/custom-app',
-  path: '/custom-app',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppLibraryRoute = AppLibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
+const AppPracticeBuilderRoute = AppPracticeBuilderRouteImport.update({
+  id: '/practice-builder',
+  path: '/practice-builder',
   getParentRoute: () => AppRoute,
 } as any)
 const AppProgressRoute = AppProgressRouteImport.update({
@@ -98,6 +83,21 @@ const AppProgressRoute = AppProgressRouteImport.update({
 const AppResourcesRoute = AppResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRewardsRoute = AppRewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVideosRoute = AppVideosRouteImport.update({
+  id: '/videos',
+  path: '/videos',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWeeklyPlanRoute = AppWeeklyPlanRouteImport.update({
+  id: '/weekly-plan',
+  path: '/weekly-plan',
   getParentRoute: () => AppRoute,
 } as any)
 const ApiPublicHotmartRoute = ApiPublicHotmartRouteImport.update({
@@ -135,16 +135,16 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
   '/app': typeof AppRouteWithChildren
-  '/app/favorites': typeof AppFavoritesRoute
   '/app/custom-app': typeof AppCustomAppRoute
-  '/app/rewards': typeof AppRewardsRoute
-  '/app/plans': typeof AppPlansRoute
-  '/app/weekly-plan': typeof AppWeeklyPlanRoute
-  '/app/practice-builder': typeof AppPracticeBuilderRoute
-  '/app/videos': typeof AppVideosRoute
+  '/app/favorites': typeof AppFavoritesRoute
   '/app/library': typeof AppLibraryRoute
+  '/app/plans': typeof AppPlansRoute
+  '/app/practice-builder': typeof AppPracticeBuilderRoute
   '/app/progress': typeof AppProgressRoute
   '/app/resources': typeof AppResourcesRoute
+  '/app/rewards': typeof AppRewardsRoute
+  '/app/videos': typeof AppVideosRoute
+  '/app/weekly-plan': typeof AppWeeklyPlanRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/api/public/mobile-access': typeof ApiPublicMobileAccessRoute
@@ -156,16 +156,16 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
-  '/app/favorites': typeof AppFavoritesRoute
   '/app/custom-app': typeof AppCustomAppRoute
-  '/app/rewards': typeof AppRewardsRoute
-  '/app/plans': typeof AppPlansRoute
-  '/app/weekly-plan': typeof AppWeeklyPlanRoute
-  '/app/practice-builder': typeof AppPracticeBuilderRoute
-  '/app/videos': typeof AppVideosRoute
+  '/app/favorites': typeof AppFavoritesRoute
   '/app/library': typeof AppLibraryRoute
+  '/app/plans': typeof AppPlansRoute
+  '/app/practice-builder': typeof AppPracticeBuilderRoute
   '/app/progress': typeof AppProgressRoute
   '/app/resources': typeof AppResourcesRoute
+  '/app/rewards': typeof AppRewardsRoute
+  '/app/videos': typeof AppVideosRoute
+  '/app/weekly-plan': typeof AppWeeklyPlanRoute
   '/app': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/api/public/mobile-access': typeof ApiPublicMobileAccessRoute
@@ -179,16 +179,16 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/access': typeof AccessRoute
   '/app': typeof AppRouteWithChildren
-  '/app/favorites': typeof AppFavoritesRoute
   '/app/custom-app': typeof AppCustomAppRoute
-  '/app/rewards': typeof AppRewardsRoute
-  '/app/plans': typeof AppPlansRoute
-  '/app/weekly-plan': typeof AppWeeklyPlanRoute
-  '/app/practice-builder': typeof AppPracticeBuilderRoute
-  '/app/videos': typeof AppVideosRoute
+  '/app/favorites': typeof AppFavoritesRoute
   '/app/library': typeof AppLibraryRoute
+  '/app/plans': typeof AppPlansRoute
+  '/app/practice-builder': typeof AppPracticeBuilderRoute
   '/app/progress': typeof AppProgressRoute
   '/app/resources': typeof AppResourcesRoute
+  '/app/rewards': typeof AppRewardsRoute
+  '/app/videos': typeof AppVideosRoute
+  '/app/weekly-plan': typeof AppWeeklyPlanRoute
   '/app/': typeof AppIndexRoute
   '/api/public/hotmart': typeof ApiPublicHotmartRoute
   '/api/public/mobile-access': typeof ApiPublicMobileAccessRoute
@@ -203,16 +203,16 @@ export interface FileRouteTypes {
     | '/'
     | '/access'
     | '/app'
-    | '/app/favorites'
     | '/app/custom-app'
-    | '/app/rewards'
-    | '/app/plans'
-    | '/app/weekly-plan'
-    | '/app/practice-builder'
-    | '/app/videos'
+    | '/app/favorites'
     | '/app/library'
+    | '/app/plans'
+    | '/app/practice-builder'
     | '/app/progress'
     | '/app/resources'
+    | '/app/rewards'
+    | '/app/videos'
+    | '/app/weekly-plan'
     | '/app/'
     | '/api/public/hotmart'
     | '/api/public/mobile-access'
@@ -220,22 +220,20 @@ export interface FileRouteTypes {
     | '/app/activity/$id'
     | '/app/plan/$planId'
     | '/app/resource/$resourceId'
-    | '/app/program/$programId/'
-    | '/app/program/$programId/week/$week'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/access'
-    | '/app/favorites'
     | '/app/custom-app'
-    | '/app/rewards'
-    | '/app/plans'
-    | '/app/weekly-plan'
-    | '/app/practice-builder'
-    | '/app/videos'
+    | '/app/favorites'
     | '/app/library'
+    | '/app/plans'
+    | '/app/practice-builder'
     | '/app/progress'
     | '/app/resources'
+    | '/app/rewards'
+    | '/app/videos'
+    | '/app/weekly-plan'
     | '/app'
     | '/api/public/hotmart'
     | '/api/public/mobile-access'
@@ -243,23 +241,21 @@ export interface FileRouteTypes {
     | '/app/activity/$id'
     | '/app/plan/$planId'
     | '/app/resource/$resourceId'
-    | '/app/program/$programId'
-    | '/app/program/$programId/week/$week'
   id:
     | '__root__'
     | '/'
     | '/access'
     | '/app'
-    | '/app/favorites'
     | '/app/custom-app'
-    | '/app/rewards'
-    | '/app/plans'
-    | '/app/weekly-plan'
-    | '/app/practice-builder'
-    | '/app/videos'
+    | '/app/favorites'
     | '/app/library'
+    | '/app/plans'
+    | '/app/practice-builder'
     | '/app/progress'
     | '/app/resources'
+    | '/app/rewards'
+    | '/app/videos'
+    | '/app/weekly-plan'
     | '/app/'
     | '/api/public/hotmart'
     | '/api/public/mobile-access'
@@ -267,8 +263,6 @@ export interface FileRouteTypes {
     | '/app/activity/$id'
     | '/app/plan/$planId'
     | '/app/resource/$resourceId'
-    | '/app/program/$programId/'
-    | '/app/program/$programId/week/$week'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -310,13 +304,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/favorites': {
-      id: '/app/favorites'
-      path: '/favorites'
-      fullPath: '/app/favorites'
-      preLoaderRoute: typeof AppFavoritesRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/custom-app': {
       id: '/app/custom-app'
       path: '/custom-app'
@@ -324,11 +311,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCustomAppRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/rewards': {
-      id: '/app/rewards'
-      path: '/rewards'
-      fullPath: '/app/rewards'
-      preLoaderRoute: typeof AppRewardsRouteImport
+    '/app/favorites': {
+      id: '/app/favorites'
+      path: '/favorites'
+      fullPath: '/app/favorites'
+      preLoaderRoute: typeof AppFavoritesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/library': {
+      id: '/app/library'
+      path: '/library'
+      fullPath: '/app/library'
+      preLoaderRoute: typeof AppLibraryRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/plans': {
@@ -338,32 +332,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPlansRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/weekly-plan': {
-      id: '/app/weekly-plan'
-      path: '/weekly-plan'
-      fullPath: '/app/weekly-plan'
-      preLoaderRoute: typeof AppWeeklyPlanRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/practice-builder': {
       id: '/app/practice-builder'
       path: '/practice-builder'
       fullPath: '/app/practice-builder'
       preLoaderRoute: typeof AppPracticeBuilderRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/videos': {
-      id: '/app/videos'
-      path: '/videos'
-      fullPath: '/app/videos'
-      preLoaderRoute: typeof AppVideosRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/library': {
-      id: '/app/library'
-      path: '/library'
-      fullPath: '/app/library'
-      preLoaderRoute: typeof AppLibraryRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/progress': {
@@ -378,6 +351,27 @@ declare module '@tanstack/react-router' {
       path: '/resources'
       fullPath: '/app/resources'
       preLoaderRoute: typeof AppResourcesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/rewards': {
+      id: '/app/rewards'
+      path: '/rewards'
+      fullPath: '/app/rewards'
+      preLoaderRoute: typeof AppRewardsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/videos': {
+      id: '/app/videos'
+      path: '/videos'
+      fullPath: '/app/videos'
+      preLoaderRoute: typeof AppVideosRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/weekly-plan': {
+      id: '/app/weekly-plan'
+      path: '/weekly-plan'
+      fullPath: '/app/weekly-plan'
+      preLoaderRoute: typeof AppWeeklyPlanRouteImport
       parentRoute: typeof AppRoute
     }
     '/api/public/hotmart': {
@@ -426,16 +420,16 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
-  AppFavoritesRoute: typeof AppFavoritesRoute
   AppCustomAppRoute: typeof AppCustomAppRoute
-  AppRewardsRoute: typeof AppRewardsRoute
-  AppPlansRoute: typeof AppPlansRoute
-  AppWeeklyPlanRoute: typeof AppWeeklyPlanRoute
-  AppPracticeBuilderRoute: typeof AppPracticeBuilderRoute
-  AppVideosRoute: typeof AppVideosRoute
+  AppFavoritesRoute: typeof AppFavoritesRoute
   AppLibraryRoute: typeof AppLibraryRoute
+  AppPlansRoute: typeof AppPlansRoute
+  AppPracticeBuilderRoute: typeof AppPracticeBuilderRoute
   AppProgressRoute: typeof AppProgressRoute
   AppResourcesRoute: typeof AppResourcesRoute
+  AppRewardsRoute: typeof AppRewardsRoute
+  AppVideosRoute: typeof AppVideosRoute
+  AppWeeklyPlanRoute: typeof AppWeeklyPlanRoute
   AppIndexRoute: typeof AppIndexRoute
   AppActivityIdRoute: typeof AppActivityIdRoute
   AppPlanPlanIdRoute: typeof AppPlanPlanIdRoute
@@ -443,16 +437,16 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppFavoritesRoute: AppFavoritesRoute,
   AppCustomAppRoute: AppCustomAppRoute,
-  AppRewardsRoute: AppRewardsRoute,
-  AppPlansRoute: AppPlansRoute,
-  AppWeeklyPlanRoute: AppWeeklyPlanRoute,
-  AppPracticeBuilderRoute: AppPracticeBuilderRoute,
-  AppVideosRoute: AppVideosRoute,
+  AppFavoritesRoute: AppFavoritesRoute,
   AppLibraryRoute: AppLibraryRoute,
+  AppPlansRoute: AppPlansRoute,
+  AppPracticeBuilderRoute: AppPracticeBuilderRoute,
   AppProgressRoute: AppProgressRoute,
   AppResourcesRoute: AppResourcesRoute,
+  AppRewardsRoute: AppRewardsRoute,
+  AppVideosRoute: AppVideosRoute,
+  AppWeeklyPlanRoute: AppWeeklyPlanRoute,
   AppIndexRoute: AppIndexRoute,
   AppActivityIdRoute: AppActivityIdRoute,
   AppPlanPlanIdRoute: AppPlanPlanIdRoute,
