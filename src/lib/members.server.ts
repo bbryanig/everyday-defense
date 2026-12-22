@@ -69,9 +69,9 @@ export function flagsForPurchases(purchases: Iterable<{ entitlement: string; sta
 
 export async function approvedMemberAccess(memberId: string) {
   const db = await getAdmin();
-  const { data, error } = await db.from("purchases").select("entitlement, status").eq("member_id", memberId);
+  const { data, error } = await db.from("purchases").select("entitlement, status, product_id").eq("member_id", memberId);
   if (error) throw new Error("Could not verify purchases");
-  return { flags: flagsForPurchases(data ?? []) };
+  return { flags: flagsForPurchases(data ?? []), monthly: (data ?? []).some((p) => String(p.product_id) === "9368069" && p.status === "approved") };
 }
 
 export async function approvedFlags(memberId: string) {
