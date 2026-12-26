@@ -24,7 +24,7 @@ vi.mock("@/components/member/ExpansionOffer", () => ({
 import { Route } from "@/routes/app";
 
 const approved: Access = {
-  memberId: "member-1", name: "Member", email: "member@example.com", basic: true, premium: false,
+  memberId: "member-1", name: "Member", email: "member@example.com", basic: true, premium: false, monthly: false,
 };
 const Layout = Route.options.component as () => ReactNode;
 const settle = async () => { await act(async () => {}); };
