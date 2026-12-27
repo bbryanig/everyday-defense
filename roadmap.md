@@ -31,3 +31,9 @@
 - [ ] Verify buyer access end-to-end against approved new Hotmart test purchases.
 
 Do not mark pending work complete without owner assets, configured credentials and actual test evidence.
+
+## Hotmart widget repair
+- [x] Preserve the original purchase query, official callbacks, 15-second timeout, retry and lifecycle cleanup on all offer pages.
+- [x] Protect the funnel iframe from tracking rewrites without disabling other tracking.
+- [x] Run regression tests and desktop/mobile browser checks on all three offer pages: actual official SDK with simulated checkout data and local tracking response, no console errors or overflow.
+- [ ] Verify acceptance, refusal and billing with a real Hotmart purchase (owner action required).

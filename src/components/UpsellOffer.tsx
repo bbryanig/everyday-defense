@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 
+type FunnelCallbacks = {
+  onLoad: (data?: unknown) => void;
+  onLoadDataError: (data?: unknown) => void;
+};
+
 declare global {
   interface Window {
     checkoutElements?: {
-      init: (kind: string) => { mount: (selector: string) => void };
+      init: (kind: string, options: FunnelCallbacks) => { mount: (selector: string) => void };
     };
   }
 }
@@ -20,77 +25,161 @@ export type UpsellOfferProps = {
 
 const WIDGET_SRC = "https://checkout.hotmart.com/lib/hotmart-checkout-elements.js";
 const WIDGET_ID = "hotmart-sales-funnel";
-const MAX_ATTEMPTS = 3;
+const FRAME_TITLE = "Hotmart secure sales funnel";
 
-/**
- * Hotmart Sales Funnel widget (YES/NO decision buttons). Loads the official
- * script once, mounts exactly one widget, retries a failed download and tells
- * the buyer to refresh if Hotmart cannot be reached.
- */
+function normalizeQuery(query: string) {
+  return query === "?" || query === "?undefined" ? "" : query;
+}
+
+// Read only at first client mount. Tracking-only visits are not purchase links.
+export function readFunnelQuery(host: Pick<Window, "top" | "location">): string {
+  try {
+    return normalizeQuery(host.top?.location.search ?? "") || normalizeQuery(host.location.search);
+  } catch {
+    return normalizeQuery(host.location.search);
+  }
+}
+
+function hasCheckoutQuery(query: string) {
+  const params = new URLSearchParams(query);
+  return ["key", "hfid", "fsid", "fsp"].some((key) => {
+    const value = params.get(key);
+    return !!value && value !== "undefined" && value !== "null";
+  });
+}
+
 export function HotmartFunnelWidget() {
   const target = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);
+  const originalQuery = useRef<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const [status, setStatus] = useState<"loading" | "missing" | "ready" | "error">("loading");
 
   useEffect(() => {
-    let disposed = false;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let script: HTMLScriptElement | null = null;
+    originalQuery.current ??= readFunnelQuery(window);
+    const query = originalQuery.current;
     const node = target.current;
-
-    const mount = () => {
-      if (disposed || !node || node.childElementCount > 0) return;
-      try {
-        if (!window.checkoutElements) throw new Error("Hotmart widget unavailable");
-        window.checkoutElements.init("salesFunnel").mount(`#${WIDGET_ID}`);
-        setFailed(false);
-      } catch {
-        setFailed(true);
+    if (!node) return;
+    if (!hasCheckoutQuery(query)) {
+      // Without this id, the SDK's own auto-mount cannot create an invalid iframe.
+      node.removeAttribute("id");
+      setStatus("missing");
+      return;
+    }
+    node.id = WIDGET_ID;
+    node.replaceChildren();
+    setStatus("loading");
+    let disposed = false;
+    let settled = false;
+    let failed = false;
+    let mounted = false;
+    let script: HTMLScriptElement | undefined;
+    const sdkListeners: Array<{ listener: EventListenerOrEventListenerObject; options?: boolean | AddEventListenerOptions }> = [];
+    const expectedSrc = `https://pay.hotmart.com/funnel${query}`;
+    const protectFrame = () => {
+      for (const frame of node.querySelectorAll("iframe")) {
+        frame.classList.add("hotmart-funnel-frame");
+        frame.title = FRAME_TITLE;
+        frame.style.minWidth = "0";
+        frame.style.maxWidth = "100%";
+        if (frame.getAttribute("src") !== expectedSrc) frame.setAttribute("src", expectedSrc);
       }
     };
-
-    const load = (attempt: number) => {
-      if (disposed) return;
-      if (window.checkoutElements) return mount();
-      // A leftover tag without the global means an earlier download failed: start clean.
-      document.querySelectorAll(`script[src="${WIDGET_SRC}"]`).forEach((old) => old.remove());
-      script = document.createElement("script");
+    const observer = new MutationObserver(() => {
+      // Disconnect while restoring attributes to avoid self-triggered loops.
+      observer.disconnect();
+      if (!disposed) { protectFrame(); observe(); }
+    });
+    const observe = () => observer.observe(node, { childList: true, subtree: true, attributes: true, attributeFilter: ["src", "class", "title"] });
+    const removeSdkListeners = () => {
+      for (const { listener, options } of sdkListeners) window.removeEventListener("message", listener, options);
+      sdkListeners.length = 0;
+    };
+    const fail = () => {
+      if (disposed || failed) return;
+      failed = true;
+      settled = true;
+      clearTimeout(timer);
+      observer.disconnect();
+      removeSdkListeners();
+      node.replaceChildren();
+      if (script && !window.checkoutElements) {
+        script.dataset["hotmartFailed"] = "true";
+        script.remove();
+      }
+      setStatus("error");
+    };
+    const timer = setTimeout(fail, 15_000);
+    const onLoad = () => {
+      if (disposed || settled) return;
+      protectFrame();
+      settled = true;
+      clearTimeout(timer);
+      setStatus("ready");
+    };
+    const mount = () => {
+      if (disposed || settled || mounted) return;
+      if (!window.checkoutElements) return fail();
+      mounted = true;
+      observe();
+      // The official SDK registers an anonymous message listener and has no destroy API.
+      // Capture only registrations during synchronous init/mount, restoring the method immediately.
+      const add = window.addEventListener;
+      window.addEventListener = function(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions) {
+        if (type === "message") sdkListeners.push({ listener, ...(options === undefined ? {} : { options }) });
+        add.call(window, type, listener, options);
+      };
+      try {
+        window.checkoutElements.init("salesFunnel", { onLoad, onLoadDataError: fail }).mount(`#${WIDGET_ID}`);
+        if (!disposed && !(settled && !node.childElementCount)) protectFrame();
+      } catch {
+        fail();
+      } finally {
+        window.addEventListener = add;
+      }
+    };
+    const onScriptError = () => fail();
+    const existing = [...document.querySelectorAll<HTMLScriptElement>(`script[src="${WIDGET_SRC}"]`)];
+    const reusable = existing.find((tag) => tag.dataset["hotmartFailed"] !== "true");
+    for (const tag of existing) if (tag !== reusable || tag.dataset["hotmartFailed"] === "true") tag.remove();
+    if (window.checkoutElements) {
+      mount();
+    } else {
+      script = reusable ?? document.createElement("script");
       script.src = WIDGET_SRC;
       script.async = true;
-      script.onload = mount;
-      script.onerror = () => {
-        script?.remove();
-        if (disposed) return;
-        if (attempt >= MAX_ATTEMPTS) return setFailed(true);
-        timer = setTimeout(() => load(attempt + 1), 1000 * attempt);
-      };
-      document.head.appendChild(script);
-    };
-
-    load(1);
+      script.addEventListener("load", mount);
+      script.addEventListener("error", onScriptError);
+      if (!reusable) document.head.appendChild(script);
+    }
     return () => {
       disposed = true;
-      if (timer) clearTimeout(timer);
-      if (script) {
-        script.onload = null;
-        script.onerror = null;
-      }
-      node?.replaceChildren();
+      clearTimeout(timer);
+      observer.disconnect();
+      removeSdkListeners();
+      script?.removeEventListener("load", mount);
+      script?.removeEventListener("error", onScriptError);
+      // Keep successfully loaded SDKs for the next offer, remove abandoned downloads.
+      if (script && !window.checkoutElements) script.remove();
+      node.replaceChildren();
+      node.removeAttribute("id");
     };
-  }, []);
+  }, [attempt]);
 
   return (
-    <div className="mt-8">
-      <link rel="preload" as="script" href={WIDGET_SRC} />
-      <div id={WIDGET_ID} ref={target} className="min-h-[120px]" />
-      {failed && (
-        <div role="alert" className="mt-4 rounded-xl border border-red-600 bg-neutral-950 p-4 text-center">
-          <p className="text-base text-white">The offer buttons could not load. Refresh this page to try again.</p>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-3 rounded-lg bg-red-700 px-6 py-3 text-base font-bold text-white hover:bg-red-600"
-          >
-            Refresh page
+    <div className="mt-8 min-w-0">
+      <div ref={target} className="min-w-0" aria-busy={status === "loading"} />
+      {status === "loading" && <p role="status" className="py-6 text-center text-neutral-300">Loading secure offer buttons…</p>}
+      {status === "ready" && <p role="status" className="sr-only">Secure offer buttons ready</p>}
+      {status === "missing" && (
+        <p role="status" className="rounded-xl border border-neutral-700 p-4 text-center text-white">
+          This offer opens only through your Hotmart post-purchase link. Please return to the confirmation page for your purchase.
+        </p>
+      )}
+      {status === "error" && (
+        <div role="alert" className="rounded-xl border border-red-600 bg-neutral-950 p-4 text-center">
+          <p className="text-base text-white">The secure offer buttons could not load. Please try again.</p>
+          <button type="button" onClick={() => setAttempt((value) => value + 1)} className="mt-3 rounded-lg bg-red-700 px-6 py-3 text-base font-bold text-white hover:bg-red-600">
+            Try loading again
           </button>
         </div>
       )}
