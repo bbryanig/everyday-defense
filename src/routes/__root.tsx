@@ -128,7 +128,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
-  // Meta Pixel: one install for the whole site, gated on the visitor's region.
+  // Meta Pixel: one install for the whole site, without country-based restrictions.
   useEffect(() => {
     void loadMetaPixel();
   }, []);

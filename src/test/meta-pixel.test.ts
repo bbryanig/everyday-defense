@@ -29,7 +29,7 @@ describe("Meta Pixel installation", () => {
     expect(META_PIXEL_ID).toBe("1146926887691281");
   });
 
-  it("loads the tag and reports a page view outside consent regions", async () => {
+  it("loads the tag and reports a page view without geographic restrictions", async () => {
     stubTrace("fl=1\nh=localhost\nloc=US\n");
 
     await expect(loadMetaPixel()).resolves.toBe(true);
@@ -42,38 +42,27 @@ describe("Meta Pixel installation", () => {
     expect(queue.some((args) => args[0] === "track" && args[1] === "PageView")).toBe(true);
   });
 
-  it("keeps the tag off in a consent region", async () => {
-    stubTrace("fl=1\nh=localhost\nloc=DE\n");
-
-    await expect(loadMetaPixel()).resolves.toBe(false);
-
-    expect(document.getElementById(BASE_SCRIPT_ID)).toBeNull();
-    expect((window as Window & { fbq?: unknown }).fbq).toBeUndefined();
-  });
-
-  it("keeps the tag off when the region lookup fails", async () => {
-    stubTrace("", false);
-
-    await expect(loadMetaPixel()).resolves.toBe(false);
-
-    expect(document.getElementById(BASE_SCRIPT_ID)).toBeNull();
-  });
-
-  it("keeps the tag off when the lookup answers for another host", async () => {
-    stubTrace("h=evil.example\nloc=US\n");
-
-    await expect(loadMetaPixel()).resolves.toBe(false);
-
-    expect(document.getElementById(BASE_SCRIPT_ID)).toBeNull();
-  });
-
-  it("looks the region up once per page visit", async () => {
-    const fetchMock = stubTrace("h=localhost\nloc=US\n");
+  it.each(["DE", "GB", "US", "XX"])("loads without consulting the visitor country (%s)", async (country) => {
+    window.sessionStorage.setItem("psd_visitor_region", country);
+    const fetchMock = stubTrace(`h=localhost\nloc=${country}\n`);
 
     await expect(loadMetaPixel()).resolves.toBe(true);
-    delete (window as Window & { __psdMetaPixelLoaded?: boolean }).__psdMetaPixelLoaded;
-    await expect(loadMetaPixel()).resolves.toBe(true);
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(document.getElementById(BASE_SCRIPT_ID)).not.toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(window.fbq?.queue).toContainEqual(["track", "PageView"]);
+  });
+
+  it("does not require a working region lookup", async () => {
+    const fetchMock = stubTrace("", false);
+    await expect(loadMetaPixel()).resolves.toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("installs and reports the page view only once", async () => {
+    await Promise.all([loadMetaPixel(), loadMetaPixel()]);
+    expect(document.querySelectorAll(`#${BASE_SCRIPT_ID}`)).toHaveLength(1);
+    expect(window.fbq?.queue?.filter((args) => args[0] === "init")).toHaveLength(1);
+    expect(window.fbq?.queue?.filter((args) => args[0] === "track")).toHaveLength(1);
   });
 });
